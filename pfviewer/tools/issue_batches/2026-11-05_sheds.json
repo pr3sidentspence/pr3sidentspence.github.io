@@ -1,0 +1,97 @@
+[
+ {
+  "issue": "roof",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "05483d15-96d8-483d-9d1b-33fdfe02acea",
+   "name": "DWG",
+   "address": null,
+   "source": "blocktest.geojson",
+   "born": "1901-06-18",
+   "died": "1957-09-24",
+   "floors": null,
+   "material": "wood",
+   "lon": -97.139307,
+   "lat": 49.892107
+  },
+  "roof": "shed"
+ },
+ {
+  "issue": "roof",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "da07d0ca-001b-41c8-a30b-cce6e2ada759",
+   "name": "DWG",
+   "address": null,
+   "source": "blocktest.geojson",
+   "born": "1901-05-25",
+   "died": "1957-01-07",
+   "floors": 1,
+   "material": "wood_industrial",
+   "lon": -97.139274,
+   "lat": 49.89212
+  },
+  "roof": "shed"
+ },
+ {
+  "issue": "roof",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "15aee0de-8830-40d7-9cb3-1c6f241c46bb",
+   "name": "DWG",
+   "address": null,
+   "source": "blocktest.geojson",
+   "born": "1884-11-22",
+   "died": "1957-02-25",
+   "floors": null,
+   "material": "wood",
+   "lon": -97.139407,
+   "lat": 49.892287
+  },
+  "roof": "shed"
+ },
+ {
+  "issue": "roof",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "fbd18aa0-6130-4b0d-b3ee-8aef875fecf2",
+   "name": "DWG",
+   "address": null,
+   "source": "Goad_Sheet_3_All.geojson",
+   "born": "1880-01-02",
+   "died": "1957-03-28",
+   "floors": 1,
+   "material": "wood",
+   "lon": -97.13945,
+   "lat": 49.892507
+  },
+  "roof": "shed"
+ },
+ {
+  "issue": "roof",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a4db7e8f-9df3-4a6f-a04e-9b85d4479c36",
+   "name": "DWG",
+   "address": null,
+   "source": "Goad_Sheet_3_All.geojson",
+   "born": "1901-04-26",
+   "died": "1957-12-20",
+   "floors": 1,
+   "material": "wood",
+   "lon": -97.139497,
+   "lat": 49.892594
+  },
+  "roof": "shed"
+ }
+]

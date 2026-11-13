@@ -269,6 +269,840 @@
     ]
    ],
    "length_m": 10613
+  },
+  {
+   "id": 1020,
+   "name": "Union Station main (Redditt Subdivision)",
+   "rail_class": "through",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/25716048",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1321359,
+     49.8865888
+    ],
+    [
+     -97.1321865,
+     49.8867183
+    ],
+    [
+     -97.1323484,
+     49.8874114
+    ],
+    [
+     -97.1324115,
+     49.8875717
+    ],
+    [
+     -97.1325818,
+     49.8879043
+    ],
+    [
+     -97.1337745,
+     49.8900945
+    ],
+    [
+     -97.1339985,
+     49.8905217
+    ]
+   ],
+   "length_m": 459
+  },
+  {
+   "id": 1021,
+   "name": "Union Station main (Redditt Subdivision)",
+   "rail_class": "through",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522266",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1322606,
+     49.8867642
+    ],
+    [
+     -97.1324101,
+     49.8874015
+    ],
+    [
+     -97.1324691,
+     49.8875669
+    ],
+    [
+     -97.1326374,
+     49.8878931
+    ],
+    [
+     -97.1338266,
+     49.8900855
+    ],
+    [
+     -97.1340498,
+     49.8905103
+    ]
+   ],
+   "length_m": 437
+  },
+  {
+   "id": 1022,
+   "name": "Union Station main, south throat",
+   "rail_class": "through",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/784833488",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1321942,
+     49.8866
+    ],
+    [
+     -97.1322606,
+     49.8867642
+    ]
+   ],
+   "length_m": 19
+  },
+  {
+   "id": 1023,
+   "name": "Union Station main, south throat",
+   "rail_class": "through",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/140617535",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1321598,
+     49.8864987
+    ],
+    [
+     -97.1321942,
+     49.8866
+    ]
+   ],
+   "length_m": 12
+  },
+  {
+   "id": 1024,
+   "name": "Union Station main, north end",
+   "rail_class": "through",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/13800134",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1339985,
+     49.8905217
+    ],
+    [
+     -97.134243,
+     49.890977
+    ]
+   ],
+   "length_m": 54
+  },
+  {
+   "id": 1025,
+   "name": "Union Station main, north end",
+   "rail_class": "through",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522287",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1340498,
+     49.8905103
+    ],
+    [
+     -97.1342969,
+     49.890965
+    ]
+   ],
+   "length_m": 54
+  },
+  {
+   "id": 1026,
+   "name": "Union Station main, north approach",
+   "rail_class": "through",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/5029655",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.134243,
+     49.890977
+    ],
+    [
+     -97.1345921,
+     49.8916019
+    ],
+    [
+     -97.134749,
+     49.8919134
+    ],
+    [
+     -97.1348543,
+     49.8921596
+    ],
+    [
+     -97.1349334,
+     49.8924067
+    ],
+    [
+     -97.1349971,
+     49.8927398
+    ],
+    [
+     -97.1350212,
+     49.8929623
+    ],
+    [
+     -97.1350214,
+     49.8930972
+    ]
+   ],
+   "length_m": 244
+  },
+  {
+   "id": 1027,
+   "name": "Union Station main, north approach",
+   "rail_class": "through",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522367",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1342969,
+     49.890965
+    ],
+    [
+     -97.1348197,
+     49.8918953
+    ],
+    [
+     -97.1349427,
+     49.8921447
+    ],
+    [
+     -97.1350267,
+     49.8923978
+    ],
+    [
+     -97.1350649,
+     49.8927277
+    ],
+    [
+     -97.135093,
+     49.8929735
+    ]
+   ],
+   "length_m": 232
+  },
+  {
+   "id": 1028,
+   "name": "Union Station platform track",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522326",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1322881,
+     49.886759
+    ],
+    [
+     -97.1324202,
+     49.8869478
+    ],
+    [
+     -97.1325375,
+     49.8871025
+    ],
+    [
+     -97.1327182,
+     49.8873329
+    ],
+    [
+     -97.1328112,
+     49.8874798
+    ],
+    [
+     -97.1329781,
+     49.8877942
+    ],
+    [
+     -97.1336809,
+     49.8890885
+    ],
+    [
+     -97.133975,
+     49.8896291
+    ],
+    [
+     -97.1340865,
+     49.8899741
+    ]
+   ],
+   "length_m": 381
+  },
+  {
+   "id": 1029,
+   "name": "Union Station platform track",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522343",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1324014,
+     49.8869604
+    ],
+    [
+     -97.1325,
+     49.887128
+    ],
+    [
+     -97.1327482,
+     49.8874953
+    ],
+    [
+     -97.1329238,
+     49.8878024
+    ],
+    [
+     -97.1336302,
+     49.889101
+    ],
+    [
+     -97.1340007,
+     49.8897819
+    ],
+    [
+     -97.1340865,
+     49.8899741
+    ]
+   ],
+   "length_m": 357
+  },
+  {
+   "id": 1030,
+   "name": "Union Station platform track",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522359",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1322606,
+     49.8867642
+    ],
+    [
+     -97.132356,
+     49.8870239
+    ],
+    [
+     -97.132502,
+     49.8873876
+    ],
+    [
+     -97.1327527,
+     49.8878452
+    ],
+    [
+     -97.1334586,
+     49.8891481
+    ],
+    [
+     -97.1339563,
+     49.8900633
+    ],
+    [
+     -97.1341783,
+     49.8904816
+    ]
+   ],
+   "length_m": 436
+  },
+  {
+   "id": 1031,
+   "name": "Union Station platform track",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522365",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1324014,
+     49.8869604
+    ],
+    [
+     -97.1324778,
+     49.8871336
+    ],
+    [
+     -97.1325804,
+     49.8873704
+    ],
+    [
+     -97.1328024,
+     49.8878352
+    ],
+    [
+     -97.1335069,
+     49.8891352
+    ],
+    [
+     -97.134007,
+     49.8900546
+    ],
+    [
+     -97.1341294,
+     49.8902813
+    ],
+    [
+     -97.1342256,
+     49.890471
+    ]
+   ],
+   "length_m": 412
+  },
+  {
+   "id": 1032,
+   "name": "Union Station south throat",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/784833489",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1322881,
+     49.886759
+    ],
+    [
+     -97.1324014,
+     49.8869604
+    ]
+   ],
+   "length_m": 24
+  },
+  {
+   "id": 1033,
+   "name": "Union Station south throat",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/784833490",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1322101,
+     49.8866007
+    ],
+    [
+     -97.1322881,
+     49.886759
+    ]
+   ],
+   "length_m": 18
+  },
+  {
+   "id": 1034,
+   "name": "Union Station south throat",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/106475553",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1321598,
+     49.8864987
+    ],
+    [
+     -97.1322101,
+     49.8866007
+    ]
+   ],
+   "length_m": 12
+  },
+  {
+   "id": 1035,
+   "name": "Union Station north throat",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/784833491",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1340865,
+     49.8899741
+    ],
+    [
+     -97.1341091,
+     49.890037
+    ],
+    [
+     -97.1341464,
+     49.8901409
+    ],
+    [
+     -97.1342313,
+     49.8904267
+    ],
+    [
+     -97.1342444,
+     49.8904668
+    ]
+   ],
+   "length_m": 56
+  },
+  {
+   "id": 1036,
+   "name": "Union Station north throat",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/250705096",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1342444,
+     49.8904668
+    ],
+    [
+     -97.1343138,
+     49.890631
+    ]
+   ],
+   "length_m": 19
+  },
+  {
+   "id": 1037,
+   "name": "Union Station north throat",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/250705097",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1342256,
+     49.890471
+    ],
+    [
+     -97.1343138,
+     49.890631
+    ]
+   ],
+   "length_m": 19
+  },
+  {
+   "id": 1038,
+   "name": "Union Station north throat",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522264",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1341783,
+     49.8904816
+    ],
+    [
+     -97.1344216,
+     49.8909371
+    ]
+   ],
+   "length_m": 54
+  },
+  {
+   "id": 1039,
+   "name": "Union Station north throat",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522303",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1343138,
+     49.890631
+    ],
+    [
+     -97.1344731,
+     49.8909256
+    ]
+   ],
+   "length_m": 35
+  },
+  {
+   "id": 1040,
+   "name": "Union Station north approach",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522269",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1344731,
+     49.8909256
+    ],
+    [
+     -97.1350205,
+     49.8919127
+    ],
+    [
+     -97.1350689,
+     49.8920278
+    ],
+    [
+     -97.1351004,
+     49.8921365
+    ],
+    [
+     -97.1351185,
+     49.8922994
+    ],
+    [
+     -97.1350984,
+     49.8926337
+    ]
+   ],
+   "length_m": 198
+  },
+  {
+   "id": 1041,
+   "name": "Union Station north approach",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522376",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1344216,
+     49.8909371
+    ],
+    [
+     -97.1345296,
+     49.8911172
+    ],
+    [
+     -97.1349535,
+     49.8919006
+    ],
+    [
+     -97.1350019,
+     49.8920166
+    ],
+    [
+     -97.1350326,
+     49.8921184
+    ],
+    [
+     -97.1350662,
+     49.8922713
+    ],
+    [
+     -97.1350984,
+     49.8926337
+    ]
+   ],
+   "length_m": 196
+  },
+  {
+   "id": 1042,
+   "name": "Union Station old yard track (OSM: abandoned)",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522276",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1324202,
+     49.8869478
+    ],
+    [
+     -97.1325617,
+     49.8870977
+    ],
+    [
+     -97.1327266,
+     49.8872649
+    ],
+    [
+     -97.1328554,
+     49.8874075
+    ],
+    [
+     -97.1329767,
+     49.8875704
+    ],
+    [
+     -97.1330961,
+     49.8877583
+    ],
+    [
+     -97.1342497,
+     49.8898799
+    ],
+    [
+     -97.1343366,
+     49.8900398
+    ]
+   ],
+   "length_m": 372
+  },
+  {
+   "id": 1043,
+   "name": "Union Station old yard track (OSM: abandoned)",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/96522296",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1327266,
+     49.8872649
+    ],
+    [
+     -97.1329278,
+     49.8874546
+    ],
+    [
+     -97.1330411,
+     49.8875846
+    ],
+    [
+     -97.1331511,
+     49.8877501
+    ],
+    [
+     -97.1343889,
+     49.890029
+    ]
+   ],
+   "length_m": 331
+  },
+  {
+   "id": 1044,
+   "name": "Union Station old yard track (OSM: abandoned)",
+   "rail_class": "siding",
+   "line": "union_station",
+   "born": "1911-08-07",
+   "died": null,
+   "basis": "Union Station tracks from OSM (Mike, 2026-11-09: present by the station's birth) — first train into the station 7 Aug 1911 (MHS); OSM way/106475556",
+   "confidence": "medium",
+   "coordinates": [
+    [
+     -97.1325161,
+     49.8868208
+    ],
+    [
+     -97.1327669,
+     49.8871047
+    ],
+    [
+     -97.1329807,
+     49.8874161
+    ],
+    [
+     -97.1331511,
+     49.8877501
+    ]
+   ],
+   "length_m": 113
+  },
+  {
+   "id": 1045,
+   "name": "CN over the Assiniboine to Union Station (second track)",
+   "rail_class": "through",
+   "line": "cn_highline",
+   "born": "1908-06-01",
+   "died": null,
+   "basis": "OSM CN Rivers subdivision over the Assiniboine east of Main St; year a guess (winnipegarchitecture.ca: High-Line Bridge 1905); second track: OSM way/106475554, way/97193583",
+   "confidence": "low",
+   "coordinates": [
+    [
+     -97.1316539,
+     49.8852751
+    ],
+    [
+     -97.1321378,
+     49.8864438
+    ],
+    [
+     -97.1321598,
+     49.8864987
+    ],
+    [
+     -97.1313879,
+     49.8843082
+    ],
+    [
+     -97.1313974,
+     49.884458
+    ],
+    [
+     -97.1314194,
+     49.8846024
+    ],
+    [
+     -97.1314509,
+     49.8847431
+    ],
+    [
+     -97.1315391,
+     49.8850011
+    ],
+    [
+     -97.1316539,
+     49.8852751
+    ]
+   ],
+   "length_m": 501
   }
  ],
  "lines": {
@@ -337,6 +1171,12 @@
    "died": null,
    "confidence": "low",
    "basis": "Greater Winnipeg Water District Railway from St. Boniface (c.1913–1915); identification is a guess"
+  },
+  "union_station": {
+   "born": "1911-08-07",
+   "died": null,
+   "confidence": "medium",
+   "basis": "Union Station: first train 7 Aug 1911, official opening 24 Jun 1912 (MHS)"
   }
  },
  "features": {

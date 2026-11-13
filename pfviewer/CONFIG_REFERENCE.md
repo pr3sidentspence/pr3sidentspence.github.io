@@ -331,6 +331,19 @@ Building heights & roads
 | `building.detailDistance` | `1500` | parapets, roof caps, chimneys hidden beyond this (m) |
 | `building.keepProps` | `(list of 49)` | Feature properties kept in memory after load (everything else in the data files is dropped at load — add a name here if new code needs it) |
 | `building.floorHeight` | `4.2` | metres per floor (Victorian commercial average) |
+| **`building.matchPaint`** | *(group)* | A wood piece touching a bigger painted-wood piece takes its paint and roofing (up to the biggest of the group); own wall_color wins |
+| `building.matchPaint.enabled` | `true` |  |
+| `building.matchPaint.materials` | `['wood', 'wood_residential', 'wood_industrial']` | pieces that match |
+| `building.matchPaint.hostMaterials` | `['wood', 'wood_residential']` | what they take it from |
+| `building.matchPaint.minContactM` | `1.5` |  |
+| **`building.autoShed`** | *(group)* | Lean-to roofs: a wood building with no roof_type sharing a wall with a bigger neighbour gets a shed roof, high along the shared wall |
+| `building.autoShed.enabled` | `true` |  |
+| `building.autoShed.materials` | `['wood', 'wood_industrial', 'log']` |  |
+| `building.autoShed.areaRatio` | `1.5` | neighbour ≥ this × own area (and no fewer floors) counts as bigger |
+| `building.autoShed.moreFloors` | `0.5` | …or this many more floors (and no smaller) |
+| `building.autoShed.minContactM` | `1.5` | touching wall length needed |
+| `building.autoShed.maxGapM` | `1.6` | how far apart two facing walls can be and still touch |
+| `building.autoShed.rise` | `0.4` | high side minus low side, in floors |
 | **`building.wingRoof`** | *(group)* | Roofs over complex outlines (> 14 points, or roof_type 'wings'): one ridge per convex wing, ridge height = pitch × half the wing's short side, capped at maxRidgeM |
 | `building.wingRoof.auto` | `true` |  |
 | `building.wingRoof.pitch` | `0.6` |  |
@@ -731,6 +744,7 @@ Bridges (type:'bridge' features) Rectangular bridge footprints with a long side 
 | `bridges.fit.bankAboveWaterM` | `1.5` |  |
 | `bridges.fit.marginM` | `14` |  |
 | `bridges.fit.maxHalfM` | `500` | bridge_fit: ends land where ground rises this far above normal water, + margin |
+| `bridges.pontoon` | `{ freeboardM: 0.8, scowSpacingM: 4.5, scowLengthM: 2.6, scowOverhangM: 1.6, deckColor: 0x7A6A56 }` | bridge_style 'pontoon': floating plank deck on scows |
 | `bridges.rampLength` | `40` | metres past each deck end over which roads/rails ease back to grade |
 | `bridges.rampGrade` | `0.04` | 1:25 approach slope |
 | `bridges.alignCos` | `0.8` | \|cos\| between travel direction and span to count as "on" the bridge (~37°) |
@@ -1069,7 +1083,7 @@ Ferries Crossings before the bridges. lon/lat = a point mid-river on the crossin
 
 | Key | Default | Notes |
 |---|---|---|
-| `ferries` | `(list of 3)` | Ferries Crossings before the bridges. lon/lat = a point mid-river on the crossing (midpoints of the landings in trees.ferries, which keep the banks clear); the ferry runs perpendicular to the river there, bank to bank. • Winnipeg–… |
+| `ferries` | `(list of 6)` | Ferries Crossings before the bridges. lon/lat = a point mid-river on the crossing (midpoints of the landings in trees.ferries, which keep the banks clear); the ferry runs perpendicular to the river there, bank to bank. • Winnipeg–… |
 
 ## ferryTiming
 
@@ -1232,6 +1246,8 @@ Shop / office signs (prototype: generic trades; later fed from Henderson-directo
 |---|---|---|
 | `signs.enabled` | `true` |  |
 | `signs.radiusM` | `70` |  |
+| `signs.customRadiusM` | `600` | hand-placed signs (building_history `signs`: wall_ad painted lettering, awnings, cut-out shapes — boot, horse, hand, watch — each with from/to years) appear within this distance |
+| `signs.awningMonths` | `[4, 10]` | months (first, last) the hand-placed awnings are out; rolled up the rest of the year |
 | `signs.maxAltitudeM` | `90` |  |
 | `signs.max` | `300` |  |
 | `signs.minAreaM2` | `25` |  |
@@ -1511,11 +1527,11 @@ Horse/ox carts (pre-electric era)
 | `carts.routeClips.Main.max` | `260` |  |
 | `carts.oxChance` | `0.35` | fraction of carts drawn by an ox team instead of a horse |
 | **`carts.wheels`** | *(group)* | Spoked cart wheels — one shared merged geometry, instanced per wheel. Rotation speed is derived from actual travel speed each tick (not baked in), so faster carts spin their wheels faster automatically. |
-| `carts.wheels.radius` | `0.42` |  |
-| `carts.wheels.tubeThickness` | `0.05` | rim cross-section radius |
-| `carts.wheels.spokeCount` | `8` |  |
-| `carts.wheels.spokeThickness` | `0.045` | box cross-section (both axes) of each spoke |
-| `carts.wheels.hubRadius` | `0.11` |  |
+| `carts.wheels.radius` | `0.84` |  |
+| `carts.wheels.tubeThickness` | `0.07` | rim cross-section radius |
+| `carts.wheels.spokeCount` | `10` |  |
+| `carts.wheels.spokeThickness` | `0.06` | box cross-section (both axes) of each spoke |
+| `carts.wheels.hubRadius` | `0.15` |  |
 | `carts.wheels.hubLength` | `0.2` | hub cylinder length along the axle |
 | `carts.wheels.color` | `0x2A1E14` |  |
 | **`carts.cargo`** | *(group)* | Cargo loads — a shared geometry per kind, 1–3 chosen per cart at spawn time (seeded, so stable across ticks) and stacked on the flatbed. |

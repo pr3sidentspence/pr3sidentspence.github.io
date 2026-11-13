@@ -1,0 +1,5664 @@
+[
+ {
+  "id": 387,
+  "p": 1,
+  "date": "1869",
+  "date_q": "approx",
+  "kind": "map",
+  "subject": "Map of Winnipeg in 1869 — positions (schematic)",
+  "place": "Main Road / Portage Road / Post Office Road",
+  "fact": "RELATIONAL ONLY (Mike, 2026-11-09: the map is more relational than accurate — directions and distances do not map to reality, and the PDF's copy is a clearer re-drawing of the original): Relative positions on the schematic map: Fort Garry (1) far south on Main. West side of Main south of Portage: HBC store (2), Drever's (3), Red Saloon (4, at the SW corner of Portage & Main). Holy Trinity (5) on the south side of Portage Road, some way west of Main. East side of Main south of Post Office Rd: Red River Hall and Block (7, at the SE corner), Garrett House (9, south of 7), Devlin's (6) set back east; McDermott houses (10, 11, 12) well back to the south-east. Post Office Road south side: Monchamp's (8) near Main, another building further east. Post Office Road north side, Main to river: Post Office Block (16), Engine House (15), A. McDermott sr's residence (14); McDermott's Mill (13) near the river; Bannatyne's residence (17) set back NE. East side of Main north of Post Office Rd: Bannatyne & Begg (18), a building at the NE corner (19), then far north Barber's (27). West side of Main north of Portage: McKenny & Larsen's (20, NW corner), their storehouse (21), Emmerling Hotel (22), Higgins (23), Lyon (24), Coture (25), Fonseca (26)",
+  "quote": "WINNIPEG IN 1869.",
+  "tags": [
+   "1869",
+   "Holy Trinity",
+   "Red River Hall",
+   "Red Saloon",
+   "map",
+   "relational"
+  ]
+ },
+ {
+  "id": 1,
+  "p": 2,
+  "date": "1869",
+  "date_q": "approx",
+  "kind": "map",
+  "subject": "Map of Winnipeg in 1869 — key",
+  "place": "Winnipeg",
+  "fact": "Numbered map key: 1 Fort Garry; 2 H.B.Co. store in Winnipeg; 3 Wm. Drever's; 4 Red Saloon; 5 Holy Trinity; 6 Brian Devlin's; 7 Red River Hall and Block; 8 O. Monchamp's; 9 Garrett House; 10 McDermott's house (Dawson Road overseers); 11 McDermott's house (later Custom House); 12 Wm. Drever's house (now a convent); 13 McDermott's Mill; 14 A. McDermott senr.'s residence; 15 Engine House; 16 Post Office Block; 17 A.G.B. Bannatyne's residence (later Parliament Buildings); 18 Bannatyne & Begg's store; 20 Henry McKenny & Larsen's; 21 McKenny & Larsen's storehouse (later McIvor & McIntyre's saloon); 22 Emmerling Hotel (later Davis House); 23 John Higgins'; 24 W.H. Lyon's; 25 Henry Coture, butcher; 26 W.G. Fonseca's store; 27 E.L. Barber's store",
+  "quote": "Explanation of Foregoing Map. 1. Fort Garry. 2. H. B. Co. store in Winnipeg.",
+  "tags": [
+   "map",
+   "1869"
+  ]
+ },
+ {
+  "id": 17,
+  "p": 9,
+  "date": "1869",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "W.H. Lyon's store",
+  "place": "southern corner of McDermott's row, under Red River Hall",
+  "fact": "After the 1869 dissolution Lyon moved to the south corner of McDermott's row under Red River Hall",
+  "quote": "Mr. Lyon removed to the southern corner of McDermott’s row, and underneath Red River Hall",
+  "tags": [
+   "McDermott's row"
+  ]
+ },
+ {
+  "id": 24,
+  "p": 12,
+  "date": "1869",
+  "date_q": "by",
+  "kind": "building",
+  "subject": "Emmerling Hotel / Davis House",
+  "place": "on the Main road",
+  "fact": "Emmerling built a hotel on the Main road (the part housing Wright's auction mart in 1879), then an addition; it was the Emmerling Hotel of 1869–70 and became the Davis House",
+  "quote": "the “Davis House” of to-day ... was the “Emmerling Hotel” of ‘69 and ‘70",
+  "tags": [
+   "hotel",
+   "Main St"
+  ]
+ },
+ {
+  "id": 28,
+  "p": 12,
+  "date": "1869",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "J.H. Ashdown tinsmith shop",
+  "place": "room in the building opposite the Hotel du Canada on Post Office street",
+  "fact": "Ashdown began a small tinsmith shop shortly before the rebellion in a room opposite the Hotel du Canada on Post Office street",
+  "quote": "started a small tinsmiths’ shop, in a room in the building now opposite the Hotel du Canada on Post Office street",
+  "tags": [
+   "Ashdown",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 2,
+  "p": 13,
+  "date": "1869",
+  "date_q": "approx",
+  "kind": "population",
+  "subject": "Winnipeg",
+  "place": "Winnipeg",
+  "fact": "In 1869 Winnipeg had only about two dozen houses and under 100 people",
+  "quote": "only about a couple of dozen houses with a population not numbering one hundred souls",
+  "tags": [
+   "population"
+  ]
+ },
+ {
+  "id": 5,
+  "p": 3,
+  "date": "1870",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Saloons of O. Monchamp and John Lennon",
+  "place": "Winnipeg",
+  "fact": "Monchamp's and John Lennon's saloons were busy in 1870",
+  "quote": "The saloons of O. Monchamp and John Lennon were full of thirsty souls",
+  "tags": [
+   "saloon"
+  ]
+ },
+ {
+  "id": 9,
+  "p": 7,
+  "date": "1870",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Jail and Court House",
+  "place": "just outside the wall of Fort Garry",
+  "fact": "The jail and court house was a small log building just outside Fort Garry's wall",
+  "quote": "The Jail and Court House at the time was a small log building just outside the wall of Fort Garry",
+  "tags": [
+   "Fort Garry",
+   "log",
+   "jail"
+  ]
+ },
+ {
+  "id": 10,
+  "p": 7,
+  "date": "1870",
+  "date_q": "approx",
+  "kind": "church",
+  "subject": "Holy Trinity (first)",
+  "place": "Winnipeg",
+  "fact": "In 1869–70 the only church was the very small Holy Trinity, which by 1879 formed the small wing of the old abandoned church",
+  "quote": "There was one church, a very small one, “Holy Trinity,” which then consisted, of what is now the small wing of the old abandoned church",
+  "tags": [
+   "Holy Trinity"
+  ]
+ },
+ {
+  "id": 14,
+  "p": 8,
+  "date": "1870",
+  "date_q": "approx",
+  "kind": "institution",
+  "subject": "Fire engine company",
+  "place": "Winnipeg",
+  "fact": "A volunteer fire engine company used the HBC's engine (in 1879 at Fort Garry)",
+  "quote": "the machine was the one now at Fort Garry",
+  "tags": [
+   "fire engine"
+  ]
+ },
+ {
+  "id": 15,
+  "p": 8,
+  "date": "1870",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Bannatyne & Begg",
+  "place": "store occupied in 1879 by Stobart Eden & Co., China Hall and H.L. Reynold's liquor store",
+  "fact": "Bannatyne & Begg general outfitting store; spring brigade of 1868 over 300 carts",
+  "quote": "in the store at present occupied by Stobart Eden & Co., China Hall, and H. L. Reynold’s Liquor Store",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 25,
+  "p": 12,
+  "date": "1870",
+  "date_q": "by",
+  "kind": "business",
+  "subject": "Monchamp's hostelry",
+  "place": "spot where the Hotel du Canada stands (1879), Post Office street",
+  "fact": "Monchamp started in a small room on Post Office street; by 1870 he had a hostelry and bar where the Hotel du Canada stood in 1879",
+  "quote": "a smart hostelrie and bar on the spot where the Hotel du Canada stands to-day",
+  "tags": [
+   "hotel",
+   "Hotel du Canada",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 36,
+  "p": 16,
+  "date": "1870",
+  "date_q": "approx",
+  "kind": "church",
+  "subject": "Knox Church (first)",
+  "place": "Winnipeg",
+  "fact": "The Presbyterians were building Knox Church in 1870 (meeting 10 June 1870 to finish it); by 1879 'lately abandoned and now used as a stable or storehouse'",
+  "quote": "the Presbyterians were building “Knox Church,” (lately abandoned and now used as a stable or storehouse)",
+  "tags": [
+   "Knox"
+  ]
+ },
+ {
+  "id": 40,
+  "p": 17,
+  "date": "1870",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "McArthur & Martin lumber",
+  "place": "Winnipeg (mill on Lake Winnipeg)",
+  "fact": "McArthur & Martin bought McKenny's Lake Winnipeg saw mill and started the lumber business in town; building began in earnest",
+  "quote": "as building operations were commenced in earnest they were hardly able to supply the demand",
+  "tags": [
+   "lumber"
+  ]
+ },
+ {
+  "id": 41,
+  "p": 17,
+  "date": "1870",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "A.E. Wilson general store; James Stewart Medical Hall",
+  "place": "McDermott's row",
+  "fact": "Wilson (later Wilson & Hyman) opened a general store and Stewart a Medical Hall, both in McDermott's row",
+  "quote": "both in McDermott’s row",
+  "tags": [
+   "McDermott's row"
+  ]
+ },
+ {
+  "id": 3,
+  "p": 3,
+  "date": "1870-08-23",
+  "date_q": "exact",
+  "kind": "event",
+  "subject": "Wolseley expedition enters Fort Garry",
+  "place": "Fort Garry",
+  "fact": "Col. Wolseley with the 60th Rifles (350 men) entered Fort Garry; Riel and O'Donoghue left minutes before",
+  "quote": "On the morning of Tuesday, the 23rd of August, 1870, Col. Wolseley ... entered Fort Garry",
+  "tags": [
+   "Fort Garry",
+   "military"
+  ]
+ },
+ {
+  "id": 4,
+  "p": 4,
+  "date": "1870-08-31",
+  "date_q": "exact",
+  "kind": "event",
+  "subject": "Ontario Rifles arrive",
+  "place": "Fort Garry",
+  "fact": "Part of the Ontario Rifles arrived; the battalion then quartered in Fort Garry after the 60th left",
+  "quote": "On the 31st of August a portion of the Ontario Rifles arrived",
+  "tags": [
+   "Fort Garry",
+   "military"
+  ]
+ },
+ {
+  "id": 32,
+  "p": 14,
+  "date": "1870-09",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Davis House",
+  "place": "Main road",
+  "fact": "Emmerling sold to R.A. Davis, who renamed it the Davis House",
+  "quote": "R. A. Davis was the fortunate purchaser of the Emmerling Hotel property",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 31,
+  "p": 14,
+  "date": "1870-09-02",
+  "date_q": "exact",
+  "kind": "event",
+  "subject": "Lt. Gov. Archibald arrives",
+  "place": "Fort Garry",
+  "fact": "Archibald arrived 2 Sept 1870 and held a levee on the 6th at Hudson's Bay House (later the Governor's residence); last 60th Rifles left 3 Sept",
+  "quote": "On the night of Friday the 2nd Sept., 1870, Lieut. Gov. Archibald arrived at Fort Garry",
+  "tags": [
+   "Fort Garry",
+   "Governor's residence"
+  ]
+ },
+ {
+  "id": 33,
+  "p": 15,
+  "date": "1870-10",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Manitoban printing office",
+  "place": "building lately occupied by the New Nation",
+  "fact": "Cunningham & Coldwell opened their printing office in the building the New Nation had used",
+  "quote": "opened a printing office in the building lately occupied by the New Nation",
+  "tags": [
+   "newspaper"
+  ]
+ },
+ {
+  "id": 34,
+  "p": 15,
+  "date": "1870-10",
+  "date_q": "approx",
+  "kind": "institution",
+  "subject": "Post Office moved",
+  "place": "building occupied in 1879 by the Commercial Hotel, Post Office street",
+  "fact": "Begg moved the post office from Bannatyne & Begg's store to the building later the Commercial Hotel on Post Office street; it stayed until the Dominion moved it to the new building on Main street",
+  "quote": "placed in the building now occupied by the Commercial Hotel, on Post Office street",
+  "tags": [
+   "post office",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 8,
+  "p": 6,
+  "date": "1870-10-15",
+  "date_q": "exact",
+  "kind": "institution",
+  "subject": "The Manitoban newspaper",
+  "place": "Winnipeg",
+  "fact": "New Nation ran until 15 Oct 1870 when Coldwell & Cunningham bought the plant and began the Manitoban; Nor'-Wester was the only weekly before, seized by Riel Jan 1870",
+  "quote": "continued in existence until the 15th October, 1870, when Messrs. Coldwell & Cunningham purchased the plant",
+  "tags": [
+   "newspaper"
+  ]
+ },
+ {
+  "id": 39,
+  "p": 16,
+  "date": "1870-10-19",
+  "date_q": "exact",
+  "kind": "transport",
+  "subject": "Telegraph line Pembina–Winnipeg planned",
+  "place": "Pembina–Winnipeg",
+  "fact": "North-Western Telegraph Co. sought poles for a telegraph line from Pembina to Winnipeg",
+  "quote": "for the erection of a telegraph line from Pembina to Winnipeg",
+  "tags": [
+   "telegraph"
+  ]
+ },
+ {
+  "id": 35,
+  "p": 16,
+  "date": "1870-11",
+  "date_q": "by",
+  "kind": "school",
+  "subject": "Point Douglas school house",
+  "place": "Point Douglas",
+  "fact": "A school house had been built in Point Douglas by Nov 1870 (concert 23 Nov)",
+  "quote": "A school house having been erected in Point Douglas",
+  "tags": [
+   "school",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 37,
+  "p": 16,
+  "date": "1870-11",
+  "date_q": "approx",
+  "kind": "person",
+  "subject": "J.W. Taylor, U.S. Consul",
+  "place": "Winnipeg",
+  "fact": "J.W. Taylor arrived early Nov 1870 as American Consul",
+  "quote": "In the early part of November, ‘70, Mr. J. W. Taylor arrived in Winnipeg",
+  "tags": [
+   "Taylor"
+  ]
+ },
+ {
+  "id": 38,
+  "p": 17,
+  "date": "1870-11",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "U.S. Consulate",
+  "place": "upper floor of F. Gingras' store building",
+  "fact": "Taylor put the U.S. Consulate in the upper part of Gingras' store building",
+  "quote": "removed his quarters to the upper portion of the building used by Mr. F. Gingras as a store",
+  "tags": [
+   "Taylor",
+   "consulate"
+  ]
+ },
+ {
+  "id": 43,
+  "p": 18,
+  "date": "1870-12",
+  "date_q": "approx",
+  "kind": "population",
+  "subject": "Winnipeg census 1870",
+  "place": "Winnipeg",
+  "fact": "The 1870 census counted 215 people in Winnipeg",
+  "quote": "the number of inhabitants in Winnipeg to be 215 persons",
+  "tags": [
+   "population"
+  ]
+ },
+ {
+  "id": 42,
+  "p": 17,
+  "date": "1870-12-16",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Theatre Royal (Bannatyne's building)",
+  "place": "Bannatyne's building in rear of Bannatyne & Begg's store; in 1879 Jack Benson's feed stable",
+  "fact": "Ontario Rifles' Theatre Royal opened in a Bannatyne building behind the store, later Jack Benson's feed stable",
+  "quote": "in rear of the store (the same which is now used by Jack Benson as a feed stable)",
+  "tags": [
+   "theatre"
+  ]
+ },
+ {
+  "id": 44,
+  "p": 19,
+  "date": "1870-12-17",
+  "date_q": "exact",
+  "kind": "church",
+  "subject": "Holy Trinity addition",
+  "place": "Holy Trinity",
+  "fact": "An addition to Holy Trinity opened unfinished on Sunday 17 Dec 1870; enlarged church held about 400",
+  "quote": "An addition to Holy Trinity was nearly completed and opened to the public in an unfinished state, on Sunday Dec. 17th, 1870",
+  "tags": [
+   "Holy Trinity"
+  ]
+ },
+ {
+  "id": 63,
+  "p": 30,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "George Findlay shop at Devlin's hotel",
+  "place": "Devlin's hotel, a little south of Dufour & Co.'s auction mart (1879)",
+  "fact": "Findlay opened a shop at Devlin's hotel, a little south of where Dufour's auction mart was in 1879",
+  "quote": "opened a shop at Devlin’s hotel, a little south of where Dufour & Co’s auction mart is today",
+  "tags": [
+   "Devlin",
+   "Dufour"
+  ]
+ },
+ {
+  "id": 66,
+  "p": 31,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "transport",
+  "subject": "Flat-boating on the Red",
+  "place": "Red River",
+  "fact": "Billy Smith and Mr. McLean made flat-boating a regular business; it became a favourite way to bring supplies",
+  "quote": "flat-boating on the Red River became a very favorite method for bringing in supplies",
+  "tags": [
+   "flatboat"
+  ]
+ },
+ {
+  "id": 71,
+  "p": 34,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Bannatyne's residence (second)",
+  "place": "Winnipeg",
+  "fact": "Bannatyne began the fine residence he lived in (1879)",
+  "quote": "Mr. A. G. B. Bannatyne commenced the fine residence in which he now resides",
+  "tags": [
+   "residence"
+  ]
+ },
+ {
+  "id": 72,
+  "p": 34,
+  "date": "1871",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Ashdown's store on Main Street",
+  "place": "Main Street (later Ashdown's brick block site)",
+  "fact": "Ashdown built a 20 x 40 ft two-storey flat-roofed tin-covered store on Main St in 1871; moved shortly before 1879 for Ashdown's brick block",
+  "quote": "The size of Mr. Ashdown’s premises erected in 1871 was 20 x 40, two storeys; it was flat roofed and covered with tin",
+  "tags": [
+   "Ashdown",
+   "Main St",
+   "tin"
+  ]
+ },
+ {
+  "id": 73,
+  "p": 34,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "A.M. Brown & Co. store",
+  "place": "Winnipeg (later enlarged; C.W. Radiger & Bro.)",
+  "fact": "A.M. Brown & Co. built a fine store, later enlarged and occupied by C.W. Radiger & Bro.",
+  "quote": "These premises were afterwards enlarged and occupied by C. W. Radiger & Bro.",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 74,
+  "p": 34,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "F. Gingras' residence",
+  "place": "standing by itself opposite Stobart, Eden & Co.'s",
+  "fact": "Gingras completed his house, standing alone opposite Stobart, Eden & Co.'s (1879)",
+  "quote": "Mr. F. Gingras completed his private residence, where it stands to-day by itself, opposite Stobart, Eden & Co’s",
+  "tags": [
+   "residence"
+  ]
+ },
+ {
+  "id": 75,
+  "p": 34,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Dr. C.J. Bird's dwelling; Strang house",
+  "place": "Winnipeg (Strang's in rear of Gingras' house)",
+  "fact": "Bird built the dwelling occupied in 1879 by Dr. Cowan; Strang built a house behind Gingras'",
+  "quote": "Dr. C. J. Bird built the dwelling now occupied by Dr. Cowan",
+  "tags": [
+   "residence"
+  ]
+ },
+ {
+  "id": 76,
+  "p": 34,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Point Douglas houses 1871",
+  "place": "Point Douglas",
+  "fact": "Houses built at Point Douglas: Hon. J. Sutherland, Alex. Sutherland jr., QM Armstrong, W.G. Fonseca, Wm. Logan, J. Hackett",
+  "quote": "At Point Douglas a number of houses were erected",
+  "tags": [
+   "Point Douglas",
+   "residence"
+  ]
+ },
+ {
+  "id": 77,
+  "p": 34,
+  "date": "1871",
+  "date_q": "exact",
+  "kind": "church",
+  "subject": "Grace Church dimensions",
+  "place": "Winnipeg",
+  "fact": "Grace Church 30 x 50 ft with an 18 x 20 lecture room/vestry behind, eight stained glass windows, vestibule and spire; parsonage adjoining",
+  "quote": "The building was 30x50, with a lecture room or vestry behind 18x20",
+  "tags": [
+   "Grace Church"
+  ]
+ },
+ {
+  "id": 78,
+  "p": 35,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "institution",
+  "subject": "Gaol moved to Lower Fort Garry",
+  "place": "Stone Fort",
+  "fact": "The court house/jail was inadequate; a building at the Stone Fort was rented as gaol",
+  "quote": "a building at the Stone Fort was rented for a Gaol",
+  "tags": [
+   "jail",
+   "Lower Fort Garry"
+  ]
+ },
+ {
+  "id": 79,
+  "p": 35,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "G.H. Kelland's carpenter shop",
+  "place": "log building near the Temperance Hall (1879)",
+  "fact": "Kelland's carpenter business was in a log building near the Temperance Hall in 1879",
+  "quote": "in the log building near the Temperance Hall",
+  "tags": [
+   "log"
+  ]
+ },
+ {
+  "id": 80,
+  "p": 35,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Spice's brick yard",
+  "place": "near Main Road behind E. Shore's store, a little north of the City Hall",
+  "fact": "Spice started a brick yard behind Shore's store, north of City Hall; short-lived",
+  "quote": "started a brick yard, close to the Main Road (now Main Street), behind Mr. E. Shore’s store, a little north of the City Hall",
+  "tags": [
+   "brick"
+  ]
+ },
+ {
+  "id": 87,
+  "p": 38,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "McDermott's mill",
+  "place": "near the foot of Post Office street",
+  "fact": "Chisholm & Bubar rented and ran McDermott's mill near the foot of Post Office St",
+  "quote": "having rented McDermott’s mill near the foot of Post Office Street",
+  "tags": [
+   "mill",
+   "McDermott"
+  ]
+ },
+ {
+  "id": 88,
+  "p": 38,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "fire",
+  "subject": "Hackett's bakery fire (saved)",
+  "place": "Winnipeg",
+  "fact": "Hackett's bread shop nearly burned; the engine was useless for lack of water, bucket brigade saved it",
+  "quote": "nearly had his .shop burned down over his ears",
+  "tags": [
+   "fire",
+   "bakery"
+  ]
+ },
+ {
+  "id": 92,
+  "p": 40,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Dr. Schultz's brick buildings near Brouse's Hotel",
+  "place": "neighbourhood of Brouse's Hotel (1879)",
+  "fact": "Schultz continued erecting brick buildings near where Brouse's Hotel was in 1879",
+  "quote": "Dr. Schultz to erect brick buildings in the neighborhood of where Brouse’s Hotel now is",
+  "tags": [
+   "brick"
+  ]
+ },
+ {
+  "id": 94,
+  "p": 41,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Dr. Bird's drug store (soda fountain)",
+  "place": "where Dr. Cowan resides (1879)",
+  "fact": "First soda fountain, in Dr. Bird's drug store (later Dr. Cowan's residence)",
+  "quote": "set in operation in his drug store, where Dr. Cowan now resides",
+  "tags": [
+   "drug store"
+  ]
+ },
+ {
+  "id": 96,
+  "p": 42,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "R. Simpson's reading room",
+  "place": "Post Office Street",
+  "fact": "Simpson's reading room on Post Office Street",
+  "quote": "the snug reading-room of Mr. R. Simpson on Post Office Street",
+  "tags": [
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 97,
+  "p": 42,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Sutherland & Gunn store",
+  "place": "Point Douglas",
+  "fact": "Sutherland & Gunn started a general store at Point Douglas",
+  "quote": "A general store business was started about this time at Point Douglas",
+  "tags": [
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 98,
+  "p": 44,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Lusted's waggon shop moves to Point Douglas",
+  "place": "Point Douglas (where his residence stands, 1879)",
+  "fact": "Thomas Lusted moved his waggon shop from town to Point Douglas",
+  "quote": "Thomas Lusted removed his waggon shop from the town to Point Douglas",
+  "tags": [
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 100,
+  "p": 44,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Manitoban moves; Post Office enlarged",
+  "place": "Post Office street",
+  "fact": "The Manitoban moved to a larger building on the same street; the Post Office expanded into the end of the building it vacated",
+  "quote": "the Post Office was enlarged by moving into the end of the building just vacated by the Manitoban",
+  "tags": [
+   "post office",
+   "newspaper"
+  ]
+ },
+ {
+  "id": 105,
+  "p": 47,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "J. & D. McVicar move to Point Douglas",
+  "place": "Point Douglas",
+  "fact": "McVicars moved their store to Point Douglas",
+  "quote": "moved their store to Point Douglas",
+  "tags": [
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 108,
+  "p": 49,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Dominion Lands / Receiver-General offices",
+  "place": "building occupied in 1879 by the Standard Printing Co. (the old HBC branch store)",
+  "fact": "Dominion Lands, Assistant Receiver-General and Inspector of Surveys offices opened in the building later the Standard Printing Co.",
+  "quote": "in the building now occupied by the Standard Printing Company",
+  "tags": [
+   "government"
+  ]
+ },
+ {
+  "id": 109,
+  "p": 50,
+  "date": "1871",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "White Saloon (McIntyre & McIvor)",
+  "place": "Winnipeg (cf. map no. 21: McKenny & Larsen's storehouse, later McIvor & McIntyre's saloon)",
+  "fact": "McIntyre & McIvor established the White Saloon in 1871",
+  "quote": "Messrs. McIntyre & McIvor established the White Saloon in 1871",
+  "tags": [
+   "saloon"
+  ]
+ },
+ {
+  "id": 110,
+  "p": 50,
+  "date": "1871",
+  "date_q": "approx",
+  "kind": "flood",
+  "subject": "Logan's farm west of Main wet",
+  "place": "Logan's farm (Point Douglas), just west of Main Street",
+  "fact": "Much of Logan's farm just west of Main St was under water part of each year (1871)",
+  "quote": "a large portion of the farm just westward of Main Street, was inundated with water a portion of the year",
+  "tags": [
+   "drainage",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 46,
+  "p": 20,
+  "date": "1871-01",
+  "date_q": "approx",
+  "kind": "church",
+  "subject": "Grace Church tenders",
+  "place": "Winnipeg",
+  "fact": "Rev. George Young called tenders to build Grace Church in spring 1871",
+  "quote": "tenders for the erection of Grace Church in the Spring were called for",
+  "tags": [
+   "Grace Church",
+   "Methodist"
+  ]
+ },
+ {
+  "id": 48,
+  "p": 20,
+  "date": "1871-01",
+  "date_q": "approx",
+  "kind": "government",
+  "subject": "First Parliament in Bannatyne's house",
+  "place": "Bannatyne's residence, directly behind Parson & Richardson's book store (1879); since burned",
+  "fact": "The government leased Bannatyne's house for the legislature (three large rooms at the south end plus one upstairs); it later burned",
+  "quote": "The Building (since destroyed by fire), stood directly behind where Parson & Richardson’s Book Store stands at present",
+  "tags": [
+   "Parliament",
+   "fire"
+  ]
+ },
+ {
+  "id": 45,
+  "p": 20,
+  "date": "1871-01-01",
+  "date_q": "by",
+  "kind": "church",
+  "subject": "Holy Trinity enlargement completed",
+  "place": "Holy Trinity",
+  "fact": "The enlargement of Holy Trinity was completed by 1 Jan 1871",
+  "quote": "The enlargement of “Holy Trinity” was finally completed by the 1st January, 1871",
+  "tags": [
+   "Holy Trinity"
+  ]
+ },
+ {
+  "id": 47,
+  "p": 20,
+  "date": "1871-01-17",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "First auction (Fonseca)",
+  "place": "Henry McKenny's store",
+  "fact": "First auctioneer W.G. Fonseca held a sale in McKenny's store",
+  "quote": "advertising an extensive sale in Henry McKenny’s store, on the 17th January, 1871",
+  "tags": [
+   "auction"
+  ]
+ },
+ {
+  "id": 49,
+  "p": 21,
+  "date": "1871-02",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "First barber",
+  "place": "room over Monchamp's saloon, Post Office street",
+  "fact": "The first barber worked from a room over Monchamp's saloon",
+  "quote": "having hired a room over Monchamp’s saloon, on Post Office Street",
+  "tags": [
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 50,
+  "p": 21,
+  "date": "1871-02",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "McDermott's large building (Indian Department)",
+  "place": "near the foot of Post Office street",
+  "fact": "Andrew McDermott's large building near the foot of Post Office street hosted the citizens' ball; it was occupied for a time by the Indian Department",
+  "quote": "the large building belonging to Mr. Andrew McDermott near the foot of Post-Office street, (and occupied by the Indian Department for a time)",
+  "tags": [
+   "McDermott",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 52,
+  "p": 24,
+  "date": "1871-03",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "B. Deacon watchmaker",
+  "place": "over the Manitoban office",
+  "fact": "First watchmaker opened over the Manitoban office",
+  "quote": "B. Deacon opened a watchmaker’s shop over the Manitoban Office",
+  "tags": [
+   "shop"
+  ]
+ },
+ {
+  "id": 56,
+  "p": 28,
+  "date": "1871-03",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Manitoba Brewery Co.",
+  "place": "Silver Heights",
+  "fact": "Manitoba Brewery Co. called tenders for buildings at Silver Heights",
+  "quote": "Tenders were solicited for the erection of the necessary buildings at Silver Heights",
+  "tags": [
+   "brewery",
+   "Silver Heights"
+  ]
+ },
+ {
+  "id": 53,
+  "p": 25,
+  "date": "1871-03-15",
+  "date_q": "exact",
+  "kind": "government",
+  "subject": "First Legislature opens",
+  "place": "Parliament House (Bannatyne's)",
+  "fact": "Governor Archibald opened the first Local Parliament",
+  "quote": "on the 15th March the first meeting of the Local Parliament was opened",
+  "tags": [
+   "Parliament"
+  ]
+ },
+ {
+  "id": 54,
+  "p": 26,
+  "date": "1871-03-23",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "Alex. McArthur's store",
+  "place": "Main street, next to the Davis House",
+  "fact": "First customs seizure at McArthur's store next to the Davis House",
+  "quote": "McArthur’s store, on Main street, next to the Davis House, was carried by storm",
+  "tags": [
+   "Main St"
+  ]
+ },
+ {
+  "id": 55,
+  "p": 27,
+  "date": "1871-04",
+  "date_q": "approx",
+  "kind": "steamboat",
+  "subject": "Selkirk (Hill, Griggs & Co.)",
+  "place": "St. Paul/Georgetown–Winnipeg",
+  "fact": "The Selkirk was the only bonded boat on the Red in spring 1871; the HBC's International was not bonded and delayed",
+  "quote": "Hill, Griggs & Co.’s new Steamer, the Selkirk, was ready to start for Winnipeg, she was the only bonded boat on the river",
+  "tags": [
+   "steamboat",
+   "Selkirk",
+   "International"
+  ]
+ },
+ {
+  "id": 59,
+  "p": 29,
+  "date": "1871-04",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Bannatyne & Begg store tin roof",
+  "place": "store used in 1879 as China Hall by Stobart, Eden & Co.",
+  "fact": "First tin roof in Winnipeg, on Bannatyne & Begg's store, by Ashdown",
+  "quote": "The first experiment of roofing with tin was made about this time by Bannatyne & Begg",
+  "tags": [
+   "roof",
+   "tin"
+  ]
+ },
+ {
+  "id": 61,
+  "p": 30,
+  "date": "1871-04",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Bannatyne & Begg's levee warehouse (first warehouse on the levee)",
+  "place": "spot where warehouse No. 6 stands (1879), foot of Post Office street",
+  "fact": "Bannatyne & Begg fitted up a building as the first warehouse on the levee; Begg levelled the bank with a horse and scraper — the first levee in the city",
+  "quote": "fitted up a building for the purpose, on the spot where warehouse No. 6 stands at present",
+  "tags": [
+   "warehouse",
+   "levee",
+   "landing"
+  ]
+ },
+ {
+  "id": 57,
+  "p": 28,
+  "date": "1871-04-05",
+  "date_q": "exact",
+  "kind": "institution",
+  "subject": "Nor'West Engine Company No. 1",
+  "place": "Winnipeg",
+  "fact": "Fire engine company revived with the HBC engine",
+  "quote": "The Company was named “ The Nor’West Engine Company No. 1.",
+  "tags": [
+   "fire engine"
+  ]
+ },
+ {
+  "id": 58,
+  "p": 28,
+  "date": "1871-04-10",
+  "date_q": "exact",
+  "kind": "church",
+  "subject": "Grace Church (Methodist) construction begins",
+  "place": "Main street (north end of 1871 grading)",
+  "fact": "Rev. Geo. Young began building Grace Church 10 April 1871",
+  "quote": "On the 10th April, ‘71, Rev. Geo. Young commenced building operations on “Grace Church,”",
+  "tags": [
+   "Grace Church"
+  ]
+ },
+ {
+  "id": 60,
+  "p": 29,
+  "date": "1871-04-29",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Selkirk lands at the foot of Post Office street",
+  "place": "foot of Post Office street (Red River)",
+  "fact": "Selkirk (Capt. Alex. Griggs) arrived 29 April 1871 and landed freight at the foot of Post Office street",
+  "quote": "that steamer landed her freight at the foot of Post-office Street",
+  "tags": [
+   "steamboat",
+   "landing",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 65,
+  "p": 31,
+  "date": "1871-05",
+  "date_q": "approx",
+  "kind": "street",
+  "subject": "Post Office Street graded",
+  "place": "Post Office Street",
+  "fact": "Post Office St graded with two culverts and tap drains — the beginning of street-making; no sidewalks yet",
+  "quote": "Post Office Street was also graded, and furnished with two culverts and tap drains",
+  "tags": [
+   "Post Office street",
+   "street"
+  ]
+ },
+ {
+  "id": 69,
+  "p": 33,
+  "date": "1871-05",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "First livery stable (William Harvey)",
+  "place": "Winnipeg",
+  "fact": "William Harvey established the first livery stable in May 1871, still in business 1879",
+  "quote": "The first livery stable in the city was established in May, ‘71, by our friend William Harvey",
+  "tags": [
+   "livery",
+   "Harvey"
+  ]
+ },
+ {
+  "id": 68,
+  "p": 32,
+  "date": "1871-05-03",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "Manitoba Brick and Pottery Co.",
+  "place": "Winnipeg",
+  "fact": "Incorporated 1871; Chicago machinery failed on local clay, so hand-made brick",
+  "quote": "The company afterwards manufactured hand-made brick",
+  "tags": [
+   "brick"
+  ]
+ },
+ {
+  "id": 64,
+  "p": 31,
+  "date": "1871-05-10",
+  "date_q": "exact",
+  "kind": "street",
+  "subject": "Main Street surveyed and graded",
+  "place": "Main Street, from near Grace Church to the Court House",
+  "fact": "Main St surveyed for grading from near Grace Church to the Court House; graded 32 ft wide with a rod each side for sidewalks, cambered 3 ft",
+  "quote": "The street was then graded to a width of 32 feet, leaving one rod on each side for sidewalks",
+  "tags": [
+   "Main St",
+   "street"
+  ]
+ },
+ {
+  "id": 67,
+  "p": 32,
+  "date": "1871-05-28",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Fort Garry wall collapse by the HBC store",
+  "place": "Fort Garry, wall in front of the HBC store",
+  "fact": "A large part of Fort Garry's wall in front of the store fell, leaving a gap; not rebuilt — the HBC re-arranged the store to front directly on Main Street",
+  "quote": "a large portion of the wall of Fort Garry, just in front of where the present store is, tumbled over, leaving a huge gap",
+  "tags": [
+   "Fort Garry",
+   "wall",
+   "HBC store"
+  ]
+ },
+ {
+  "id": 81,
+  "p": 35,
+  "date": "1871-06",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Dr. Schultz's brick buildings",
+  "place": "behind Schultz's store",
+  "fact": "Schultz built small brick buildings behind his store (auctioneers' stands in 1879; John F. Bain's law office upstairs from June 1871)",
+  "quote": "Dr. Schultz erected some small compact buildings of brick, behind his then store",
+  "tags": [
+   "brick"
+  ]
+ },
+ {
+  "id": 62,
+  "p": 30,
+  "date": "1871-06-01",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "International's first trip (Kittson)",
+  "place": "Georgetown–Winnipeg",
+  "fact": "Kittson took over the International; first arrival in Winnipeg 1 June 1871",
+  "quote": "she did not arrive in Winnipeg on her first trip from Georgetown, until 1st June",
+  "tags": [
+   "steamboat",
+   "International"
+  ]
+ },
+ {
+  "id": 70,
+  "p": 33,
+  "date": "1871-06-03",
+  "date_q": "exact",
+  "kind": "event",
+  "subject": "Brawl opposite the Davis House",
+  "place": "Main street opposite the Davis House",
+  "fact": "Volunteers and Métis fought in the street outside the Davis House",
+  "quote": "On the 3rd of June a disgraceful affair occurred opposite the Davis House",
+  "tags": [
+   "Davis House"
+  ]
+ },
+ {
+  "id": 82,
+  "p": 36,
+  "date": "1871-06-14",
+  "date_q": "by",
+  "kind": "building",
+  "subject": "Bannatyne & Begg's wharf",
+  "place": "foot of Post Office street",
+  "fact": "Wharf storage charges notice",
+  "quote": "BANNATYNE & BIGG’S WHARF",
+  "tags": [
+   "wharf",
+   "landing"
+  ]
+ },
+ {
+  "id": 85,
+  "p": 38,
+  "date": "1871-07",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Custom House moved",
+  "place": "one of McDermott's large buildings (lately Miss Bannatyne's school)",
+  "fact": "Custom House moved into a large McDermott building lately used as Miss Bannatyne's school, until the new Custom House was built",
+  "quote": "The Custom House about this time was removed to one of Mr. McDermott’s large buildings",
+  "tags": [
+   "custom house",
+   "McDermott"
+  ]
+ },
+ {
+  "id": 86,
+  "p": 38,
+  "date": "1871-07",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Queen's Hotel (later Cronn's Home)",
+  "place": "Winnipeg",
+  "fact": "Sinclair & Adams opened the Queen's Hotel",
+  "quote": "The Queen’s Hotel, since known as Cronn’s Home, was now opened",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 83,
+  "p": 37,
+  "date": "1871-07-04",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Governor's residence at Silver Heights",
+  "place": "Silver Heights",
+  "fact": "In July 1871 the Lieutenant-Governor's residence was at Silver Heights",
+  "quote": "the Governor’s residence, which then was at Silver Heights",
+  "tags": [
+   "Silver Heights"
+  ]
+ },
+ {
+  "id": 51,
+  "p": 23,
+  "date": "1871-07-28",
+  "date_q": "by",
+  "kind": "building",
+  "subject": "Court House (wooden wing)",
+  "place": "Winnipeg",
+  "fact": "The 1871 court house was the wooden wing of the 1879 building (County Court and Prothonotary offices); built by Hon. J. Sutherland and bought by the government",
+  "quote": "The court house at that time, was the wooden wing of the present building",
+  "tags": [
+   "court house"
+  ]
+ },
+ {
+  "id": 91,
+  "p": 40,
+  "date": "1871-08",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Theatre Royal becomes immigrant house",
+  "place": "Bannatyne's building",
+  "fact": "The Government fitted up the Theatre Royal as an immigrant house",
+  "quote": "The “Theatre Royal” was now fitted up as an immigrant house",
+  "tags": [
+   "immigrant house"
+  ]
+ },
+ {
+  "id": 90,
+  "p": 40,
+  "date": "1871-08-12",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Ashdown moves to Main Street",
+  "place": "Main street",
+  "fact": "Ashdown moved into his new Main St store about 12 Aug 1871; Main St then thought hardly central enough",
+  "quote": "About the 12th August, ‘71. Mr. Ashdown, removed into his store, on Main street",
+  "tags": [
+   "Ashdown",
+   "Main St"
+  ]
+ },
+ {
+  "id": 93,
+  "p": 41,
+  "date": "1871-09-11",
+  "date_q": "exact",
+  "kind": "transport",
+  "subject": "First stage coach",
+  "place": "Winnipeg",
+  "fact": "First (tri-weekly) stage arrived from Pembina with six passengers",
+  "quote": "The first stage arrived in Winnipeg, on Monday, the 11th September, 1871",
+  "tags": [
+   "stage"
+  ]
+ },
+ {
+  "id": 95,
+  "p": 42,
+  "date": "1871-09-17",
+  "date_q": "exact",
+  "kind": "church",
+  "subject": "Grace Church dedicated",
+  "place": "Winnipeg",
+  "fact": "Grace Church dedicated; builders Dawson & Gardner",
+  "quote": "On Sunday, the 17th September, 1871, the dedication of Grace Church took place",
+  "tags": [
+   "Grace Church"
+  ]
+ },
+ {
+  "id": 102,
+  "p": 45,
+  "date": "1871-10-16",
+  "date_q": "exact",
+  "kind": "school",
+  "subject": "Manitoba College opened",
+  "place": "Winnipeg",
+  "fact": "Manitoba College opened with Rev. John Bryce",
+  "quote": "The Manitoba College was opened on the 16th October",
+  "tags": [
+   "college"
+  ]
+ },
+ {
+  "id": 99,
+  "p": 44,
+  "date": "1871-10-31",
+  "date_q": "exact",
+  "kind": "school",
+  "subject": "Winnipeg Public School (Point Douglas)",
+  "place": "Point Douglas",
+  "fact": "A new school opened at Point Douglas, master Luxton",
+  "quote": "On the 31st October, ‘71, a new school was opened at Point Douglas",
+  "tags": [
+   "school",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 101,
+  "p": 45,
+  "date": "1871-11",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "Bannatyne & Begg dissolved",
+  "place": "Winnipeg",
+  "fact": "Firm dissolved early Nov 1871",
+  "quote": "In the beginning of November, 1871, the firm of Bannatyne & Begg dissolved",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 104,
+  "p": 46,
+  "date": "1871-11",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "J.R. Benson's first livery stable",
+  "place": "old log stable on the east side of the Temperance Hall (Geo. Kellond's carpenter shop in 1879)",
+  "fact": "Benson opened a livery in the old log stable east of the Temperance Hall",
+  "quote": "The building which he first used was the old log stable now occupied by Geo. Kellond as a carpenter shop on the east side of Temperance Hall",
+  "tags": [
+   "livery",
+   "log",
+   "Temperance Hall"
+  ]
+ },
+ {
+  "id": 103,
+  "p": 46,
+  "date": "1871-11-18",
+  "date_q": "exact",
+  "kind": "event",
+  "subject": "Second Expedition arrives",
+  "place": "Winnipeg",
+  "fact": "Second expedition of volunteers arrived under Capt. Scott",
+  "quote": "On the 18th November, 1871, the Second Expedition of Volunteers from Canada arrived",
+  "tags": [
+   "military"
+  ]
+ },
+ {
+  "id": 107,
+  "p": 48,
+  "date": "1871-11-20",
+  "date_q": "exact",
+  "kind": "transport",
+  "subject": "Telegraph reaches Winnipeg",
+  "place": "Fort Garry",
+  "fact": "Telegraph via Pembina completed to Winnipeg; first messages Archibald–Lisgar",
+  "quote": "On the 20th November, the telegraph line, via Pembina, from the east, was completed to this city",
+  "tags": [
+   "telegraph"
+  ]
+ },
+ {
+  "id": 106,
+  "p": 47,
+  "date": "1871-11-30",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Hall over Mr. Boyd's store",
+  "place": "Winnipeg",
+  "fact": "St Andrew's Day dinner in the hall over Boyd's store",
+  "quote": "in the hall over Mr. Boyd’s store",
+  "tags": [
+   "hall"
+  ]
+ },
+ {
+  "id": 111,
+  "p": 51,
+  "date": "1871-12-27",
+  "date_q": "by",
+  "kind": "building",
+  "subject": "Bernard R. Ross's new building",
+  "place": "Winnipeg",
+  "fact": "Masonic ball in the building newly erected by Bernard R. Ross",
+  "quote": "in the building newly erected by Bernard R. Ross",
+  "tags": [
+   "hall"
+  ]
+ },
+ {
+  "id": 115,
+  "p": 56,
+  "date": "1872",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Royal Canadian Hotel (later Brouse's Hotel)",
+  "place": "Winnipeg (Brouse's Hotel in 1879)",
+  "fact": "Built by Dr. Schultz in brick, new in 1872 as the Royal Canadian; Brouse's Hotel by 1879. Schultz was first to make and build with brick (Charley Land's St. James bricks mostly for chimneys)",
+  "quote": "The name of Brouse’s Hotel was the “Royal Canadian” in 1872, just then built",
+  "tags": [
+   "hotel",
+   "brick",
+   "Brouse"
+  ]
+ },
+ {
+  "id": 116,
+  "p": 56,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Billiard hall and saloon (J.F. Moore & Co.)",
+  "place": "house occupied in 1879 by T.A. Lundy, Post Office Street",
+  "fact": "Lundy's 1879 house on Post Office St was a billiard hall and saloon in 1872",
+  "quote": "The house now occupied by T. A. Lundy ... on Post Office Street, was in ‘72 a billiard hall and saloon",
+  "tags": [
+   "Post Office street",
+   "saloon"
+  ]
+ },
+ {
+  "id": 117,
+  "p": 56,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Manitoba Brewery begins brewing",
+  "place": "Silver Heights",
+  "fact": "Brewery finally began brewing at Silver Heights; distance from town hurt it",
+  "quote": "the long distance from town (Silver Heights) being found a great obstacle",
+  "tags": [
+   "brewery",
+   "Silver Heights"
+  ]
+ },
+ {
+  "id": 119,
+  "p": 57,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Begg's store in Brown's Block",
+  "place": "Brown's Block",
+  "fact": "Begg sold groceries, boots and shoes in Brown's Block in 1872",
+  "quote": "in Brown’s Block",
+  "tags": [
+   "Brown's Block"
+  ]
+ },
+ {
+  "id": 120,
+  "p": 59,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "school",
+  "subject": "Manitoba College building at Kildonan",
+  "place": "Kildonan",
+  "fact": "New Manitoba College building at Kildonan under construction in 1872; by 1879 the college was in Winnipeg",
+  "quote": "the building of their new college in Kildonan was being rapidly pushed forward",
+  "tags": [
+   "college"
+  ]
+ },
+ {
+  "id": 122,
+  "p": 60,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Ashdown's store enlarged; Davis House enlarged",
+  "place": "Main Street",
+  "fact": "Ashdown enlarged his premises again; the Davis House was enlarged considerably and refitted (1872)",
+  "quote": "The Davis House was also enlarged very considerably",
+  "tags": [
+   "Ashdown",
+   "Davis House"
+  ]
+ },
+ {
+  "id": 123,
+  "p": 60,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "bridge",
+  "subject": "Tumble-down bridge opposite Wright's store; later 'Brown's Bridge'",
+  "place": "nearly opposite Arch. Wright's store (1879), Main Street",
+  "fact": "A rickety bridge stood nearly opposite Wright's 1879 store in 1872; later replaced by 'Brown's Bridge' (after A.M. Brown, City Clerk)",
+  "quote": "Nearly opposite Arch. Wright’s present store there was in ‘72 a tumble down bridge",
+  "tags": [
+   "bridge",
+   "creek",
+   "Main St"
+  ]
+ },
+ {
+  "id": 125,
+  "p": 61,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Mercer & Villiers store addition; Higgins, Gingras stores improved",
+  "place": "McDermott's Row; Main St",
+  "fact": "Mercer & Villiers in McDermott's Row added to their store; Higgins and Gingras enlarged/remodelled",
+  "quote": "The firm of Mercer & Villiers, in McDermott’s Row, added an addition to their store",
+  "tags": [
+   "McDermott's row"
+  ]
+ },
+ {
+  "id": 126,
+  "p": 62,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "McKenny's store (Bendy hardware; Ashdown branch 1879)",
+  "place": "next to the Merchants' Hotel, corner Main Street and Portage Avenue",
+  "fact": "L.R. Bendy fitted up McKenny's store for hardware; in 1879 it was Ashdown's branch store next to the Merchants' Hotel at Main & Portage",
+  "quote": "in the premises at present occupied by J. H. Ashdown’s branch store, next to the Merchants’ Hotel, corner Main Street and Portage Avenue",
+  "tags": [
+   "McKenny",
+   "Portage & Main"
+  ]
+ },
+ {
+  "id": 129,
+  "p": 63,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "place",
+  "subject": "Canada Pacific Hotel site",
+  "place": "South Ward",
+  "fact": "The site of the Canada Pacific Hotel (1879) was thought far outside the town in 1872",
+  "quote": "where the Canada Pacific Hotel is today, was believed in ‘72 as altogether to be outside",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 130,
+  "p": 64,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Alex. McMicken's bank",
+  "place": "first where J.W. Taylor's book-bindery is (1879), next to the Standard office; later a building he built on Main Street (then the Ontario Bank)",
+  "fact": "First banker McMicken was next to the Standard office (later Taylor's book-bindery), then built on Main St, leased to the Ontario Bank",
+  "quote": "His bank was situated where J. W. Taylor’s book-bindery now is, next to the Standard office",
+  "tags": [
+   "bank",
+   "Taylor's book bindery"
+  ]
+ },
+ {
+  "id": 132,
+  "p": 64,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "transport",
+  "subject": "Daily stage; Stone Fort–Fort Garry stage",
+  "place": "Pembina road; Lower Fort Garry–Fort Garry",
+  "fact": "Stages ran daily; a stage line ran Stone Fort–Fort Garry ($1.75)",
+  "quote": "a line of stages was also put upon the road between the Stone Fort and Fort Garry",
+  "tags": [
+   "stage"
+  ]
+ },
+ {
+  "id": 133,
+  "p": 65,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Bannatyne's large building behind his store (immigrants)",
+  "place": "rear of Bannatyne's store",
+  "fact": "Bannatyne let immigrants use a large building behind his store free in 1872",
+  "quote": "he threw open a large building in the rear of his store for their use free of charge",
+  "tags": [
+   "immigrant house"
+  ]
+ },
+ {
+  "id": 140,
+  "p": 67,
+  "date": "1872",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Building improvements of 1872",
+  "place": "various",
+  "fact": "1872 building: Chief Justice Wood's residence (by Dr. Schultz); houses near Notre Dame St (Dunlop, Mulvey, Butcher, Davis, Johnston); Dick & Banning's sawmill near the river; Macaulay & Co.'s sawmill, men's boarding house and offices near the foot of Notre Dame St",
+  "quote": "W. J. Macaulay & Co., saw-mill, boarding-house for men, and offices near foot of Notre Dame Street",
+  "tags": [
+   "saw mill",
+   "Notre Dame"
+  ]
+ },
+ {
+  "id": 141,
+  "p": 67,
+  "date": "1872",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "HBC large steamboat warehouse near Fort Garry",
+  "place": "near Fort Garry",
+  "fact": "Among the 1872 building improvements: 'the large steamboat warehouse, near Fort Garry, by the Hudson's Bay Co.' (likely the No. 4 Warehouse at the Assiniboine landing)",
+  "quote": "The large steamboat warehouse, near Fort Garry, by the Hudson’s Bay Co.",
+  "tags": [
+   "warehouse",
+   "landing",
+   "Fort Garry",
+   "No. 4 Warehouse"
+  ]
+ },
+ {
+  "id": 142,
+  "p": 68,
+  "date": "1872",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Building improvements of 1872 (cont.)",
+  "place": "various",
+  "fact": "Bentley's premises enlarged at the corner of Portage Ave and Main St; Hayward's on Notre Dame St (Mrs. Finney's in 1879); McIvor & McIntyre building near the Thistle store; Higgins' house behind Young & Jackson's store; Green, Cunningham, Alex. Logan built on the main road between town and Point Douglas; Duncan Sinclair's residence on the Red River bank (Rev. A. Fortin's in 1879); wing on Bannatyne's residence",
+  "quote": "Messrs. Bentley & Hayward added to their premises, the first, on the corner of Portage Avenue and Main Street",
+  "tags": [
+   "Portage & Main",
+   "Notre Dame",
+   "residence"
+  ]
+ },
+ {
+  "id": 143,
+  "p": 68,
+  "date": "1872",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Fonseca's building at Point Douglas (Manitoba College by 1879; Point Douglas Hall)",
+  "place": "Point Douglas",
+  "fact": "Fonseca built the building that was the Manitoba College in 1879; its lower floor fitted up as Point Douglas Hall in winter 1872–73",
+  "quote": "Mr. W. G. Fonseca built what is now the Manitoba College, at Point Douglas",
+  "tags": [
+   "Point Douglas",
+   "college",
+   "hall"
+  ]
+ },
+ {
+  "id": 144,
+  "p": 68,
+  "date": "1872",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Point Douglas houses 1872",
+  "place": "Point Douglas",
+  "fact": "Building fever at Point Douglas in 1872: J. Sutherland, R. Monroe, D.N. Campbell, Watson, John Freeman, James Dawson, Campbell & Logan, C. Thomas, Joseph Devlin, McLean; also Ed. Romain and Barton residences",
+  "quote": "in fact the building fever was then principally in that direction",
+  "tags": [
+   "Point Douglas",
+   "residence"
+  ]
+ },
+ {
+  "id": 145,
+  "p": 68,
+  "date": "1872",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "James Turner & Co. brick warehouse",
+  "place": "Winnipeg (still Turner's wholesale grocery in 1879)",
+  "fact": "James Turner & Co. of Hamilton built a large brick building, mostly of imported material",
+  "quote": "erected the large brick building (the most of the material for which was imported)",
+  "tags": [
+   "brick",
+   "warehouse"
+  ]
+ },
+ {
+  "id": 148,
+  "p": 69,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "bridge",
+  "subject": "Brown's Bridge completed",
+  "place": "opposite Archibald Wright's 1879 stand (Main Street)",
+  "fact": "Brown's Bridge was completed in 1872 (celebrated with fireworks); 'now no more' in 1879",
+  "quote": "on the completion of Brown’s Bridge (now no more) opposite Archibald Wright’s present stand",
+  "tags": [
+   "bridge",
+   "creek",
+   "Main St"
+  ]
+ },
+ {
+  "id": 150,
+  "p": 70,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Opera House becomes Manitoban office",
+  "place": "Bernard Ross's building (later Scott's warehouse)",
+  "fact": "Coldwell & Cunningham leased the former opera house for their printing office",
+  "quote": "Messrs. Coldwell & Cunningham leased the premises, and fitted them up for their printing establishment",
+  "tags": [
+   "newspaper"
+  ]
+ },
+ {
+  "id": 153,
+  "p": 71,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "transport",
+  "subject": "Flat-boat floating stores at the levee",
+  "place": "Red River bank opposite the town (levee)",
+  "fact": "Many flat-boats moored at the levee as floating stores each summer, broken up for lumber after",
+  "quote": "the number of floating stores, which, Chinese-like, did business at the levee",
+  "tags": [
+   "flatboat",
+   "levee"
+  ]
+ },
+ {
+  "id": 155,
+  "p": 72,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "J.M. Macdonnell law office",
+  "place": "corner occupied in 1879 by the North West Telegraph Co.",
+  "fact": "Macdonnell's office was on the corner later the telegraph office",
+  "quote": "opened an office in the corner now occupied by the North West Telegraph Co.",
+  "tags": [
+   "telegraph"
+  ]
+ },
+ {
+  "id": 159,
+  "p": 74,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "church",
+  "subject": "Knox (Presbyterian) Church enlarged 18 ft",
+  "place": "Knox Church",
+  "fact": "Late autumn 1872 the Presbyterian church was enlarged by 18 feet",
+  "quote": "An addition of eighteen feet was found to be necessary",
+  "tags": [
+   "Knox"
+  ]
+ },
+ {
+  "id": 177,
+  "p": 84,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Alex. McArthur & Co. saw mill",
+  "place": "near McMillan's flour mill (1879)",
+  "fact": "McArthur & Co. began a saw mill in 1872 near where McMillan's flour mill stood in 1879",
+  "quote": "commenced running a saw mill in ‘72, near where Mr. McMillan’s flour mill stands to-day",
+  "tags": [
+   "saw mill"
+  ]
+ },
+ {
+  "id": 368,
+  "p": 204,
+  "date": "1872",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Red Saloon (= the Gable Hotel by 1879); Rocan's shops",
+  "place": "Main Street; Rocan's shanty next to the old Red Saloon, then the corner of Main St behind Whitehead's chemist's store, then Rocan's block",
+  "fact": "The old Red Saloon was the Gable Hotel by 1879; Rocan's 1872 butcher shop was in the shanty next to it",
+  "quote": "the shanty adjoining the old Red Saloon— now the Gable Hotel",
+  "tags": [
+   "Red Saloon",
+   "Gable Hotel"
+  ]
+ },
+ {
+  "id": 112,
+  "p": 52,
+  "date": "1872-01-01",
+  "date_q": "exact",
+  "kind": "institution",
+  "subject": "Manitoba Trade Review",
+  "place": "Winnipeg",
+  "fact": "Begg's Trade Review first appeared, urging incorporation",
+  "quote": "On the 1st January, 1872, the Manitoba Trade Review, published by Alexander Begg, made its appearance",
+  "tags": [
+   "newspaper"
+  ]
+ },
+ {
+  "id": 113,
+  "p": 54,
+  "date": "1872-01-03",
+  "date_q": "by",
+  "kind": "building",
+  "subject": "Manitoba Variety Club opera house (Bernard Ross's building)",
+  "place": "lower floor of the building immediately below Andrew Strang's residence (1879); later 'Scott's warehouse'",
+  "fact": "The opera house was the lower floor of Bernard Ross's building just below Strang's residence; later known as Scott's warehouse",
+  "quote": "located in the lower flat of the building immediately below Andrew Strang’s present residence, owned by Mr. Bernard Ross",
+  "tags": [
+   "opera house",
+   "hall"
+  ]
+ },
+ {
+  "id": 118,
+  "p": 57,
+  "date": "1872-03-18",
+  "date_q": "exact",
+  "kind": "church",
+  "subject": "Small chapel on Notre Dame Street",
+  "place": "Notre Dame Street",
+  "fact": "St Patrick's Day mass in the small (Catholic) chapel on Notre Dame Street",
+  "quote": "celebrated in the small chapel on Notre Dame Street",
+  "tags": [
+   "Notre Dame",
+   "chapel"
+  ]
+ },
+ {
+  "id": 121,
+  "p": 60,
+  "date": "1872-04",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Registry Office in Drever's store",
+  "place": "William Drever's store",
+  "fact": "First Registry Office opened in Drever's store (Major Kennedy)",
+  "quote": "The first establishment of the Registry Office, in Winnipeg, took place in William Drever’s store",
+  "tags": [
+   "government"
+  ]
+ },
+ {
+  "id": 124,
+  "p": 61,
+  "date": "1872-04-12",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "Simpson's Reading Room",
+  "place": "Post Office Street",
+  "fact": "St George's Society founded in Simpson's Reading Room",
+  "quote": "in Simpson’s Reading Room, on Post-Office Street",
+  "tags": [
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 127,
+  "p": 62,
+  "date": "1872-05",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Emigration Sheds near the Fort",
+  "place": "HBC Reserve near Fort Garry",
+  "fact": "Townspeople petitioned to move the planned Emigration Sheds nearer town; the Government kept them near the Fort",
+  "quote": "The Dominion Government, however, did not comply with the wishes of the people, so far as the sheds were concerned",
+  "tags": [
+   "immigrant sheds",
+   "HBC reserve"
+  ]
+ },
+ {
+  "id": 128,
+  "p": 63,
+  "date": "1872-05",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Post Office site (Main street)",
+  "place": "Main street of the town (vs. HBC reserve)",
+  "fact": "Petition against moving the Post Office half to three-quarters of a mile south to the HBC Reserve; the 1879 site resulted from this",
+  "quote": "some half or three quarters of a mile south of the present location, and altogether outside of the town",
+  "tags": [
+   "post office",
+   "HBC reserve"
+  ]
+ },
+ {
+  "id": 131,
+  "p": 64,
+  "date": "1872-05-10",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Kittson line lands at Fort Garry",
+  "place": "Fort Garry",
+  "fact": "First boat 10 May 1872 (Selkirk); with Hill, Griggs & Co. merged into the Kittson line, all boats (Selkirk, International, Dakota — built winter 1871–72) landed at Fort Garry",
+  "quote": "all the boats landed freight and passengers at Fort Garry, much to the annoyance of the merchants",
+  "tags": [
+   "steamboat",
+   "landing",
+   "Fort Garry",
+   "Dakota"
+  ]
+ },
+ {
+  "id": 134,
+  "p": 65,
+  "date": "1872-06",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "W.J. Macaulay saw mill",
+  "place": "site of Macaulay's mill (1879)",
+  "fact": "Macaulay arrived June 1872 with ~2M ft of sawn timber and secured the site of his saw mill; machinery came by boat",
+  "quote": "He succeeded in getting the location on which his mill is now situated",
+  "tags": [
+   "saw mill",
+   "lumber"
+  ]
+ },
+ {
+  "id": 135,
+  "p": 66,
+  "date": "1872-06",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Point Douglas well",
+  "place": "Point Douglas, opposite the Manitoba College",
+  "fact": "A public well was sunk at Point Douglas opposite the Manitoba College",
+  "quote": "The well at Point Douglas, opposite the Manitoba College, was sunk in June, ‘72",
+  "tags": [
+   "well",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 136,
+  "p": 66,
+  "date": "1872-06-27",
+  "date_q": "exact",
+  "kind": "ferry",
+  "subject": "Point Douglas ferry established",
+  "place": "Point Douglas (Red River)",
+  "fact": "A ferry was established at Point Douglas; Fonseca predicted the railway bridge would cross at or near the ferry landing",
+  "quote": "On Thursday, 27th June, ‘72, an important event happened at Point Douglas, in the establishment of the ferry at that spot",
+  "tags": [
+   "ferry",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 114,
+  "p": 56,
+  "date": "1872-07",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "Northgraves jeweller; Wm. Chambers gunsmith",
+  "place": "Post Office Street, same building",
+  "fact": "Northgraves opened a jewellery shop on Post Office St in the same building as gunsmith Wm. Chambers",
+  "quote": "on Post Office Street, in the same building with Wm. Chambers, gunsmith",
+  "tags": [
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 137,
+  "p": 66,
+  "date": "1872-07",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "A.M. Brown's brickyard",
+  "place": "Point Douglas",
+  "fact": "Brown ran a brick-making business at Point Douglas; Radiger took over A.M. Brown & Co.'s store",
+  "quote": "the brick-making business which he had established at Point Douglas",
+  "tags": [
+   "brick",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 139,
+  "p": 67,
+  "date": "1872-07",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "'Pride of the West' billiard hall",
+  "place": "off Main Street (sidewalk laid from Main Street to its door)",
+  "fact": "Moore & Dickinson opened the Pride of the West billiard hall, 6 tables, and laid a sidewalk from Main St to the door",
+  "quote": "they laid a sidewalk, at their own expense, from Main Street to their doorway",
+  "tags": [
+   "billiards",
+   "sidewalk"
+  ]
+ },
+ {
+  "id": 138,
+  "p": 67,
+  "date": "1872-07-13",
+  "date_q": "exact",
+  "kind": "government",
+  "subject": "Tenders for Custom House, Land Office and Post Office",
+  "place": "Winnipeg (feared on the HBC reserve)",
+  "fact": "Tenders called for the Custom House, Land Office and Post Office",
+  "quote": "On the 13th July, tenders were called for the construction of Custom House, Land Office, and Post Office",
+  "tags": [
+   "custom house",
+   "post office"
+  ]
+ },
+ {
+  "id": 146,
+  "p": 68,
+  "date": "1872-07-27",
+  "date_q": "exact",
+  "kind": "event",
+  "subject": "HBC city lot auction",
+  "place": "HBC reserve (Main Street lots)",
+  "fact": "HBC auctioned city lots (50 x 120 ft); Bannatyne bought the Canada Pacific Hotel lot for $1,000; Main St lots up to $2,000",
+  "quote": "the great H. B. C. auction sale of the city lots took place",
+  "tags": [
+   "HBC reserve",
+   "lots"
+  ]
+ },
+ {
+  "id": 147,
+  "p": 69,
+  "date": "1872-08",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "Bishop & Shelton furniture factory",
+  "place": "Main Street; then upper floor of Dick & Banning's mill; then Notre Dame Street",
+  "fact": "Pioneer furniture factory opened on Main St, moved to Dick & Banning's mill, then Notre Dame St",
+  "quote": "opened the pioneer furniture factory on Main Street",
+  "tags": [
+   "factory"
+  ]
+ },
+ {
+  "id": 149,
+  "p": 70,
+  "date": "1872-08",
+  "date_q": "approx",
+  "kind": "bridge",
+  "subject": "Assiniboine bridge at Fort Garry proposed",
+  "place": "Assiniboine at Fort Garry",
+  "fact": "Bridging the Assiniboine at Fort Garry was proposed (plans by Moberly & Nichol) but not built",
+  "quote": "the idea of bridging the Assiniboine, at Fort Garry, was mooted ... but the scheme was never carried out",
+  "tags": [
+   "bridge",
+   "Assiniboine"
+  ]
+ },
+ {
+  "id": 151,
+  "p": 70,
+  "date": "1872-08",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Canada Pacific Hotel tenders",
+  "place": "Main St lot bought by Bannatyne (South Ward)",
+  "fact": "Tait, Davis and McKay called tenders to build the Canada Pacific Hotel",
+  "quote": "advertised for tenders for the construction of the Canada Pacific Hotel",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 152,
+  "p": 70,
+  "date": "1872-08",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Immigrant shed finished",
+  "place": "near Fort Garry (HBC reserve)",
+  "fact": "The immigrant shed was finished at the end of August 1872",
+  "quote": "The immigrant shed was finished the latter end of August, same year",
+  "tags": [
+   "immigrant sheds"
+  ]
+ },
+ {
+  "id": 154,
+  "p": 71,
+  "date": "1872-09",
+  "date_q": "approx",
+  "kind": "event",
+  "subject": "Election riot",
+  "place": "Winnipeg",
+  "fact": "Offices of the Manitoban, Gazette and Le Metis were sacked in a riot after the polls",
+  "quote": "the offices of the Manitoban, Gazette and Le Metis ... were sacked",
+  "tags": [
+   "newspaper"
+  ]
+ },
+ {
+  "id": 157,
+  "p": 73,
+  "date": "1872-11",
+  "date_q": "approx",
+  "kind": "street",
+  "subject": "Plank sidewalks on Main Street",
+  "place": "Main Street from Dr. O'Donnell's corner to Schultz Street",
+  "fact": "Merchants built a walk from Dr. O'Donnell's corner to Schultz Street; elsewhere deep mud",
+  "quote": "to erect a walk from Dr. O’Donnell’s corner to Schultz Street",
+  "tags": [
+   "sidewalk",
+   "Main St"
+  ]
+ },
+ {
+  "id": 158,
+  "p": 74,
+  "date": "1872-11",
+  "date_q": "exact",
+  "kind": "population",
+  "subject": "Winnipeg population 1872",
+  "place": "Winnipeg",
+  "fact": "Nov 1872 enumeration 1,467 (1,019 m, 448 f); about 300 in fall 1870 and 700 in 1871",
+  "quote": "a careful enumeration of the place gave a population of 1,467",
+  "tags": [
+   "population"
+  ]
+ },
+ {
+  "id": 156,
+  "p": 73,
+  "date": "1872-11-09",
+  "date_q": "exact",
+  "kind": "institution",
+  "subject": "Manitoba Free Press",
+  "place": "Winnipeg",
+  "fact": "First (specimen) number of the Manitoba Free Press",
+  "quote": "On the 9th November, the Manitoba Free Press ... made its salutatory bow",
+  "tags": [
+   "newspaper"
+  ]
+ },
+ {
+  "id": 162,
+  "p": 75,
+  "date": "1872-12",
+  "date_q": "approx",
+  "kind": "event",
+  "subject": "Morris buys Drever estate land",
+  "place": "Drever estate",
+  "fact": "Gov. Morris bought about 25 acres of the Drever estate for $15,000",
+  "quote": "Gov. Morris purchasing about 25 acres of the Drever estate",
+  "tags": [
+   "land"
+  ]
+ },
+ {
+  "id": 161,
+  "p": 75,
+  "date": "1872-12-07",
+  "date_q": "exact",
+  "kind": "fire",
+  "subject": "McDermott's Mill burned",
+  "place": "just below what is now known as the Flats",
+  "fact": "McDermott's Mill (leased by Chisholm & Bubar) burned 7 Dec 1872",
+  "quote": "The fire. fiend, on the 7th Dec., ‘72 destroyed an old landmark ... McDermott’s Mill",
+  "tags": [
+   "fire",
+   "mill",
+   "McDermott"
+  ]
+ },
+ {
+  "id": 160,
+  "p": 75,
+  "date": "1872-12-14",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Merchants' Bank agency",
+  "place": "Main Street near Dufferin Hall; later corner of Post Office and Main Streets",
+  "fact": "Merchants' Bank opened about 14 Dec 1872 near Dufferin Hall on Main St, later moving to its premises at the corner of Post Office and Main",
+  "quote": "fitted up an office in a building on Main Street, near where Dufferin Hall stands today, where he remained until he removed into the present handsome premises, corner Post Office and Main Streets",
+  "tags": [
+   "bank",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 163,
+  "p": 76,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Eureka (later California House)",
+  "place": "Winnipeg",
+  "fact": "The Eureka (California House by 1879) opened early 1873",
+  "quote": "The Eureka, now the California House, was established early in ‘73",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 166,
+  "p": 79,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "First street lamp",
+  "place": "Main Street in front of the Davis House",
+  "fact": "R.A. Davis put up Winnipeg's first street lamp in front of his hotel",
+  "quote": "The first street lamp ever erected in Winnipeg was placed by R. A. Davis ... in front of his hotel on Main Street",
+  "tags": [
+   "street lamp",
+   "Davis House"
+  ]
+ },
+ {
+  "id": 167,
+  "p": 79,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "institution",
+  "subject": "Water carts (no water works)",
+  "place": "Winnipeg",
+  "fact": "Water Works Co. proposed an engine house 3/4 mile up the Assiniboine (never built); water carts still used in 1879",
+  "quote": "we still have to use the old fangled system of water carts",
+  "tags": [
+   "water"
+  ]
+ },
+ {
+  "id": 168,
+  "p": 82,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Dick & Banning mill building",
+  "place": "near the river (Dick & Banning's mill)",
+  "fact": "Early 1873 Dick & Banning built a two-storey mill (sawing/planing below, fanning mills above); they had sawed in the open air before",
+  "quote": "early in ‘73, they built a two-storey building",
+  "tags": [
+   "mill",
+   "saw mill"
+  ]
+ },
+ {
+  "id": 171,
+  "p": 83,
+  "date": "1873",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "John Higgins' store (Robson & Co. 1879)",
+  "place": "Main Street",
+  "fact": "Early spring 1873 Higgins built the store later occupied by Robson & Co.; one of the finest buildings, a 'mercantile palace'",
+  "quote": "John Higgins erected the store which is now occupied by Robson & Co.",
+  "tags": [
+   "store",
+   "Main St"
+  ]
+ },
+ {
+  "id": 172,
+  "p": 83,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Second street lamp",
+  "place": "opposite the Red Saloon",
+  "fact": "Cosgrove & Lennon put up the second street lamp opposite the Red Saloon",
+  "quote": "The second street lamp in the town was erected opposite the Red Saloon",
+  "tags": [
+   "street lamp",
+   "Red Saloon"
+  ]
+ },
+ {
+  "id": 173,
+  "p": 83,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Bannatyne store show windows",
+  "place": "Bannatyne's store (China Hall of Stobart, Eden & Co., 1879)",
+  "fact": "Bannatyne added large show windows to his store front",
+  "quote": "adorning the front of his store with large show windows",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 174,
+  "p": 84,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "W.J. Alloway tobacco shop",
+  "place": "near the Red Saloon",
+  "fact": "Alloway opened a tobacco shop near the Red Saloon",
+  "quote": "opened up a tobacco shop near where the Red Saloon is at present",
+  "tags": [
+   "Red Saloon"
+  ]
+ },
+ {
+  "id": 175,
+  "p": 84,
+  "date": "1873",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "James McLenaghen's store",
+  "place": "Winnipeg (McLenaghen & Malloch, opened Sept 1873)",
+  "fact": "McLenaghen built his fine store in 1873, opened Sept 1873 as McLenaghen & Malloch",
+  "quote": "his first step was to build the fine store in which he still carries on business",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 176,
+  "p": 84,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Garrison Theatre",
+  "place": "Winnipeg",
+  "fact": "Capt. Scott acted at the Garrison Theatre in 1873",
+  "quote": "In 1873 he appeared in Winnipeg at the Garrison Theatre",
+  "tags": [
+   "theatre"
+  ]
+ },
+ {
+  "id": 178,
+  "p": 84,
+  "date": "1873",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Macaulay & Jarvis sash, door and blind factory",
+  "place": "Notre Dame Street vicinity (by Macaulay's mill)",
+  "fact": "Large factory 140 x 36 ft, about $15,000, 1873",
+  "quote": "the building being 140x36",
+  "tags": [
+   "factory",
+   "Notre Dame"
+  ]
+ },
+ {
+  "id": 180,
+  "p": 85,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "steamboat",
+  "subject": "Prince Rupert",
+  "place": "Red River",
+  "fact": "First steamer built as a Canadian bottom for the Red River only; still running 1879",
+  "quote": "The first steamer built to run exclusively on Red River as a Canadian bottom was the “ Prince Rupert,”",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 182,
+  "p": 85,
+  "date": "1873",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Government House, Fort Garry — third storey",
+  "place": "Government House, Fort Garry",
+  "fact": "In summer 1873 the Government added a third storey to Government House at Fort Garry",
+  "quote": "In the summer of ‘73 the Government added the third story to the Government House, Fort Garry",
+  "tags": [
+   "Fort Garry",
+   "Government House"
+  ]
+ },
+ {
+  "id": 184,
+  "p": 86,
+  "date": "1873",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "McMicken's bank (first brick-veneer building; Ontario Bank)",
+  "place": "Main Street",
+  "fact": "First brick-veneer building, McMicken's bank (1873), later the Ontario Bank; second, Bain & Blanchard's (1873), McMicken & Taylor hardware then A.H. Bertrand's store",
+  "quote": "The first brick-veneer building was erected by Alex. McMicken in ‘73, as a bank, now the Ontario Bank",
+  "tags": [
+   "bank",
+   "brick veneer"
+  ]
+ },
+ {
+  "id": 185,
+  "p": 86,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "R. Gerrie & Co. furniture store",
+  "place": "first next to Ashdown's branch (Portage & Main); then on a lot between McLenaghen & Malloch's and Dr. C.J. Bird's (Caldwell's)",
+  "fact": "Gerrie & Co. opened at Portage & Main, then built a fine furniture store between McLenaghen & Malloch's and Dr. Bird's",
+  "quote": "they purchased a lot between McLenaghen & Malloch’s and Dr. C. J. Bird’s (now Caldwell’s), and erected a fine furniture store",
+  "tags": [
+   "store",
+   "Portage & Main"
+  ]
+ },
+ {
+  "id": 186,
+  "p": 86,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "transport",
+  "subject": "Levee: log booms and mills",
+  "place": "levee (Red River), Macaulay & Co. and Dick & Banning mills",
+  "fact": "Summer 1873 the levee booms were full of logs; the two mills ran day and night",
+  "quote": "the booms being full of logs",
+  "tags": [
+   "levee",
+   "saw mill"
+  ]
+ },
+ {
+  "id": 187,
+  "p": 86,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "steamboat",
+  "subject": "Maggie (first screw tug)",
+  "place": "Red River",
+  "fact": "First screw tug, built in Hamilton, came via Duluth and Moorhead",
+  "quote": "The first screw tug-boat, the “Maggie,”",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 188,
+  "p": 87,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "bridge",
+  "subject": "Red River Bridge soundings",
+  "place": "Red River",
+  "fact": "Soundings for a Red River bridge in summer 1873; nothing more until 1879",
+  "quote": "Soundings were taken, in the summer of ‘73, for the “Red River Bridge,”",
+  "tags": [
+   "bridge"
+  ]
+ },
+ {
+  "id": 190,
+  "p": 88,
+  "date": "1873",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Archibald Wright's block",
+  "place": "Main Street, on the edge of a creek (filled; cellar dug)",
+  "fact": "Wright built his block in 1873 on a cheap lot at the creek edge; Main St there was filled in mainly due to him",
+  "quote": "He purchased a lot, which at that time on account of its being on the edge of a creek was thought of little value",
+  "tags": [
+   "Main St",
+   "creek",
+   "Wright"
+  ]
+ },
+ {
+  "id": 191,
+  "p": 89,
+  "date": "1873",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Club House (R.H. Cronn) = Pomono House building",
+  "place": "Pomono House (Dr. Schultz's old store)",
+  "fact": "Cronn opened the Club House in 1873 in the building that was the Pomono House in 1879",
+  "quote": "the “Pomono House,” the same building where he commenced business",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 192,
+  "p": 89,
+  "date": "1873",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Building operations of 1873",
+  "place": "various",
+  "fact": "1873: Capt. Scott's frame residence near the barracks; the barracks (Fort Osborne) under construction; Canada Pacific Hotel being built; Garry Saloon and Dominion Hotel on Main St; Free Press office and Dr. Turver's frame building south of it; Snyder & Anderson's stores; Wesleyan Educational Institute near Grace parsonage (opened 3 Nov); Hon. Thos. Howard's residence (Dr. Lynch's 1879)",
+  "quote": "The barracks themselves (or Fort Osborne) were in course of construction",
+  "tags": [
+   "Fort Osborne",
+   "hotel",
+   "Main St"
+  ]
+ },
+ {
+  "id": 193,
+  "p": 90,
+  "date": "1873",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Building operations of 1873 (cont.)",
+  "place": "Main St; First Street; Notre Dame St",
+  "fact": "W. Palmer Clarke's brick-veneer store and dwelling nearly opposite Snyder & Anderson's; D. Scott & Co. frame store nearly opposite Grace Church; Chambers & Northgraves store on the opposite corner; McVicar Bros. store next to McMicken's bank; Hargraves' store on the other side (Smith & Steele). First Street: Alloway's Pacific Boarding stables, Hackland's cottage, Walshe's hotel (International), Roberts & Sinclair's livery, Harry Pearson's house. Notre Dame: Pioneer Furniture Show Rooms, Dr. Schultz's brick warehouse",
+  "quote": "We will now take a look at First Street",
+  "tags": [
+   "Main St",
+   "First Street",
+   "Notre Dame"
+  ]
+ },
+ {
+  "id": 194,
+  "p": 90,
+  "date": "1873",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Court House (1873)",
+  "place": "Main Street",
+  "fact": "Court House built about $40,000 of oak logs fitted together and sided with pine",
+  "quote": "built solidly of oak logs fitted into each other and afterwards sided over with pine",
+  "tags": [
+   "court house",
+   "log"
+  ]
+ },
+ {
+  "id": 195,
+  "p": 90,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Main Street small stores (still standing 1879)",
+  "place": "Main Street",
+  "fact": "Trott & Melville's store (Fairbanks barber in 1873); small stores of Hackett baker, Hughes shoemaker, Haynes & Burling harness; a Stobart Eden warehouse later removed for their brick block",
+  "quote": "Several small stores (still standing) occupied then by Hackett, the baker",
+  "tags": [
+   "Main St"
+  ]
+ },
+ {
+  "id": 196,
+  "p": 91,
+  "date": "1873",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "North end residences 1873",
+  "place": "toward Point Douglas",
+  "fact": "Residences toward Point Douglas for Galbraith, Haynes, Stocks, Blackmore, Ship, Mahoney, Brooks, Curry, Misses McKenzie, Heiminck, Johnston, C. Strang, Cooper, McGill, Deacon, Ashdown, Blackburn, Major Morrice, Emslie, Prof. Bryce, Stewart, Tucker",
+  "quote": "The north end of the city went ahead fast in those days",
+  "tags": [
+   "residence",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 197,
+  "p": 91,
+  "date": "1873",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Thistle Store; Sam West's house; Wellband's store",
+  "place": "Main St; West's opposite Scott's warehouse; Wellband's next to the telegraph building",
+  "fact": "Jock McGregor's Thistle Store; Sam West's house nearly opposite Scott's warehouse; Wellband's store next to the telegraph building",
+  "quote": "erected a store for himself next to the present telegraph building",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 199,
+  "p": 92,
+  "date": "1873",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Canada Pacific Hotel shell",
+  "place": "South Ward, Main Street",
+  "fact": "Walls, windows, doors and roof done but interior unfinished; leased for concerts and balls",
+  "quote": "The walls of the Canada Pacific Hotel having been erected ... the completion of the interior was not proceeded with",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 164,
+  "p": 77,
+  "date": "1873-01",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "First General Hospital",
+  "place": "Dr. Schultz's Block, Notre Dame Street; then a building near Clarke & McClure's lumber yard on the Red River",
+  "fact": "First hospital in rooms in Schultz's Block on Notre Dame St, then moved after objections to near Clarke & McClure's lumber yard by the Red River",
+  "quote": "it was removed to a building in the neighborhood of Clarke & McClure’s lumber yard, on the banks of the Red River",
+  "tags": [
+   "hospital",
+   "Notre Dame"
+  ]
+ },
+ {
+  "id": 165,
+  "p": 77,
+  "date": "1873-02-05",
+  "date_q": "exact",
+  "kind": "government",
+  "subject": "Ward boundaries (proposed)",
+  "place": "Winnipeg",
+  "fact": "South Ward: to the HBC–Schultz property line as far as Main (Garry) St, jogging north to the Red Saloon, then west on the Drever–McDermott line; North Ward: to the Logan–Ross line; West/East Wards between",
+  "quote": "thence jogging north to the Red Saloon, thence west, on the Dreyer McDermott line",
+  "tags": [
+   "wards",
+   "Red Saloon"
+  ]
+ },
+ {
+  "id": 169,
+  "p": 82,
+  "date": "1873-03",
+  "date_q": "exact",
+  "kind": "fire",
+  "subject": "Winnipeg Carriage Works burned",
+  "place": "Winnipeg (E. Sims)",
+  "fact": "Winnipeg Carriage Works burned March 1873",
+  "quote": "The Winnipeg Carriage Works (E. Sims, proprietor) were burned down in March, ‘73",
+  "tags": [
+   "fire"
+  ]
+ },
+ {
+  "id": 170,
+  "p": 83,
+  "date": "1873-04",
+  "date_q": "approx",
+  "kind": "ferry",
+  "subject": "Red River ferry at the mouth of the Assiniboine",
+  "place": "mouth of the Assiniboine (moved later in 1873 to the foot of Notre Dame Street)",
+  "fact": "In spring 1873 the Red River ferry was at the mouth of the Assiniboine; townspeople pushed to move it; by autumn 1873 it was at the foot of Notre Dame Street (boat too small)",
+  "quote": "At this time the Red River ferry was situated at the mouth of the Assiniboine",
+  "tags": [
+   "ferry",
+   "Forks",
+   "Notre Dame"
+  ]
+ },
+ {
+  "id": 179,
+  "p": 85,
+  "date": "1873-05-03",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "First boat of 1873",
+  "place": "Winnipeg",
+  "fact": "First steamboat arrival of 1873 on 3 May",
+  "quote": "the date of the first steamboat arrival in ‘73 was May 3rd",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 181,
+  "p": 85,
+  "date": "1873-06-09",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Chief Commissioner (HBC propeller)",
+  "place": "Lake Winnipeg; Stone Fort",
+  "fact": "HBC propeller for Lake Winnipeg visited Winnipeg 9 June 1873; later stripped, a floating dock and warehouse at the Stone Fort",
+  "quote": "now lies at the Stone Fort as a floating dock and warehouse",
+  "tags": [
+   "steamboat",
+   "Lower Fort Garry"
+  ]
+ },
+ {
+  "id": 183,
+  "p": 85,
+  "date": "1873-06-25",
+  "date_q": "exact",
+  "kind": "event",
+  "subject": "Last Indian dog feast at Point Douglas",
+  "place": "Point Douglas",
+  "fact": "About 200 people held the last dog feast in the city limits at Point Douglas",
+  "quote": "About 200 Indians assembled at Point Douglas",
+  "tags": [
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 189,
+  "p": 87,
+  "date": "1873-09",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Alpha",
+  "place": "Red River",
+  "fact": "Steamer Alpha (built at Breckenridge by J.W. McLane) first arrived Sept 1873; sold to the Kittson line",
+  "quote": "The steamer “Alpha,” built at Breckenridge ... arrived for the first time in Sept. ‘73",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 198,
+  "p": 91,
+  "date": "1873-11",
+  "date_q": "exact",
+  "kind": "government",
+  "subject": "Winnipeg incorporated",
+  "place": "Winnipeg",
+  "fact": "Bill of incorporation passed at the session opened 4 Nov 1873",
+  "quote": "INCORPORATION OF WINNIPEG",
+  "tags": [
+   "incorporation"
+  ]
+ },
+ {
+  "id": 200,
+  "p": 93,
+  "date": "1873-12-03",
+  "date_q": "exact",
+  "kind": "fire",
+  "subject": "Parliament Buildings (Bannatyne's former house) burned",
+  "place": "behind Parson & Richardson's book store (1879), next to Bannatyne's stores",
+  "fact": "First great fire: the Parliament Buildings burned from a defective stove pipe; Bannatyne's stores nearly caught",
+  "quote": "The first great fire in Winnipeg occurred, on Wednesday, the 3rd Dec., ‘73, when the Parliament Buildings were burned down",
+  "tags": [
+   "fire",
+   "Parliament"
+  ]
+ },
+ {
+  "id": 203,
+  "p": 96,
+  "date": "1874",
+  "date_q": "approx",
+  "kind": "church",
+  "subject": "Wesleyan church in the North Ward",
+  "place": "North Ward",
+  "fact": "Wesleyans built a small church in the North Ward",
+  "quote": "the Wesleyans erected a small church in the North Ward",
+  "tags": [
+   "Methodist",
+   "North Ward"
+  ]
+ },
+ {
+  "id": 205,
+  "p": 97,
+  "date": "1874",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Kew, Stobart & Co. in Bannatyne's premises",
+  "place": "Bannatyne's store (Stobart, Eden & Co. later)",
+  "fact": "Kew, Stobart & Co. bought Bannatyne's dry goods and rented his premises",
+  "quote": "having rented his premises, commenced a retail and whole-sale dry goods business",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 207,
+  "p": 98,
+  "date": "1874",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Smith & Munroe hardware",
+  "place": "a few doors south of McLenaghen & Malloch's",
+  "fact": "Smith & Munroe hardware a few doors south of McLenaghen & Malloch's (1874–75)",
+  "quote": "a few doors south of McLenaghen’s & Malloch’s",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 208,
+  "p": 100,
+  "date": "1874",
+  "date_q": "approx",
+  "kind": "transport",
+  "subject": "Winnipeg–Portage stage",
+  "place": "Portage road",
+  "fact": "Tri-weekly stage Winnipeg–Portage by John McKenny & Bro.",
+  "quote": "a tri-weekly stage was started by John McKenny & Bro. between Winnipeg and Portage",
+  "tags": [
+   "stage"
+  ]
+ },
+ {
+  "id": 209,
+  "p": 100,
+  "date": "1874",
+  "date_q": "approx",
+  "kind": "place",
+  "subject": "Fullerton's racing park",
+  "place": "outskirts of the city",
+  "fact": "A racing park was established on the outskirts",
+  "quote": "A racing park was established by one Fullerton on the outskirts of the city",
+  "tags": [
+   "racecourse"
+  ]
+ },
+ {
+  "id": 210,
+  "p": 100,
+  "date": "1874",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Grand Central Hotel",
+  "place": "Winnipeg",
+  "fact": "Grand Central Hotel built about 1874, P.H. Cronn first proprietor",
+  "quote": "The Grand Central was built about this time",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 216,
+  "p": 102,
+  "date": "1874",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Exchange hotel (later the International)",
+  "place": "First Street (Walshe's hotel)",
+  "fact": "Fairbanks bought into the Exchange, later the International",
+  "quote": "Fairbanks bought an interest in the Exchange, (now the International)",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 217,
+  "p": 103,
+  "date": "1874",
+  "date_q": "exact",
+  "kind": "population",
+  "subject": "Buildings in Winnipeg 1874",
+  "place": "Winnipeg",
+  "fact": "1874 count: 408 dwellings, 17 hotels, 7 saloons, 23 boarding houses, 27 manufactories, 421 other — 903 buildings",
+  "quote": "Total number of buildings in ‘74 ..................... 903",
+  "tags": [
+   "statistics"
+  ]
+ },
+ {
+  "id": 222,
+  "p": 105,
+  "date": "1874",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Building operations of 1874",
+  "place": "various",
+  "fact": "1874: Hespeler's block (Dominion Emigration Offices) and the Lorne House next door; Dominion Custom House and Lands Office; HBC offices south of the Canada Pacific Hotel (part Bank of Montreal); Dr. Schultz's residence (later Chief Justice Wood's); Hon. A. Morris's frame building at the corner of Portage Ave and Main St (McMicken & Taylor; Donaldson Bros.); addition to the Davis House (the Blue Store); John Higgins' three-storey brick building and Bannatyne's counterpart opposite; Fort Osborne; Grand Central Hotel",
+  "quote": "Hon. Alex. Morris constructed a fine frame building on the corner of Portage Avenue and Main Street",
+  "tags": [
+   "Portage & Main",
+   "custom house",
+   "brick",
+   "Fort Osborne"
+  ]
+ },
+ {
+  "id": 223,
+  "p": 105,
+  "date": "1874",
+  "date_q": "exact",
+  "kind": "population",
+  "subject": "Businesses in Winnipeg 1874",
+  "place": "Winnipeg",
+  "fact": "1874: 4 dry goods, 4 hardware, 19 general stores, 9 blacksmiths, 3 saw mills, 2 planing mills, 3 brick yards, 4 livery stables, 2 banks, 1 marble works, 4 printing offices, 6 bakeries, etc.",
+  "quote": "There were 4 Dry Goods stores, 4 Hardware stores",
+  "tags": [
+   "statistics"
+  ]
+ },
+ {
+  "id": 226,
+  "p": 110,
+  "date": "1874",
+  "date_q": "exact",
+  "kind": "street",
+  "subject": "City works 1874",
+  "place": "Winnipeg",
+  "fact": "1874: 4,316 lineal yards of sidewalk, 544 of crossings, 1,938 of graded street, 793 of new ditches, 513 of covered drains; bridge work $621.59",
+  "quote": "Total length of sidewalks .................................. 4,316",
+  "tags": [
+   "sidewalk",
+   "street"
+  ]
+ },
+ {
+  "id": 201,
+  "p": 95,
+  "date": "1874-01-19",
+  "date_q": "exact",
+  "kind": "government",
+  "subject": "First City Council chamber",
+  "place": "upstairs in the building occupied in 1879 by Lyster's clothing store",
+  "fact": "First city council met in a chamber fitted up upstairs in the building later Lyster's clothing store",
+  "quote": "in the council chamber, which was fitted up for the purpose, overhead, in the building now occupied by Lyster",
+  "tags": [
+   "city hall"
+  ]
+ },
+ {
+  "id": 202,
+  "p": 96,
+  "date": "1874-02-15",
+  "date_q": "exact",
+  "kind": "fire",
+  "subject": "Good Templars' Hall burned",
+  "place": "Notre Dame Street",
+  "fact": "Good Templars' Hall on Notre Dame St (once the News Letter and Liberal printing offices) burned",
+  "quote": "the Good Templar’s Hall, on Notre Dame Street was burned down",
+  "tags": [
+   "fire",
+   "Notre Dame"
+  ]
+ },
+ {
+  "id": 204,
+  "p": 97,
+  "date": "1874-04-30",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "First boat of 1874",
+  "place": "Winnipeg",
+  "fact": "First boat of 1874 arrived 30 April",
+  "quote": "The “first boat” of the season, in ‘74, arrived on Thursday, April 30th",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 206,
+  "p": 98,
+  "date": "1874-05",
+  "date_q": "approx",
+  "kind": "street",
+  "subject": "Sidewalks and crossings",
+  "place": "Winnipeg streets",
+  "fact": "City building sidewalks and substantial crossings at intersections; post office site chosen (not central enough per Board of Trade)",
+  "quote": "the construction of side-walks was being proceeded with, and substantial crossings placed at the intersection of the streets",
+  "tags": [
+   "sidewalk",
+   "post office"
+  ]
+ },
+ {
+  "id": 212,
+  "p": 102,
+  "date": "1874-09-19",
+  "date_q": "exact",
+  "kind": "transport",
+  "subject": "Pembina Branch first sod",
+  "place": "Pembina Branch (St. Boniface side)",
+  "fact": "First sod of the Pembina Branch railway turned",
+  "quote": "The first sod of the Pembina Branch was turned ... on Saturday, the 19th Sept., ‘74",
+  "tags": [
+   "railway"
+  ]
+ },
+ {
+  "id": 211,
+  "p": 101,
+  "date": "1874-09-24",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Canada Pacific Hotel south wall fails",
+  "place": "Main Street (South Ward)",
+  "fact": "South wall foundation of the brick Canada Pacific Hotel caved in; walls shored but building unusable",
+  "quote": "the giving way of the walls of the Canada Pacific Hotel",
+  "tags": [
+   "hotel",
+   "brick"
+  ]
+ },
+ {
+  "id": 213,
+  "p": 102,
+  "date": "1874-09-28",
+  "date_q": "exact",
+  "kind": "institution",
+  "subject": "Fire tanks; engine house on Post Office St",
+  "place": "Post Office Street (lot and house bought from A. McDermott sen.)",
+  "fact": "First water tank excavated; steam fire engine ordered; a lot and house on Post Office St bought from McDermott for an engine house",
+  "quote": "A lot and house on Post Office Street was purchased from A. McDermott, sen., for an engine house",
+  "tags": [
+   "fire engine",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 215,
+  "p": 102,
+  "date": "1874-10",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Provincial public offices on Post Office Street",
+  "place": "Post Office Street",
+  "fact": "The local Government bought a building on Post Office St used as public offices through 1879; after the 1873 fire Parliament sat in the Court House",
+  "quote": "the local Government purchased the building on Post Office Street, which they have occupied ever since as public offices",
+  "tags": [
+   "government",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 214,
+  "p": 102,
+  "date": "1874-10-05",
+  "date_q": "exact",
+  "kind": "school",
+  "subject": "Manitoba College opens at Point Douglas",
+  "place": "Point Douglas, almost opposite its 1879 location",
+  "fact": "Manitoba College opened in Winnipeg at Point Douglas",
+  "quote": "The Manitoba College was opened on the 5th Oct., ‘74, in Point Douglas",
+  "tags": [
+   "college",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 220,
+  "p": 104,
+  "date": "1874-11-27",
+  "date_q": "exact",
+  "kind": "transport",
+  "subject": "Telegraph Winnipeg–Stone Fort",
+  "place": "Winnipeg–Lower Fort Garry",
+  "fact": "Telegraph line completed to the Stone Fort",
+  "quote": "The telegraph line was completed between Winnipeg and Stone Fort on the 27th of Nov. ‘74",
+  "tags": [
+   "telegraph"
+  ]
+ },
+ {
+  "id": 219,
+  "p": 104,
+  "date": "1874-11-28",
+  "date_q": "exact",
+  "kind": "institution",
+  "subject": "Steam fire engine trial",
+  "place": "foot of Post Office Street",
+  "fact": "Steam fire engine first tried at the foot of Post Office St; several water tanks completed",
+  "quote": "underwent its first trial at the foot of Post Office Street",
+  "tags": [
+   "fire engine"
+  ]
+ },
+ {
+  "id": 218,
+  "p": 103,
+  "date": "1874-12",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Wilson & Brydon skating rink",
+  "place": "foot of Post Office Street",
+  "fact": "First skating rink, 45 x 120 ft with 18 x 24 dressing rooms; collapsed 30 Nov(?) 1874 and was rebuilt",
+  "quote": "opened the first skating rink in Winnipeg at the foot of Post Office Street ... The building was 45x120 feet clear",
+  "tags": [
+   "rink",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 221,
+  "p": 105,
+  "date": "1874-12-22",
+  "date_q": "exact",
+  "kind": "person",
+  "subject": "W.V. Elwood (built the first streets)",
+  "place": "Winnipeg",
+  "fact": "Funeral of Elwood, who built Winnipeg's first streets",
+  "quote": "W. V. Elwood, who built the first streets in Winnipeg",
+  "tags": [
+   "street"
+  ]
+ },
+ {
+  "id": 229,
+  "p": 113,
+  "date": "1875",
+  "date_q": "approx",
+  "kind": "flood",
+  "subject": "Flowing wells near the city",
+  "place": "near the city limits",
+  "fact": "Flowing (artesian) wells were found near the city limits",
+  "quote": "A number of flowing wells having been discovered near the. limits of the city",
+  "tags": [
+   "water"
+  ]
+ },
+ {
+  "id": 231,
+  "p": 115,
+  "date": "1875",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "No. 6 warehouse (Merchants' Transportation Co.)",
+  "place": "foot of Post Office Street",
+  "fact": "The Merchants' Transportation Co. built a large 125 x 35 ft warehouse at the foot of Post Office Street — 'now called No. 6 warehouse'; John Breden manager",
+  "quote": "a large warehouse (now called No. 6 warehouse) was built at the foot of Post Office Street, size 125x35 feet",
+  "tags": [
+   "warehouse",
+   "landing",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 235,
+  "p": 116,
+  "date": "1875",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Dr. Bird's drug store moved",
+  "place": "from the house where Dr. Cowan lives to the store occupied by J.F. Caldwell & Co. (1879)",
+  "fact": "Bird moved his drug store to the store later Caldwell's",
+  "quote": "Hon. Dr. Bird removed his drug store about this time, from the house where Dr. Cowan lives at present, to the store now occupied by J. F. Caldwell & Co.",
+  "tags": [
+   "drug store"
+  ]
+ },
+ {
+  "id": 240,
+  "p": 117,
+  "date": "1875",
+  "date_q": "exact",
+  "kind": "ferry",
+  "subject": "Steam ferry St. Boniface–Winnipeg",
+  "place": "Red River, Winnipeg–St. Boniface",
+  "fact": "Government steam ferry (contract J.W. McLane) first ran across the Red in summer 1875",
+  "quote": "ran a steam ferry boat for the first time across the Red River in the summer of ‘75",
+  "tags": [
+   "ferry",
+   "steam"
+  ]
+ },
+ {
+  "id": 242,
+  "p": 118,
+  "date": "1875",
+  "date_q": "exact",
+  "kind": "population",
+  "subject": "Population and assessment 1875",
+  "place": "Winnipeg",
+  "fact": "Assessed population 3,031 plus ~2,000 unassessed: over 5,000; HBC the largest ratepayer",
+  "quote": "the actual population was over 5,000",
+  "tags": [
+   "population"
+  ]
+ },
+ {
+  "id": 243,
+  "p": 119,
+  "date": "1875",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Colville; Chief Commissioner made a floating wharf",
+  "place": "Lake Winnipeg; Stone Fort",
+  "fact": "Chief Commissioner became a floating wharf at the Stone Fort; machinery into the new Colville (1875, Grand Forks)",
+  "quote": "was converted into a floating wharf at the Stone Fort",
+  "tags": [
+   "steamboat",
+   "Lower Fort Garry"
+  ]
+ },
+ {
+  "id": 244,
+  "p": 119,
+  "date": "1875",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Dodd & Co. boots and shoes",
+  "place": "next to McLenaghen & Malloch's, Main Street (also former site of F. Gingras' store)",
+  "fact": "Dodd opened a boot and shoe store next to McLenaghen & Malloch's",
+  "quote": "Dodd opening a hoot and shoe store next to McLenaghen & Malloch’s on Main Street",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 245,
+  "p": 120,
+  "date": "1875",
+  "date_q": "exact",
+  "kind": "street",
+  "subject": "Portage Avenue called Assiniboine Street",
+  "place": "Main Street and Portage Avenue",
+  "fact": "In 1875 Portage Avenue was called Assiniboine Street; open-air mass meeting at its corner with Main",
+  "quote": "at the corner of Main Street and Portage Avenue, (the latter being called Assinniboine Street at that time,)",
+  "tags": [
+   "Portage Ave",
+   "street name"
+  ]
+ },
+ {
+  "id": 249,
+  "p": 123,
+  "date": "1875",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "YMCA reading room",
+  "place": "over the telegraph office, corner Main and Notre Dame Streets",
+  "fact": "Telegraph office stood at the corner of Main and Notre Dame (YMCA reading room above)",
+  "quote": "Free Reading Room over the telegraph office, corner Main and Notre Dame Streets",
+  "tags": [
+   "telegraph",
+   "Notre Dame"
+  ]
+ },
+ {
+  "id": 252,
+  "p": 124,
+  "date": "1875",
+  "date_q": "exact",
+  "kind": "street",
+  "subject": "Main Street widened",
+  "place": "Main Street (Radiger's building moved back)",
+  "fact": "Main St widened in fall 1875; Radiger's building moved back several feet",
+  "quote": "A widening of Main street took place in the fall of ‘75, and Radiger’s building had to be moved back several feet",
+  "tags": [
+   "Main St"
+  ]
+ },
+ {
+  "id": 253,
+  "p": 124,
+  "date": "1875",
+  "date_q": "approx",
+  "kind": "steamboat",
+  "subject": "Swallow; wing dam at St. Andrew's Rapids",
+  "place": "St. Andrew's Rapids",
+  "fact": "Capt. Flannigan cleared boulders and built a wing dam at St. Andrew's Rapids so steamers could run Stone Fort–Winnipeg in summer",
+  "quote": "built a wing dam at the St. Andrew’s Rapids",
+  "tags": [
+   "steamboat",
+   "rapids"
+  ]
+ },
+ {
+  "id": 254,
+  "p": 125,
+  "date": "1875",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Custom House and Lands Office (south end); Post Office central",
+  "place": "Custom House/Lands Office at the southern end of the city; Post Office on a lot given by Bannatyne",
+  "fact": "Custom House and Lands Office built at the south end; the Post Office got a central site on land Bannatyne gave the Crown",
+  "quote": "The Custom House and Lands Office having been built at the southern end of the city",
+  "tags": [
+   "custom house",
+   "post office"
+  ]
+ },
+ {
+  "id": 255,
+  "p": 125,
+  "date": "1875",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Hose tower and fire bell",
+  "place": "engine house on Post Office Street",
+  "fact": "Hose tower and fire bell put up at the Post Office St engine house",
+  "quote": "A hose tower was erected at the engine house on Post Office Street",
+  "tags": [
+   "fire engine"
+  ]
+ },
+ {
+  "id": 256,
+  "p": 126,
+  "date": "1875",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Canada Pacific (Pacific) Hotel rebuilt",
+  "place": "Main Street (South Ward)",
+  "fact": "South wall taken down and rebuilt by E. McCoskrie; leased to J. Haverty as the Pacific Hotel",
+  "quote": "The contract for taking down and rebuilding the southern wall of the Canada Pacific Hotel was let to K McCoskrie",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 259,
+  "p": 128,
+  "date": "1875",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "City Hall cost (Oct 1875, unfinished)",
+  "place": "City Hall",
+  "fact": "1,172 cu yd excavation, 262 cu yd concrete, rubble masonry, 1,824 sq ft cut stone, 480,487 bricks, oak and pine carpentry, 40 sashes; $35,217 to 13 Oct 1875",
+  "quote": "Brick work, 480,487 bricks",
+  "tags": [
+   "city hall",
+   "brick"
+  ]
+ },
+ {
+  "id": 261,
+  "p": 128,
+  "date": "1875",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Navigation closed suddenly 1875",
+  "place": "Red River",
+  "fact": "Only the International reached winter quarters; Dakota frozen in at Scratching River, Cheyenne at Emerson, Alpha north of Grand Forks, Minnesota at Pembina; flatboats caught too",
+  "quote": "only one of the boats of the Kittson line (the International) was able to reach winter quarters",
+  "tags": [
+   "steamboat",
+   "ice"
+  ]
+ },
+ {
+  "id": 264,
+  "p": 130,
+  "date": "1875",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Hotel du Canada",
+  "place": "Post Office Street (Monchamp's site)",
+  "fact": "Monchamp opened the fine Hotel du Canada in 1875 (Prudhomme's by 1879)",
+  "quote": "in 1875 he opened the present fine Hotel du Canada",
+  "tags": [
+   "hotel",
+   "Hotel du Canada",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 265,
+  "p": 130,
+  "date": "1875",
+  "date_q": "approx",
+  "kind": "bridge",
+  "subject": "Brown's Bridge removed; gully filled",
+  "place": "Main Street (opposite Wright's)",
+  "fact": "About 1875 Brown's bridge was removed and the gully filled in",
+  "quote": "About this time “Brown’s bridge” was removed, and the gully filled in",
+  "tags": [
+   "bridge",
+   "creek",
+   "Main St"
+  ]
+ },
+ {
+  "id": 266,
+  "p": 130,
+  "date": "1875",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Lorne House (Hespeler's Mennonite Hotel)",
+  "place": "next to Hespeler's block",
+  "fact": "Built by Hespeler as a 'Mennonite Hotel', converted 1875 to a 'Theatre Royal'",
+  "quote": "which was built by Mr. Hespeler as a “Mennonite Hotel,” was in ‘75 converted into a “Theatre Royal,”",
+  "tags": [
+   "hotel",
+   "theatre"
+  ]
+ },
+ {
+  "id": 269,
+  "p": 136,
+  "date": "1875",
+  "date_q": "exact",
+  "kind": "church",
+  "subject": "Christ Church (Anglican chapel)",
+  "place": "Winnipeg",
+  "fact": "Christ Church, a small Church of England chapel, opened in 1875 (services 11 Aug)",
+  "quote": "“Christ Church,” the small chapel in connection with the Church of England, was opened in ‘75",
+  "tags": [
+   "church"
+  ]
+ },
+ {
+  "id": 224,
+  "p": 109,
+  "date": "1875-01",
+  "date_q": "exact",
+  "kind": "fire",
+  "subject": "McDermott's block burned (Manitoba Club, St. James Restaurant)",
+  "place": "McDermott's block (owned by Taillefer & Lillie), near Monchamp's/Prudhomme's hotel on Post Office Street",
+  "fact": "Early Jan 1875 a fire in Pagerie's St. James Restaurant burned all of McDermott's block, 'one of the oldest buildings in the city'; Monchamp's (now Prudhomme's) hotel on Post Office St narrowly escaped; losses $11,450 (Taillefer & Lillie, Mercer & Villiers, Pagerie, Monchamp, Foticher, Mondor, Dr. O'Donnell, F. McKenzie, Manitoba Club, J.B. Haines)",
+  "quote": "McDermott’s block was one of the oldest buildings in the city, and very dry and inflammable",
+  "tags": [
+   "fire",
+   "McDermott's row",
+   "Post Office street",
+   "Hotel du Canada"
+  ]
+ },
+ {
+  "id": 225,
+  "p": 110,
+  "date": "1875-01",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Ashdown's 1871 store moved north on his lot",
+  "place": "Main Street (Ashdown's lot)",
+  "fact": "Ashdown moved his store a little north on his lot to make room for his brick block",
+  "quote": "James H. Ashdown moved his store a little to the north of his lot to make room for the splendid brick block",
+  "tags": [
+   "Ashdown",
+   "Main St"
+  ]
+ },
+ {
+  "id": 228,
+  "p": 113,
+  "date": "1875-02",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Snyder & Anderson's hall",
+  "place": "Snyder & Anderson's block, Main Street",
+  "fact": "IOOF leased Snyder & Anderson's hall; city offices moved to its upper floor June 1875",
+  "quote": "The Independent Order of Odd Fellows leased Snyder & Anderson’s fine hall",
+  "tags": [
+   "hall"
+  ]
+ },
+ {
+  "id": 227,
+  "p": 111,
+  "date": "1875-02-04",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Wilson & Brydon's rink (carnival)",
+  "place": "foot of Post Office Street",
+  "fact": "First skating carnival in the rebuilt rink",
+  "quote": "The first skating carnival in this city took place in Wilson & Brydon’s Rink",
+  "tags": [
+   "rink"
+  ]
+ },
+ {
+  "id": 230,
+  "p": 115,
+  "date": "1875-04-01",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Manitoba launched",
+  "place": "Moorhead",
+  "fact": "Merchants' Line steamer Manitoba launched at Moorhead",
+  "quote": "On the 1st of April, ‘75, the steamer Manitoba was launched at Moorhead",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 232,
+  "p": 115,
+  "date": "1875-04-30",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "First boat of 1875 (Selkirk)",
+  "place": "Winnipeg",
+  "fact": "Selkirk first boat of 1875, 30 April",
+  "quote": "The steamer Selkirk was the first boat in ‘75, and arrived here on the 30th of April",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 233,
+  "p": 116,
+  "date": "1875-05-21",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Manitoba first arrival",
+  "place": "Winnipeg (wharf)",
+  "fact": "Manitoba arrived 21 May 1875 with 283 passengers and 365 tons; Minnesota first arrived 23 May",
+  "quote": "The steamer Manitoba made her first appearance in this city on Friday, 21st of May, ‘75",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 236,
+  "p": 117,
+  "date": "1875-06",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Ontario Bank in McMicken's building",
+  "place": "Main Street (McMicken's brick-veneer bank)",
+  "fact": "Ontario Bank opened in McMicken's building June 1875",
+  "quote": "the Ontario Bank opened a branch office in this city in the building owned by Alex. McMicken",
+  "tags": [
+   "bank"
+  ]
+ },
+ {
+  "id": 237,
+  "p": 117,
+  "date": "1875-06",
+  "date_q": "exact",
+  "kind": "church",
+  "subject": "Holy Trinity (second, 1875 church) contract",
+  "place": "Holy Trinity",
+  "fact": "Holy Trinity too small; contract for the larger church 'at present used' (1879) let June 1875 to Bell & Johnston",
+  "quote": "The contract for the building at present used was let in June, ‘75, to Bell & Johnston",
+  "tags": [
+   "Holy Trinity"
+  ]
+ },
+ {
+  "id": 239,
+  "p": 117,
+  "date": "1875-06",
+  "date_q": "exact",
+  "kind": "government",
+  "subject": "City offices moved",
+  "place": "from Lyster's clothing store building to the upper floor of Snyder & Anderson's building",
+  "fact": "City Hall and offices moved June 1875",
+  "quote": "The City Hall and offices were removed in June, ‘75 ... to the upper Hat of Snyder & Anderson’s building",
+  "tags": [
+   "city hall"
+  ]
+ },
+ {
+  "id": 234,
+  "p": 116,
+  "date": "1875-06-11",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Manitoba sunk by the International",
+  "place": "Red River",
+  "fact": "The Manitoba was sunk in a collision with the Kittson Line's International",
+  "quote": "the sinking of the Manitoba by the International, of the Kittson Line, which happened on the 11th of June, ‘75",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 238,
+  "p": 117,
+  "date": "1875-06-20",
+  "date_q": "exact",
+  "kind": "church",
+  "subject": "Baptist Chapel dedicated",
+  "place": "Winnipeg",
+  "fact": "Baptist Chapel dedicated 20 June 1875; organ from W.R. Dick",
+  "quote": "on Sunday, June 20th, ‘75, the Baptist Chapel was dedicated",
+  "tags": [
+   "Baptist"
+  ]
+ },
+ {
+  "id": 241,
+  "p": 117,
+  "date": "1875-06-27",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Steel rails arrive (Cheyenne)",
+  "place": "Winnipeg",
+  "fact": "First of Mackenzie's steel rails arrived by the Cheyenne",
+  "quote": "The first instalment of McKenzie’s celebrated steel rails arrived here by the Cheyenne",
+  "tags": [
+   "steamboat",
+   "railway"
+  ]
+ },
+ {
+  "id": 246,
+  "p": 120,
+  "date": "1875-08",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Winnipeg General Hospital contract",
+  "place": "lot given by A. McDermott sen. and A.G.B. Bannatyne",
+  "fact": "Hospital contract to R.D. Patterson, Aug 1875",
+  "quote": "The contract for the erection of the Winnipeg General Hospital was awarded in August to R. D. Patterson",
+  "tags": [
+   "hospital"
+  ]
+ },
+ {
+  "id": 250,
+  "p": 123,
+  "date": "1875-08",
+  "date_q": "exact",
+  "kind": "transport",
+  "subject": "Pembina Branch survey crossing",
+  "place": "Bouvette property, south side of Point Douglas, halfway between Radiger & Erb's distillery and John Higgins' residence",
+  "fact": "Pembina Branch survey crossed the Red at the Bouvette property on the south side of Point Douglas",
+  "quote": "the crossing being at the Bouvette property on the south side of Point Douglas proper",
+  "tags": [
+   "railway",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 247,
+  "p": 121,
+  "date": "1875-08-17",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "City Hall (1875–76)",
+  "place": "in a large creek/gully just north of Wright's block, Main Street (creek filled since)",
+  "fact": "City Hall built in the middle of a creek bed north of Wright's block (cellar in the creek bed); architect Thos. Inglis, contractor W.H. Burckholder; corner stone 17 Aug 1875",
+  "quote": "The location chosen for the future City Hall was in the centre of a large creek, or gully, just north of Wright’s block",
+  "tags": [
+   "city hall",
+   "creek",
+   "Main St"
+  ]
+ },
+ {
+  "id": 248,
+  "p": 122,
+  "date": "1875-08-17",
+  "date_q": "exact",
+  "kind": "map",
+  "subject": "Photographs in the City Hall corner stone",
+  "place": "Winnipeg",
+  "fact": "Casket photographs include: Point Douglas from the Court House (1874); market building foundation (Aug 1874); east and west wards north of Brown's bridge (1875); Main St looking south from the Court House (1874, 1875); Main St from opposite Schultz St looking north (1874); Grace Church (1871); 'pontoon bridge'; 'Fort Garry and Warehouse, from south side of the River Assiniboine, 1874'",
+  "quote": "Fort Garry and Warehouse, from south side of the River Assiniboine, 1874",
+  "tags": [
+   "photograph",
+   "Fort Garry",
+   "warehouse",
+   "pontoon bridge"
+  ]
+ },
+ {
+  "id": 251,
+  "p": 123,
+  "date": "1875-09",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "S.R. Chambers biscuit factory",
+  "place": "same building as 1879",
+  "fact": "Chambers opened his biscuit and confectionery factory in Sept 1875",
+  "quote": "opened his biscuit and confectionery manufactory in September, ‘75, in the same building where it is today",
+  "tags": [
+   "factory"
+  ]
+ },
+ {
+  "id": 257,
+  "p": 126,
+  "date": "1875-10",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Ashdown's brick block",
+  "place": "corner, Main Street",
+  "fact": "Ashdown's brick corner block finished Oct 1875: 72 x 28 ft, three storeys (13/11/12 ft), 6 ft cellar on piles, over $15,000",
+  "quote": "The dimensions of the buildings were 72x28, three stories high",
+  "tags": [
+   "Ashdown",
+   "brick",
+   "Main St"
+  ]
+ },
+ {
+  "id": 258,
+  "p": 126,
+  "date": "1875-10-25",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Merchants' Bank building",
+  "place": "corner of Post Office and Main Streets",
+  "fact": "Merchants' Bank moved into its new building: white brick faced with red stone, manager's residence on the two upper floors",
+  "quote": "built of white brick and faced with red stone",
+  "tags": [
+   "bank",
+   "brick",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 260,
+  "p": 128,
+  "date": "1875-11",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "J.W. Winnett's shop",
+  "place": "near the Revere House (since torn down); first a shanty on the prairie behind the city (1873); later south of the Merchants' Bank",
+  "fact": "Winnett moved into a Main St shop near the Revere House, later to a store south of the Merchants' Bank",
+  "quote": "moved into a shop (which has since been torn down) near where the “Revere House” stands at present",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 262,
+  "p": 129,
+  "date": "1875-11-12",
+  "date_q": "exact",
+  "kind": "church",
+  "subject": "Holy Trinity (second) dedicated",
+  "place": "Holy Trinity",
+  "fact": "The 1875 Holy Trinity dedicated 12 Nov 1875: 80 x 40 ft, 22 ft ceiling, chancel on the north side 36 x 18, vestry 18 x 9 plus store room, seats 500; plain",
+  "quote": "The church was 80 x40 feet, with a 22 foot ceiling; the chancel on the north side was 36x18",
+  "tags": [
+   "Holy Trinity"
+  ]
+ },
+ {
+  "id": 263,
+  "p": 130,
+  "date": "1875-11-24",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Victoria Skating Rink",
+  "place": "near the centre of the city (drill shed by 1879)",
+  "fact": "Victoria Rink opened 24 Nov 1875; used as a drill shed by 1879",
+  "quote": "the large and commodious Victoria Rink, now used as a drill shed",
+  "tags": [
+   "rink"
+  ]
+ },
+ {
+  "id": 267,
+  "p": 132,
+  "date": "1875-12-25",
+  "date_q": "exact",
+  "kind": "fire",
+  "subject": "Engine house and fire engine 'Assiniboine' burned",
+  "place": "engine house, Post Office Street",
+  "fact": "Christmas 1875 the engine house (with hose tower) and steam fire engine burned; loss ~$15,000; new Silsby engine arrived 11 Feb 1876",
+  "quote": "on Christmas morning, 1875, the whole of this fine outfit was destroyed",
+  "tags": [
+   "fire",
+   "fire engine",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 268,
+  "p": 133,
+  "date": "1875-12-25",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "City Hall south wall crack",
+  "place": "City Hall",
+  "fact": "A crack appeared in the City Hall south wall as it settled; it stood",
+  "quote": "a crack was observed in the south wall",
+  "tags": [
+   "city hall"
+  ]
+ },
+ {
+  "id": 270,
+  "p": 136,
+  "date": "1876",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Devlin's restaurant and bakery pulled down",
+  "place": "south of Dufour's (auction rooms), Main Street",
+  "fact": "Devlin's restaurant and bakery, an old landmark, was pulled down about 1876",
+  "quote": "An old landmark in Winnipeg disappeared about this time, in the shape of Devlin’s restaurant and bakery",
+  "tags": [
+   "Devlin",
+   "Dufour"
+  ]
+ },
+ {
+  "id": 271,
+  "p": 137,
+  "date": "1876",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Buildings south of Dufour & Co.'s auction mart",
+  "place": "Main Street, site of Devlin's restaurant",
+  "fact": "After Devlin's was pulled down, the buildings south of Dufour's auction mart were built",
+  "quote": "the buildings south of Dufour & Co.’s auction mart, were erected",
+  "tags": [
+   "Devlin",
+   "Dufour"
+  ]
+ },
+ {
+  "id": 273,
+  "p": 138,
+  "date": "1876",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Old Holy Trinity becomes a theatre",
+  "place": "the old (first) Holy Trinity church",
+  "fact": "The dramatic association secured the old Trinity Church and converted it into a theatre for winter 1876–77; 'commenced in a theatre ... ended its days in the lap of mother drama'",
+  "quote": "The old “Trinity Church” was afterwards secured and converted into a theatre",
+  "tags": [
+   "Holy Trinity",
+   "theatre"
+  ]
+ },
+ {
+  "id": 280,
+  "p": 142,
+  "date": "1876",
+  "date_q": "exact",
+  "kind": "street",
+  "subject": "Street renamings of 1876",
+  "place": "Winnipeg",
+  "fact": "Rupert (Pt Douglas Common) → Margaret; Jemima (Brown-Burrows) → Limit; Sinclair (Bannatyne Estate) → Bannatyne; Margaret (McDonald) → May; Victoria (McDonald) → Higgins; Water (Fonseca) → River; Schultz (Schultz) → Water; Charlotte (Logan) → Machray; Annie (Logan) → Patrick; Annie (Logan-Bird) → Curtis; King (Fonseca) → McFarlane; Logan (Pt Douglas Common) → Commons; Market (Brown-Burrows) → Charles; Alexander (W.R. Ross) → Market",
+  "quote": "The following changes in street nomenclature took place early in ‘76",
+  "tags": [
+   "street name"
+  ]
+ },
+ {
+  "id": 283,
+  "p": 144,
+  "date": "1876",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Red River Transportation Co. fleet 1876",
+  "place": "Red River",
+  "fact": "Passenger boats International, Minnesota, Dakota, Manitoba; freight boats Selkirk, Alpha; Cheyenne in reserve",
+  "quote": "The boats of the Red River Transportation Co., in 1876",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 285,
+  "p": 145,
+  "date": "1876",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Bannatyne's building, corner Main and Post Office Streets",
+  "place": "corner of Main and Post Office Streets",
+  "fact": "R. Gerrie & Co. rented Bannatyne's building at Main and Post Office for dry goods",
+  "quote": "having rented the building belonging to Mr. Bannatyne, at the corner of Main and Post Office Streets",
+  "tags": [
+   "Post Office street",
+   "Bannatyne"
+  ]
+ },
+ {
+  "id": 287,
+  "p": 146,
+  "date": "1876",
+  "date_q": "exact",
+  "kind": "population",
+  "subject": "Population 1876",
+  "place": "Winnipeg",
+  "fact": "Early 1876: 5,522 inhabitants; assessment $3,037,008",
+  "quote": "there were 5,522 inhabitants in the city",
+  "tags": [
+   "population"
+  ]
+ },
+ {
+  "id": 288,
+  "p": 147,
+  "date": "1876",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "McKenny's large warehouse moved to McLane's (HBC) mill",
+  "place": "moved half a mile to the HBC mill site",
+  "fact": "McLane bought McKenny's large warehouse and moved it half a mile to the mill he was building",
+  "quote": "was purchased by McLane, and moved a distance of one half a mile, to where he was erecting the mill",
+  "tags": [
+   "warehouse",
+   "mill",
+   "moved"
+  ]
+ },
+ {
+  "id": 289,
+  "p": 148,
+  "date": "1876",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Manitoba Club houses",
+  "place": "building used by the Indian Department on Thistle Street; then the new club house built by R. Patterson",
+  "fact": "After the McDermott's Block fire the club moved to the Thistle Street building (Indian Department by 1879), then to its new club house",
+  "quote": "opened again in the building now occupied by the Indian Department on Thistle Street",
+  "tags": [
+   "Manitoba Club"
+  ]
+ },
+ {
+  "id": 290,
+  "p": 148,
+  "date": "1876",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "McMillan's mill (foot of Post Office St) built",
+  "place": "foot of Post Office Street",
+  "fact": "The mill at the foot of Post Office St (McMillan's) built in summer 1876, four run of stones",
+  "quote": "The mill now owned by Mr. McMillan, at the foot of Post Office Street, was built during this summer",
+  "tags": [
+   "mill"
+  ]
+ },
+ {
+  "id": 292,
+  "p": 149,
+  "date": "1876",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Keewatin (ex-Maggie)",
+  "place": "Winnipeg–Selkirk",
+  "fact": "Maggie's machinery in a 70 ft barge became the Keewatin, plying Winnipeg–Selkirk",
+  "quote": "the steamer Keewatin, the latter began to ply regularly between Winnipeg and Selkirk",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 282,
+  "p": 144,
+  "date": "1876-04",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Kew, Stobart & Co. new building (excavation)",
+  "place": "Main Street (Stobart, Eden & Co. brick block)",
+  "fact": "Excavation for Kew, Stobart & Co.'s new building began April 1876",
+  "quote": "The excavation for the new building of Kew, Stobart, & Co., was commenced in April",
+  "tags": [
+   "brick",
+   "store"
+  ]
+ },
+ {
+  "id": 281,
+  "p": 144,
+  "date": "1876-04-11",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "New Custom House occupied",
+  "place": "south end of the city",
+  "fact": "Customs moved into the new Custom House April 1876",
+  "quote": "The customs department took possession of the new custom house in April",
+  "tags": [
+   "custom house"
+  ]
+ },
+ {
+  "id": 284,
+  "p": 145,
+  "date": "1876-04-25",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "First boat 1876 (Minnesota)",
+  "place": "Winnipeg",
+  "fact": "Minnesota arrived 25 April 1876, the earliest ever",
+  "quote": "The first boat of the season (the Minnesota) arrived on the 25th of April, ‘76",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 286,
+  "p": 146,
+  "date": "1876-06",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Building on the site of Red River Hall (Cuddy & Smith)",
+  "place": "site of Red River Hall (McDermott's row), Post Office St area",
+  "fact": "Cuddy & Smith opened June 1876 in a new building put up in place of the burned Red River Hall",
+  "quote": "in the new building erected in the place of Red River Hall, burned down",
+  "tags": [
+   "Red River Hall",
+   "McDermott's row"
+  ]
+ },
+ {
+  "id": 291,
+  "p": 149,
+  "date": "1876-07",
+  "date_q": "exact",
+  "kind": "street",
+  "subject": "Street south of Ashdown's store",
+  "place": "land south of Ashdown's store (bought from O. Monchamp)",
+  "fact": "City bought land south of Ashdown's store for a street; 'Ashdown's corner' established",
+  "quote": "the city purchased from O. Monchamp, for $1,000, the land south of Mr. Ashdown’s store, to be converted into a street",
+  "tags": [
+   "street",
+   "Ashdown"
+  ]
+ },
+ {
+  "id": 293,
+  "p": 149,
+  "date": "1876-08",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Post Office (Main Street) occupied",
+  "place": "Main Street (Bannatyne's gift lot)",
+  "fact": "The new Post Office first occupied in August 1876",
+  "quote": "The present fine Post Office was occupied for the first time in August, ‘76",
+  "tags": [
+   "post office"
+  ]
+ },
+ {
+  "id": 294,
+  "p": 149,
+  "date": "1876-08-08",
+  "date_q": "exact",
+  "kind": "event",
+  "subject": "Icelanders arrive",
+  "place": "Winnipeg → Gimli by flat-boat",
+  "fact": "First important arrival of Icelanders, sent on to Gimli in flat-boats",
+  "quote": "On the 8th of August the first important arrival of Icelanders took place",
+  "tags": [
+   "immigration",
+   "flatboat"
+  ]
+ },
+ {
+  "id": 272,
+  "p": 137,
+  "date": "1876-10",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "HBC flour mill (leased by J.W. McLane)",
+  "place": "HBC property (by Fort Garry; McKenny's warehouse moved half a mile to it)",
+  "fact": "The HBC's 'mammoth mill' leased by McLane finished Oct 1876: 57 x 37 ft, 60 ft to the roof peak; engine house 38 x 44 ft, 250 hp; four run of stones, 1,350 bu/day — the finest west of St. Paul",
+  "quote": "the mammoth mill of the Hudson Bay Co., leased by J. N. McLane, was finished and commenced running. It is a building 57x37; feet, and 60 feet in height to the peak of the roof",
+  "tags": [
+   "mill",
+   "HBC",
+   "Fort Garry Grist Mill"
+  ]
+ },
+ {
+  "id": 275,
+  "p": 139,
+  "date": "1876-10",
+  "date_q": "exact",
+  "kind": "transport",
+  "subject": "Lumber flat-boat fleets (Clarke & McClure)",
+  "place": "Red River",
+  "fact": "Clarke & McClure's last 1876 fleet of flatboats carried 300,000 shingles and half a million feet of lumber",
+  "quote": "received their. last fleet of flat-boats for the season of ‘76, in October",
+  "tags": [
+   "flatboat",
+   "lumber"
+  ]
+ },
+ {
+  "id": 338,
+  "p": 180,
+  "date": "1876-10",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Disbrowe's store",
+  "place": "opposite the City Hall (Knight & Crawford, 1879); first in Drever's block, Notre Dame St east",
+  "fact": "Disbrowe started in Drever's block on Notre Dame St east (1876), then built a store opposite the City Hall in Oct 1876",
+  "quote": "he built the store (now occupied by Knight & Crawford) opposite the City Hall",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 274,
+  "p": 138,
+  "date": "1876-10-14",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Winnipeg City Mills (McMillan & Bassett)",
+  "place": "foot of Post Office Street",
+  "fact": "Flour mill 30 x 50 ft, 32 ft high, built 1876 for four run of stones (two at first); later McMillan's",
+  "quote": "“McMillan & Bassett’s,” at the foot of Post Office Street. The building was 30x50, and 32 feet in height",
+  "tags": [
+   "mill",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 278,
+  "p": 141,
+  "date": "1876-11",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Market Square scales",
+  "place": "Market Square",
+  "fact": "Large weighing scales placed on the Market Square",
+  "quote": "were placed in position on the Market Square, in Nov. ‘76",
+  "tags": [
+   "market"
+  ]
+ },
+ {
+  "id": 276,
+  "p": 140,
+  "date": "1876-11-11",
+  "date_q": "exact",
+  "kind": "ferry",
+  "subject": "Red River and Assiniboine ferries running",
+  "place": "Red River; Assiniboine",
+  "fact": "In 1876 both the Red River and Assiniboine ferries were still running on 11 November",
+  "quote": "In 1876 the Red River and Assiniboine ferries were running on the 11th of November",
+  "tags": [
+   "ferry",
+   "Assiniboine"
+  ]
+ },
+ {
+  "id": 277,
+  "p": 140,
+  "date": "1876-11-12",
+  "date_q": "exact",
+  "kind": "church",
+  "subject": "Methodist Episcopal Church",
+  "place": "near Mr. Harvey's livery stable",
+  "fact": "Handsome Methodist Episcopal Church built 1876, dedicated 12 Nov 1876",
+  "quote": "The handsome Methodist Episcopal Church, near Mr. Harvey’s livery stable, built in ‘76",
+  "tags": [
+   "church",
+   "Harvey"
+  ]
+ },
+ {
+  "id": 279,
+  "p": 142,
+  "date": "1876-12",
+  "date_q": "exact",
+  "kind": "street",
+  "subject": "Sewers completed",
+  "place": "north sewer to the outlet opposite the City Hall; outlet down the gully past Brown & Rutherford's mill; main sewer on Main St",
+  "fact": "Sewers done Dec 1876: north sewer 2,800 ft, outlet sewer 1,600 ft down the gully past Brown & Rutherford's mill, main sewer ~9,000 ft; ~12,000 ft total, catch basins at corners",
+  "quote": "The outlet sewer, running down the gully past Brown & Rutherford’s mill, was 1,600 feet long",
+  "tags": [
+   "sewer",
+   "creek"
+  ]
+ },
+ {
+  "id": 303,
+  "p": 158,
+  "date": "1877",
+  "date_q": "approx",
+  "kind": "steamboat",
+  "subject": "Prince Rupert on the Assiniboine",
+  "place": "Assiniboine River",
+  "fact": "The Prince Rupert began regular trips up the Assiniboine",
+  "quote": "The steamer Prince Rupert now began to make regular trips up the Assiniboine",
+  "tags": [
+   "steamboat",
+   "Assiniboine"
+  ]
+ },
+ {
+  "id": 308,
+  "p": 160,
+  "date": "1877",
+  "date_q": "approx",
+  "kind": "place",
+  "subject": "City cemetery land",
+  "place": "near St. James parish (from Hon. Thos. Howard)",
+  "fact": "City bought land near St. James for a cemetery",
+  "quote": "The city about this time invested in some land in the neighborhood of St. James’ parish",
+  "tags": [
+   "cemetery"
+  ]
+ },
+ {
+  "id": 310,
+  "p": 161,
+  "date": "1877",
+  "date_q": "approx",
+  "kind": "school",
+  "subject": "Manitoba College buys Fonseca's building",
+  "place": "Point Douglas",
+  "fact": "Manitoba College bought the large Point Douglas building from Fonseca",
+  "quote": "the large building, at Point Douglas, formerly owned by W. G. Fonseca, having been purchased",
+  "tags": [
+   "college",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 312,
+  "p": 161,
+  "date": "1877",
+  "date_q": "exact",
+  "kind": "church",
+  "subject": "Grace Church enlarged",
+  "place": "Grace Church",
+  "fact": "Grace Church enlarged in 1877 (services in the Court House meanwhile)",
+  "quote": "Grace Church, owing to the rapid increase of its congregation, had to be enlarged",
+  "tags": [
+   "Grace Church"
+  ]
+ },
+ {
+  "id": 320,
+  "p": 167,
+  "date": "1877",
+  "date_q": "approx",
+  "kind": "transport",
+  "subject": "Flatboat stores licensed out",
+  "place": "Red River levee",
+  "fact": "Flatboatmen had to be licensed; they stopped selling from boats and rented or built stores",
+  "quote": "instead of selling from their boats on the river, they began to rent and build stores in the city",
+  "tags": [
+   "flatboat"
+  ]
+ },
+ {
+  "id": 329,
+  "p": 173,
+  "date": "1877",
+  "date_q": "exact",
+  "kind": "population",
+  "subject": "Building in 1877",
+  "place": "Winnipeg",
+  "fact": "About 80 buildings completed in 1877, over $250,000",
+  "quote": "About 80 buildings of various descriptions were erected and completed",
+  "tags": [
+   "statistics"
+  ]
+ },
+ {
+  "id": 297,
+  "p": 153,
+  "date": "1877-01",
+  "date_q": "exact",
+  "kind": "school",
+  "subject": "Central School and North Ward School contracts",
+  "place": "Winnipeg",
+  "fact": "Contracts to R.D. Patterson ($10,200): Central School 94 x 54 ft with three 28 ft fronts, two storeys (14 and 16 ft), 450 pupils; North Ward School 28 x 40 ft, 175 pupils",
+  "quote": "The Central School to be 94 feet long, by 54 feet from face of front wing through to rear",
+  "tags": [
+   "school"
+  ]
+ },
+ {
+  "id": 296,
+  "p": 153,
+  "date": "1877-01-04",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Old Holy Trinity renamed Dufferin Hall",
+  "place": "old (first) Holy Trinity Church",
+  "fact": "The old Trinity Church was re-christened Dufferin Hall for the dramatic association's first show, 4 Jan 1877",
+  "quote": "in the old Trinity Church, which was re-christened Dufferin Hall for the occasion",
+  "tags": [
+   "Holy Trinity",
+   "Dufferin Hall",
+   "theatre"
+  ]
+ },
+ {
+  "id": 295,
+  "p": 152,
+  "date": "1877-01-08",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Canada Pacific Hotel opens",
+  "place": "Main Street (South Ward)",
+  "fact": "The Canada Pacific Hotel formally opened by lessee Haverty",
+  "quote": "On Monday, the 8th of January, ‘77, the Canada Pacific Hotel was regularly opened",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 298,
+  "p": 154,
+  "date": "1877-01-19",
+  "date_q": "exact",
+  "kind": "fire",
+  "subject": "Chambers' biscuit factory gutted",
+  "place": "Chambers' factory (also the Selkirk Registry Office; temperance hall upstairs)",
+  "fact": "Chambers' biscuit factory gutted by fire; work resumed at once",
+  "quote": "On January 19th, ‘77, Chambers’ biscuit factory was gutted by fire",
+  "tags": [
+   "fire"
+  ]
+ },
+ {
+  "id": 299,
+  "p": 157,
+  "date": "1877-03",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Warehouse No. 4 (customs examining warehouse until 1877)",
+  "place": "warehouse No. 4",
+  "fact": "Up to March 1877 the customs examining warehouse was at warehouse No. 4; then moved to No. 6 (foot of Post Office St)",
+  "quote": "The examining warehouse had, up to March, ‘77, been located at warehouse No. 4",
+  "tags": [
+   "warehouse",
+   "No. 4 Warehouse",
+   "custom house"
+  ]
+ },
+ {
+  "id": 301,
+  "p": 157,
+  "date": "1877-04",
+  "date_q": "exact",
+  "kind": "flood",
+  "subject": "1877 spring inundation behind the city",
+  "place": "prairie back of the city; creek opposite Wright's block (filled in)",
+  "fact": "A rapid thaw in late April 1877 flooded the prairie behind the city because the creek opposite Wright's block had been filled in; property destroyed and a child drowned until drainage was cut",
+  "quote": "on account of the creek being filled in, opposite Wright’s block, caused an inundation",
+  "tags": [
+   "flood",
+   "creek"
+  ]
+ },
+ {
+  "id": 300,
+  "p": 157,
+  "date": "1877-04-22",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "First boat 1877",
+  "place": "Winnipeg",
+  "fact": "First boat of 1877 arrived 22 April",
+  "quote": "The first boat of the season arrived at Winnipeg on Monday afternoon, April 22, ‘77",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 305,
+  "p": 158,
+  "date": "1877-05",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Temperance Hall begun; Kew, Stobart & Co. brick block",
+  "place": "Winnipeg",
+  "fact": "Work on the Temperance Hall began May 1877; the brick part of Kew, Stobart & Co.'s building was going up",
+  "quote": "Work on Temperance Hall was commenced in May, ‘77",
+  "tags": [
+   "hall",
+   "brick"
+  ]
+ },
+ {
+  "id": 306,
+  "p": 158,
+  "date": "1877-05",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Whitehead's warehouse",
+  "place": "near the foot of Post Office Street",
+  "fact": "Whitehead's warehouse near the foot of Post Office St built in six and a half working days, May 1877",
+  "quote": "Mr. Whitehead’s warehouse, near the foot of Post Office Street, Was built in May, 1877",
+  "tags": [
+   "warehouse"
+  ]
+ },
+ {
+  "id": 302,
+  "p": 158,
+  "date": "1877-05-01",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "City Hall market addition",
+  "place": "City Hall",
+  "fact": "Market addition to the City Hall, 70 x 51 ft, $5,000, opened 1 May 1877",
+  "quote": "the addition to the city hall erected for a market was completed and opened to the public. The size was 70x51",
+  "tags": [
+   "city hall",
+   "market"
+  ]
+ },
+ {
+  "id": 304,
+  "p": 158,
+  "date": "1877-05-03",
+  "date_q": "exact",
+  "kind": "fire",
+  "subject": "Dominion Hotel burned",
+  "place": "Main Street",
+  "fact": "The Dominion Hotel (E. Swaze) was gutted",
+  "quote": "the Dominion Hotel then kept by E. Swaze, was destroyed",
+  "tags": [
+   "fire",
+   "hotel"
+  ]
+ },
+ {
+  "id": 307,
+  "p": 158,
+  "date": "1877-05-24",
+  "date_q": "by",
+  "kind": "transport",
+  "subject": "Flatboats 1877",
+  "place": "Winnipeg",
+  "fact": "77 flatboats with 1,327 tons arrived by 24 May 1877",
+  "quote": "there were seventy-seven arrivals of flatboats",
+  "tags": [
+   "flatboat"
+  ]
+ },
+ {
+  "id": 309,
+  "p": 161,
+  "date": "1877-06",
+  "date_q": "exact",
+  "kind": "school",
+  "subject": "St. John's Ladies School",
+  "place": "just outside the city limits, in 4 acres of grounds",
+  "fact": "$13,300 contract: brick with stone facings, Swiss/English/American gothic with a mansard roof",
+  "quote": "It is built of brick, with stone facings, and is a combination Swiss, English and American gothic, with mansard roof",
+  "tags": [
+   "school",
+   "brick",
+   "mansard"
+  ]
+ },
+ {
+  "id": 311,
+  "p": 161,
+  "date": "1877-06",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Fire bell scaffold; engine house moved",
+  "place": "engine house just east of where the Indian office is (after the Post Office St fire)",
+  "fact": "Fire bell (1,285 lb) on a scaffold opposite the engine house, which after the fire stood just east of the Indian office",
+  "quote": "A scaffold, was erected opposite the engine house, which, since the fire on Post Office street, was situated just east of where the Indian office is today",
+  "tags": [
+   "fire engine"
+  ]
+ },
+ {
+  "id": 313,
+  "p": 162,
+  "date": "1877-07",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Smith & Melville mill (H. Sutherland & Bro. 1879)",
+  "place": "Winnipeg",
+  "fact": "Large mill opened early July 1877",
+  "quote": "The large mill used now by H. Sutherland & Bro., but then owned by Smith & Melville, was opened in the early part of July",
+  "tags": [
+   "mill"
+  ]
+ },
+ {
+  "id": 314,
+  "p": 162,
+  "date": "1877-07",
+  "date_q": "exact",
+  "kind": "event",
+  "subject": "Regatta on the Red",
+  "place": "Red River just above Fort Garry",
+  "fact": "Rowing regatta on the Red just above Fort Garry",
+  "quote": "A grand regatta took place in July on the Red River, just above Fort Garry",
+  "tags": [
+   "river"
+  ]
+ },
+ {
+  "id": 315,
+  "p": 162,
+  "date": "1877-07",
+  "date_q": "approx",
+  "kind": "weather",
+  "subject": "Hurricane",
+  "place": "Winnipeg",
+  "fact": "A hurricane in early July 1877 knocked down chimneys and signs",
+  "quote": "Early in July, 1877, the city was visited by a perfect hurricane",
+  "tags": [
+   "storm"
+  ]
+ },
+ {
+  "id": 318,
+  "p": 166,
+  "date": "1877-08",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Lady Ellen",
+  "place": "Winnipeg",
+  "fact": "Lady Ellen arrived (towed by the Minnesota), machinery fitted in Winnipeg",
+  "quote": "The Lady Ellen arrived for the first time at Winnipeg in August",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 316,
+  "p": 164,
+  "date": "1877-08-03",
+  "date_q": "exact",
+  "kind": "event",
+  "subject": "Garrison disbanded at Fort Osborne",
+  "place": "Fort Osborne",
+  "fact": "Dominion militia garrison disbanded at Fort Osborne",
+  "quote": "the garrison of Canadian regular militia was disbanded at Fort Osborne",
+  "tags": [
+   "Fort Osborne",
+   "military"
+  ]
+ },
+ {
+  "id": 317,
+  "p": 165,
+  "date": "1877-08-06",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Lord Dufferin lands at Fort Garry",
+  "place": "Fort Garry landing (platform)",
+  "fact": "Governor General Dufferin arrived at Fort Garry on the Minnesota and landed on a platform; procession through arches to the City Hall",
+  "quote": "Lord Dufferin arrived at Fort Garry, in the steamer Minnesota, at ten o’clock in the forenoon",
+  "tags": [
+   "steamboat",
+   "landing",
+   "Fort Garry"
+  ]
+ },
+ {
+  "id": 319,
+  "p": 167,
+  "date": "1877-08-09",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Ballroom at Government House",
+  "place": "Government House (Fort Garry)",
+  "fact": "A large decorated ballroom was built at Government House for the Dufferin ball",
+  "quote": "a large ball-room handsomely decorated having been erected for the purpose",
+  "tags": [
+   "Government House",
+   "Fort Garry"
+  ]
+ },
+ {
+  "id": 321,
+  "p": 168,
+  "date": "1877-09-27",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Temperance Hall",
+  "place": "Winnipeg",
+  "fact": "Dedicated 27 Sept 1877: 32 x 72 ft, 28 ft to the eaves, white brick veneer, $5,600; lodge room upstairs, hall below",
+  "quote": "It is a fine building 32x72 and 28 feet high to the eaves, veneered with white brick",
+  "tags": [
+   "hall",
+   "brick"
+  ]
+ },
+ {
+  "id": 323,
+  "p": 168,
+  "date": "1877-09-29",
+  "date_q": "exact",
+  "kind": "transport",
+  "subject": "First spike of the Pembina Branch",
+  "place": "station grounds, St. Boniface",
+  "fact": "Dufferin drove the first spike of the Pembina Branch at the St. Boniface station grounds",
+  "quote": "at the station grounds, St. Boniface",
+  "tags": [
+   "railway",
+   "St. Boniface"
+  ]
+ },
+ {
+  "id": 322,
+  "p": 168,
+  "date": "1877-10",
+  "date_q": "exact",
+  "kind": "fire",
+  "subject": "St. Boniface woollen mills burned",
+  "place": "St. Boniface",
+  "fact": "The St. Boniface woollen mills burned out in Oct 1877",
+  "quote": "The St. Boniface woollen mills were burned out in October, ‘77",
+  "tags": [
+   "fire",
+   "St. Boniface"
+  ]
+ },
+ {
+  "id": 324,
+  "p": 169,
+  "date": "1877-10-09",
+  "date_q": "exact",
+  "kind": "transport",
+  "subject": "First locomotive arrives",
+  "place": "No. 6 warehouse (foot of Post Office St), then the landing below Point Douglas",
+  "fact": "The Selkirk with a barge carrying the first locomotive (and flat cars) touched at No. 6 warehouse, then landed it at the landing below Point Douglas where track was laid",
+  "quote": "The Selkirk touched at No. 6 warehouse, and then steamed down to the landing below Point Douglas, where a track was laid",
+  "tags": [
+   "railway",
+   "steamboat",
+   "landing",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 325,
+  "p": 170,
+  "date": "1877-11",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Bank of Montreal in the HBC building on Broadway",
+  "place": "wing of the HBC building on Broadway (offices south of the Canada Pacific Hotel)",
+  "fact": "Bank of Montreal branch opened in a wing of the HBC building on Broadway",
+  "quote": "The offices of the institution being situated in a wing of the H.B. Co. building, on Broadway",
+  "tags": [
+   "bank",
+   "Broadway",
+   "HBC"
+  ]
+ },
+ {
+  "id": 326,
+  "p": 171,
+  "date": "1877-11",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Stobart, Eden & Co. brick block",
+  "place": "Main Street",
+  "fact": "Completed Nov 1877, $20,000: over 100 ft long by 33 ft; main part 70 x 33 three storeys, rear 30 x 33 one storey; native white brick, galvanized iron cornices, cast iron columns, plate glass front",
+  "quote": "the main portion 70 x 33, being three stories in height, and the rear portion 30 x 33 feet, one storey",
+  "tags": [
+   "brick",
+   "store",
+   "Main St"
+  ]
+ },
+ {
+  "id": 327,
+  "p": 172,
+  "date": "1877-12",
+  "date_q": "approx",
+  "kind": "flood",
+  "subject": "H.L. Reynolds' flood damage suits",
+  "place": "Winnipeg",
+  "fact": "City paid H.L. Reynolds $2,461.05 for flood damage (the spring 1877 inundation)",
+  "quote": "The suits of H. L. Reynolds against the city for damage sustained by flood, were now paid",
+  "tags": [
+   "flood"
+  ]
+ },
+ {
+  "id": 328,
+  "p": 172,
+  "date": "1877-12",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Mr. Gouin's residence",
+  "place": "in rear of the Custom House",
+  "fact": "Gouin lived behind the Custom House",
+  "quote": "Mr. Gouin’s residence in rear of the Custom House",
+  "tags": [
+   "residence"
+  ]
+ },
+ {
+  "id": 330,
+  "p": 175,
+  "date": "1877-12",
+  "date_q": "approx",
+  "kind": "weather",
+  "subject": "Mild winter 1877–78",
+  "place": "Winnipeg",
+  "fact": "December 1877 was so mild that frogs piped in open pools, flowers bloomed and ploughing went on",
+  "quote": "violets and heartseases were in full bloom, ploughing was considered a pastime",
+  "tags": [
+   "weather"
+  ]
+ },
+ {
+  "id": 331,
+  "p": 175,
+  "date": "1878",
+  "date_q": "approx",
+  "kind": "church",
+  "subject": "New Knox Church fund",
+  "place": "Knox Church",
+  "fact": "$12,000 raised for a new Knox Church edifice",
+  "quote": "$12,000 had been raised for the new edifice",
+  "tags": [
+   "Knox"
+  ]
+ },
+ {
+  "id": 332,
+  "p": 175,
+  "date": "1878",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Northgraves' jewellery store",
+  "place": "immediately south of Ashdown's block (Thos. Chapman's in 1879)",
+  "fact": "Northgraves moved into the store just south of Ashdown's block",
+  "quote": "the store immediately south of Ashdown’s block",
+  "tags": [
+   "Ashdown"
+  ]
+ },
+ {
+  "id": 341,
+  "p": 184,
+  "date": "1878",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Dodd & Co. move",
+  "place": "from opposite the Post Office to the building adjoining Higgins & Young's",
+  "fact": "Dodd & Co. moved from opposite the Post Office to the shop next to Higgins & Young's",
+  "quote": "removed from their old stand, opposite the Post Office",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 343,
+  "p": 184,
+  "date": "1878",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Hespeler's brick block",
+  "place": "Winnipeg",
+  "fact": "Nixon's paymaster's office on the ground floor of Hespeler's brick block, Hespeler lived above",
+  "quote": "situated on the ground floor of Hespeler’s brick block",
+  "tags": [
+   "brick"
+  ]
+ },
+ {
+  "id": 346,
+  "p": 185,
+  "date": "1878",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Telephone custom house–No. 6 warehouse",
+  "place": "Custom House to No. 6 warehouse",
+  "fact": "Private telephone line linked the custom house and No. 6 warehouse",
+  "quote": "telephonic communication was established between the custom-house and No 6 warehouse",
+  "tags": [
+   "telephone",
+   "warehouse"
+  ]
+ },
+ {
+  "id": 349,
+  "p": 187,
+  "date": "1878",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Fort Osborne barracks for immigrants",
+  "place": "Fort Osborne",
+  "fact": "The vacant barrack room at Fort Osborne housed immigrants",
+  "quote": "the vacant barrack room, at Fort Osborne, was thrown open",
+  "tags": [
+   "Fort Osborne",
+   "immigrants"
+  ]
+ },
+ {
+  "id": 350,
+  "p": 188,
+  "date": "1878",
+  "date_q": "approx",
+  "kind": "steamboat",
+  "subject": "Swallow sinks off Point Douglas",
+  "place": "Red River rounding Point Douglas",
+  "fact": "The Swallow capsized in a squall rounding Point Douglas and sank midstream; all saved",
+  "quote": "on rounding Point Douglas, during a heavy squall ... sank in midstream",
+  "tags": [
+   "steamboat",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 352,
+  "p": 189,
+  "date": "1878",
+  "date_q": "approx",
+  "kind": "street",
+  "subject": "Flume on Alexander Street",
+  "place": "Alexander Street (drainage from the marsh behind the town)",
+  "fact": "A $8,000 flume on Alexander St was proposed to drain the marsh behind town after flood damage suits",
+  "quote": "the construction of a flume to carry off the water from the marsh in rear of the town",
+  "tags": [
+   "drainage",
+   "flood"
+  ]
+ },
+ {
+  "id": 354,
+  "p": 190,
+  "date": "1878",
+  "date_q": "exact",
+  "kind": "place",
+  "subject": "Dufferin Park; Point Douglas rifle range",
+  "place": "5½ acres bought from Mr. Logan; Point Douglas",
+  "fact": "Dufferin Park Association bought 5½ acres from Logan; new rifle range opened at Point Douglas June 1878",
+  "quote": "five and a half acres of land, were purchased from him for $1,000",
+  "tags": [
+   "park",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 361,
+  "p": 196,
+  "date": "1878",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "McMicken's new block; Parsons & Richardson",
+  "place": "Main Street; near the Post Office",
+  "fact": "McCrosson in a wing of McMicken's new block; Parsons & Richardson stationers near the Post Office",
+  "quote": "Thos. McCrosson established himself in a wing of McMicken’s new block",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 362,
+  "p": 197,
+  "date": "1878",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Radiger & Biggs brick block; suburban residences",
+  "place": "Main St; in front of the Central School; near Fort Garry close to the Assiniboine",
+  "fact": "Radiger & Biggs' brick block going up; Cornish's residence in front of the Central School; Whitcher and Hunter residences near Fort Garry close to the Assiniboine",
+  "quote": "those of Mr. Whitcher and Mr. Hunter, near Fort Garry, and close to the Assiniboine",
+  "tags": [
+   "brick",
+   "residence",
+   "Fort Garry"
+  ]
+ },
+ {
+  "id": 370,
+  "p": 209,
+  "date": "1878",
+  "date_q": "exact",
+  "kind": "population",
+  "subject": "Building in 1878",
+  "place": "Winnipeg",
+  "fact": "About 100 structures built in 1878 at about $200,000 despite costly lumber",
+  "quote": "about 100 structures of various descriptions were erected, and at a cost of about $200,000",
+  "tags": [
+   "statistics"
+  ]
+ },
+ {
+  "id": 334,
+  "p": 177,
+  "date": "1878-01",
+  "date_q": "exact",
+  "kind": "school",
+  "subject": "St. John's College Ladies School completed",
+  "place": "just outside the city",
+  "fact": "Completed by Jan 1878, cost $19,000 with site",
+  "quote": "The St. John’s College Ladies School, being now completed",
+  "tags": [
+   "school"
+  ]
+ },
+ {
+  "id": 335,
+  "p": 178,
+  "date": "1878-01",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "'Royal Opera House' / old Manitoban building becomes grain warehouse",
+  "place": "Bernard Ross's building (old opera house, Manitoban office; Scott's warehouse)",
+  "fact": "The old Manitoban building became a grain warehouse",
+  "quote": "the old Manitoban building at last became a warehouse for grain",
+  "tags": [
+   "warehouse",
+   "grain"
+  ]
+ },
+ {
+  "id": 336,
+  "p": 179,
+  "date": "1878-01",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Curling rink by the Central School",
+  "place": "adjacent to the Central School",
+  "fact": "A curling rink stood next to the Central School",
+  "quote": "the rink adjacent to the Central School",
+  "tags": [
+   "rink",
+   "school"
+  ]
+ },
+ {
+  "id": 333,
+  "p": 176,
+  "date": "1878-01-10",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "New Fire Hall",
+  "place": "Winnipeg",
+  "fact": "White brick fire hall opened Jan 1878: engine room 42 x 44 ft, 16 ft ceiling; tower 69 ft with the bell at 59 ft; $7,000; architect T. Parr",
+  "quote": "The tower in which the alarm hell is suspended, at an altitude of 59 feet, is 69 feet in height",
+  "tags": [
+   "fire hall",
+   "brick"
+  ]
+ },
+ {
+  "id": 337,
+  "p": 179,
+  "date": "1878-01-30",
+  "date_q": "exact",
+  "kind": "event",
+  "subject": "Trotting race on the Red River ice",
+  "place": "Red River ice",
+  "fact": "Trotting races were held on the ice of the Red",
+  "quote": "A great trotting race ... came off on the ice of Red River on the 30th of January",
+  "tags": [
+   "river",
+   "ice"
+  ]
+ },
+ {
+  "id": 344,
+  "p": 185,
+  "date": "1878-02",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Mrs. Finney's second-hand store",
+  "place": "Notre Dame Street close to the telegraph office",
+  "fact": "Mrs. Finney's furniture store on Notre Dame near the telegraph office",
+  "quote": "on Notre Dame Street, close to the telegraph office",
+  "tags": [
+   "Notre Dame"
+  ]
+ },
+ {
+  "id": 340,
+  "p": 182,
+  "date": "1878-03",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "No. 4 Warehouse moved back and raised",
+  "place": "HBC property on the banks of the Assiniboine — moved from the brink of the bank to the top of the embankment",
+  "fact": "HBC No. 4 warehouse, a massive log structure 100 x 60 ft standing on the brink of the Assiniboine bank and endangered by spring floods, was raised 13½ ft and moved back 120 ft in a little over one day; contractor J.B. Clarke (placed among March 1878 events)",
+  "quote": "No. 4 warehouse, the property of the H. B. Co., on the banks of the Assiniboine ... was a massive log structure 100 feet by 60; it was raised upwards 13½ feet, and carried back 120 feet",
+  "tags": [
+   "warehouse",
+   "No. 4 Warehouse",
+   "moved",
+   "flood",
+   "Assiniboine",
+   "log"
+  ]
+ },
+ {
+  "id": 339,
+  "p": 181,
+  "date": "1878-03-01",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Rossin House (Wright's block enlarged)",
+  "place": "Wright's block, Main Street",
+  "fact": "Wright's block was enlarged and partly fitted up as a hotel, opened 1 March 1878 as the Rossin House",
+  "quote": "Wright’s block having been enlarged and a portion fitted up as a hotel, it was formally opened on the 1st March, under the name of the Rossin House",
+  "tags": [
+   "hotel",
+   "Wright"
+  ]
+ },
+ {
+  "id": 342,
+  "p": 184,
+  "date": "1878-03-22",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "First boat dates 1871–1878",
+  "place": "Winnipeg",
+  "fact": "First boats: 1871 Selkirk Apr 28; 1872 Selkirk May 6; 1873 May 3; 1874 Apr 28; 1875 Apr 30; 1876 Minnesota Apr 25; 1877 Manitoba Apr 23; 1878 Manitoba Mar 22 (from Fisher's Landing)",
+  "quote": "In ‘71, the Selkirk ... April 28th",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 347,
+  "p": 186,
+  "date": "1878-04",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Bannatyne's warehouse (wheat shipping)",
+  "place": "riverbank",
+  "fact": "The International loaded over 100 tons of wheat from Bannatyne's warehouse",
+  "quote": "over 100 tons of wheat, from Bannatyne’s warehouse",
+  "tags": [
+   "warehouse",
+   "grain"
+  ]
+ },
+ {
+  "id": 345,
+  "p": 185,
+  "date": "1878-04-01",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Prince Rupert up the Assiniboine",
+  "place": "Assiniboine",
+  "fact": "Prince Rupert started up the ice-free Assiniboine 1 April 1878",
+  "quote": "On the 1st April, the Prince Rupert started up the Assiniboine, it being free of ice",
+  "tags": [
+   "steamboat",
+   "Assiniboine"
+  ]
+ },
+ {
+  "id": 348,
+  "p": 186,
+  "date": "1878-04-19",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "'The sheds' on McDermott's flats",
+  "place": "McDermott's flats",
+  "fact": "A murder in a low house in 'the sheds' on McDermott's flats",
+  "quote": "a low bagnio, in the “sheds” on McDermott’s flats",
+  "tags": [
+   "flats"
+  ]
+ },
+ {
+  "id": 351,
+  "p": 188,
+  "date": "1878-05",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Alpha to Portage on the Assiniboine",
+  "place": "Assiniboine",
+  "fact": "W.H. Lyon's Alpha (now British) made the first heavy-cargo trip up the Assiniboine to Portage with two barges",
+  "quote": "made her first trip to the Portage in May",
+  "tags": [
+   "steamboat",
+   "Assiniboine"
+  ]
+ },
+ {
+  "id": 353,
+  "p": 190,
+  "date": "1878-06",
+  "date_q": "exact",
+  "kind": "ferry",
+  "subject": "Steam ferry Adelaide (R. Tait)",
+  "place": "St. Boniface–Winnipeg crossing",
+  "fact": "Robert Tait's new steam ferry Adelaide (~$6,000) replaced the ponderous old ferry in June 1878",
+  "quote": "Fully complete the “Adelaide” cost her owner, Mr. Robert Tait, about $6,000",
+  "tags": [
+   "ferry",
+   "Adelaide"
+  ]
+ },
+ {
+  "id": 355,
+  "p": 190,
+  "date": "1878-06",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "J.L. Grandin",
+  "place": "Moorhead–Winnipeg",
+  "fact": "New steamer J.L. Grandin: 125 ft by 34 ft, 217 tons",
+  "quote": "she was 125 feet in length, 34 feet beam",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 356,
+  "p": 192,
+  "date": "1878-07",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Manitoba Distillery (Radiger & Erb)",
+  "place": "river bank at Point Douglas",
+  "fact": "Radiger & Erb's distillery on the river bank at Point Douglas opened July 1878",
+  "quote": "This was situated on the river bank at Point Douglas",
+  "tags": [
+   "distillery",
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 357,
+  "p": 192,
+  "date": "1878-07-14",
+  "date_q": "exact",
+  "kind": "weather",
+  "subject": "Tornado and hail",
+  "place": "Winnipeg",
+  "fact": "Severe tornado with large hail damaged houses and chimneys",
+  "quote": "One of the most severe tornadoes ever experienced in these latitudes visited the city on July 14",
+  "tags": [
+   "storm"
+  ]
+ },
+ {
+  "id": 359,
+  "p": 194,
+  "date": "1878-08",
+  "date_q": "approx",
+  "kind": "steamboat",
+  "subject": "Wm. Robinson (tug)",
+  "place": "Red River",
+  "fact": "85 x 25 ft tug with two barges; the 11th Canadian steamboat on the Red (vs four three years earlier)",
+  "quote": "made the eleventh Canadian steamboat, navigating Red River",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 358,
+  "p": 193,
+  "date": "1878-08-08",
+  "date_q": "exact",
+  "kind": "church",
+  "subject": "New Knox (Presbyterian) Church corner stone",
+  "place": "Winnipeg (new site)",
+  "fact": "Corner stone of the 'present magnificent Presbyterian Church' laid; est. $21,200",
+  "quote": "On the 8th the corner stone of the present magnificent Presbyterian Church was laid",
+  "tags": [
+   "Knox"
+  ]
+ },
+ {
+  "id": 360,
+  "p": 195,
+  "date": "1878-09-04",
+  "date_q": "exact",
+  "kind": "transport",
+  "subject": "Telegraph to Thunder Bay",
+  "place": "Winnipeg–Thunder Bay",
+  "fact": "Telegraph opened between Winnipeg and Thunder Bay",
+  "quote": "telegraphic communication was established between Winnipeg and Thunder Bay",
+  "tags": [
+   "telegraph"
+  ]
+ },
+ {
+  "id": 363,
+  "p": 198,
+  "date": "1878-10",
+  "date_q": "approx",
+  "kind": "place",
+  "subject": "South Ward market proposal",
+  "place": "South Ward",
+  "fact": "Council rejected a South Ward market",
+  "quote": "the establishment of a market in the South Ward",
+  "tags": [
+   "market"
+  ]
+ },
+ {
+  "id": 365,
+  "p": 200,
+  "date": "1878-10-30",
+  "date_q": "exact",
+  "kind": "weather",
+  "subject": "Red River ice, fall 1878",
+  "place": "Red River",
+  "fact": "Crossed the Red on ice 30 Oct 1878; loaded team 3 Nov; ice gave way 11 Nov; snow 23 Nov",
+  "quote": "On the 30th Oct crossed Red River, on the ice",
+  "tags": [
+   "ice"
+  ]
+ },
+ {
+  "id": 364,
+  "p": 199,
+  "date": "1878-11-18",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Lady Ellen late trip",
+  "place": "Selkirk–Winnipeg",
+  "fact": "Lady Ellen arrived from Selkirk 18 Nov 1878 in thickening ice",
+  "quote": "The Lady Ellen arrived in port Nov. 18, from Selkirk",
+  "tags": [
+   "steamboat",
+   "ice"
+  ]
+ },
+ {
+  "id": 366,
+  "p": 200,
+  "date": "1878-12-03",
+  "date_q": "exact",
+  "kind": "transport",
+  "subject": "Pembina Branch last spike",
+  "place": "Penza, south of the Roseau River",
+  "fact": "Last spike of the Pembina Branch driven 3 Dec 1878; trains then ran regularly to St. Boniface",
+  "quote": "On Tuesday, 3rd December, ‘78, the last spike on the Pembina Branch C.P.R. was driven",
+  "tags": [
+   "railway"
+  ]
+ },
+ {
+  "id": 367,
+  "p": 201,
+  "date": "1878-12-17",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "J.J. Johnson & Co. rink; Citizens Rink",
+  "place": "foot of Post Office Street",
+  "fact": "New skating rink at the foot of Post Office St; Citizens Rink opened about the same time",
+  "quote": "J. J. Johnson & Co. opened their new skating rink foot of Post Office Street",
+  "tags": [
+   "rink",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 373,
+  "p": 210,
+  "date": "1879",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "W.H. Lyon's wholesale warehouse",
+  "place": "McDermott Street, immediately behind his former Main St premises",
+  "fact": "Lyon began a large wholesale warehouse on McDermott Street",
+  "quote": "now commenced the construction of a large wholesale warehouse on McDermott Street",
+  "tags": [
+   "warehouse"
+  ]
+ },
+ {
+  "id": 374,
+  "p": 211,
+  "date": "1879",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Grand Central and Rossin House changes",
+  "place": "Main Street",
+  "fact": "Sinclair brothers took the Grand Central; R.H. Cronn took the Rossin House",
+  "quote": "the Sinclair brothers took possession",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 382,
+  "p": 218,
+  "date": "1879",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Terrapin and St. Nicholas restaurants",
+  "place": "Winnipeg (St. Nicholas Hotel = Drever's old trading house)",
+  "fact": "Fairfield had run the Terrapin and the St. Nicholas",
+  "quote": "the Terrapin and the St. Nicholas",
+  "tags": [
+   "restaurant"
+  ]
+ },
+ {
+  "id": 383,
+  "p": 221,
+  "date": "1879",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Queen's Hotel (under construction)",
+  "place": "corner of Portage Avenue and Notre Dame Street",
+  "fact": "O'Connor & Brown building the Queen's Hotel: 180 ft frontage, white brick, three storeys, iron roof, 50 bedrooms, ~$20,000 (Hugh Sutherland & Bros.)",
+  "quote": "It has a frontage of 180 feet, built of white brick, three storeys high, with an iron roof",
+  "tags": [
+   "hotel",
+   "brick",
+   "Portage Ave"
+  ]
+ },
+ {
+  "id": 384,
+  "p": 221,
+  "date": "1879",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Andy McNab's carriage works; Disbrowe moved north; R. Keith's store",
+  "place": "Main Street",
+  "fact": "McNab opened a new horse-shoeing and carriage works on Main St; Disbrowe moved further north to a large warehouse; R. Keith wheeled his old store out to the suburbs and moved Ashdown's old tin shop into its place",
+  "quote": "R. Keith, having wheeled his old store out into the suburbs, and moved Ashdown’s old tin shop into the vacant position",
+  "tags": [
+   "moved",
+   "Ashdown"
+  ]
+ },
+ {
+  "id": 386,
+  "p": 225,
+  "date": "1879",
+  "date_q": "exact",
+  "kind": "population",
+  "subject": "Winnipeg in 1879",
+  "place": "Winnipeg",
+  "fact": "About 10,000 people, 83 miles of streets, nearly 1,000 dwellings; assessment $3,415,065; Red River railway bridge awaiting a site decision; Knox Church opened in 1879",
+  "quote": "To-day she boasts of a street extension of 83 miles, To-day nearly 1,000 dwelling houses stud the plain",
+  "tags": [
+   "population",
+   "statistics"
+  ]
+ },
+ {
+  "id": 369,
+  "p": 205,
+  "date": "1879-01-07",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Royal Arms Hotel opens",
+  "place": "Winnipeg",
+  "fact": "Royal Arms Hotel formally opened",
+  "quote": "the Royal Arms Hotel was formally opened",
+  "tags": [
+   "hotel"
+  ]
+ },
+ {
+  "id": 371,
+  "p": 209,
+  "date": "1879-02",
+  "date_q": "exact",
+  "kind": "business",
+  "subject": "Whitla's dry goods (W.H. Lyon's former premises)",
+  "place": "Main Street",
+  "fact": "R.J. Whitla bought Lyon's Main St premises for $11,000 and altered them",
+  "quote": "purchased the premises occupied by Mr. W. H. Lyon, on Main Street for $11,000",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 372,
+  "p": 210,
+  "date": "1879-02",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "Caldwell's three-storey brick block (planned)",
+  "place": "corner lot on Main Street immediately in front of the Post Office, next to Whitla's",
+  "fact": "J.F. Caldwell bought the corner lot in front of the Post Office from Lyon and prepared to build a three-storey brick block (W.H. Lyon's old store site)",
+  "quote": "bought the corner lot on Main Street, immediately in front of the Post Office, and next to Mr. Whitla’s, from Lyon for $8,000",
+  "tags": [
+   "brick",
+   "Post Office"
+  ]
+ },
+ {
+  "id": 375,
+  "p": 212,
+  "date": "1879-04",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Robson & Co. new premises",
+  "place": "Main Street (the 1873 Higgins store)",
+  "fact": "Robson & Co. bought Higgins & Young's grocery department and moved into new premises",
+  "quote": "proceeded to move into their new premises",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 376,
+  "p": 212,
+  "date": "1879-04",
+  "date_q": "approx",
+  "kind": "transport",
+  "subject": "Immigrants landed at St. Boniface",
+  "place": "St. Boniface (Pembina Branch)",
+  "fact": "Immigrant parties of 200–500 arrived daily at St. Boniface by rail",
+  "quote": "were landed at St. Boniface day after day",
+  "tags": [
+   "railway",
+   "immigrants"
+  ]
+ },
+ {
+  "id": 377,
+  "p": 215,
+  "date": "1879-04-13",
+  "date_q": "approx",
+  "kind": "ferry",
+  "subject": "Assiniboine ferries",
+  "place": "Assiniboine River",
+  "fact": "On Easter Sunday 1879 the Assiniboine ice began running and the ferries prepared for summer",
+  "quote": "On Easter Sunday the ice began running in the Assiniboine, and the ferries prepared for the summer campaign",
+  "tags": [
+   "ferry",
+   "Assiniboine",
+   "ice"
+  ]
+ },
+ {
+  "id": 378,
+  "p": 215,
+  "date": "1879-04-20",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "First boats 1879 (Alpha, Cheyenne)",
+  "place": "Winnipeg",
+  "fact": "First boats of 1879 arrived 20 April",
+  "quote": "On the 20th, the first boats of the season, the Alpha and the Cheyenne, arrived in port",
+  "tags": [
+   "steamboat"
+  ]
+ },
+ {
+  "id": 379,
+  "p": 216,
+  "date": "1879-04-25",
+  "date_q": "exact",
+  "kind": "steamboat",
+  "subject": "Marquette",
+  "place": "Assiniboine and Red",
+  "fact": "McArthur's Marquette (130 x 28 ft) arrived; made the round trip up the Assiniboine to Fort Ellice (~1,000 miles) in 13 days by 24 May",
+  "quote": "Her length was 130 feet, beam 28 feet",
+  "tags": [
+   "steamboat",
+   "Assiniboine"
+  ]
+ },
+ {
+  "id": 380,
+  "p": 217,
+  "date": "1879-05",
+  "date_q": "approx",
+  "kind": "business",
+  "subject": "Sam West's soda factory",
+  "place": "Bannatyne Street",
+  "fact": "West's soda water factory on Bannatyne Street with large new premises",
+  "quote": "The soda manufactory of Mr. Samuel West, on Bannatyne Street",
+  "tags": [
+   "factory"
+  ]
+ },
+ {
+  "id": 381,
+  "p": 218,
+  "date": "1879-05",
+  "date_q": "approx",
+  "kind": "building",
+  "subject": "Golden Hotel (former Chinese laundry on Portage Avenue)",
+  "place": "Portage Avenue",
+  "fact": "Fairfield converted the old Chinese laundry on Portage Avenue into the 'Golden Hotel' (1879); Chinese laundries had started in Winnipeg about Feb 1878",
+  "quote": "converted the old Chinese laundry on Portage Avenue into the “Golden Hotel,”",
+  "tags": [
+   "hotel",
+   "Golden Hotel",
+   "Portage Ave"
+  ]
+ },
+ {
+  "id": 385,
+  "p": 224,
+  "date": "1879-07",
+  "date_q": "exact",
+  "kind": "building",
+  "subject": "A. McNee's new store north of the City Hall",
+  "place": "Main Street north of the City Hall",
+  "fact": "Fletcher moved his grocery to McNee's new store north of the City Hall; Fulthorpe next door",
+  "quote": "to A. McNee’s new store north of the City Hall",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 6,
+  "p": 5,
+  "date": "",
+  "date_q": "",
+  "kind": "transport",
+  "subject": "Steamer International",
+  "place": "Fort Garry–Georgetown",
+  "fact": "Before 1870 the HBC-owned steamer International made two or three trips a summer between Fort Garry and Georgetown, carrying only HBC freight; free traders used ox-carts from St. Cloud twice a year",
+  "quote": "The Steamer International, then owned by the Hudson's Bay Co., used to make two or three trips in the summer",
+  "tags": [
+   "steamboat",
+   "International"
+  ]
+ },
+ {
+  "id": 7,
+  "p": 5,
+  "date": "",
+  "date_q": "",
+  "kind": "business",
+  "subject": "Founders of Winnipeg (free traders)",
+  "place": "near Fort Garry",
+  "fact": "Free traders built stores as close to Fort Garry as possible; Andrew McDermott led, followed by Bannatyne, Higgins, Lyon, Gingras, McKenney, Drever, Schultz, Emmerling, Donaldson, Patterson, Monchamp, Fonseca, Barber, Begg",
+  "quote": "Andrew McDermott led the way",
+  "tags": [
+   "origins"
+  ]
+ },
+ {
+  "id": 11,
+  "p": 7,
+  "date": "",
+  "date_q": "",
+  "kind": "building",
+  "subject": "Red River Hall (McDermott's row)",
+  "place": "McDermott's row, immediately south of where the Merchant's Bank stands (1879)",
+  "fact": "Begg leased a room in McDermott's row called Red River Hall for amateur theatricals; McDermott's row has since burned down",
+  "quote": "a room in McDermott’s row (since burned down, but then standing immediately south of where the Merchant’s Bank is today)",
+  "tags": [
+   "Red River Hall",
+   "McDermott's row",
+   "fire"
+  ]
+ },
+ {
+  "id": 12,
+  "p": 7,
+  "date": "",
+  "date_q": "before",
+  "kind": "church",
+  "subject": "Holy Trinity founded from Red River Hall services",
+  "place": "Red River Hall",
+  "fact": "Archdeacon McLean held evening services in Red River Hall before Holy Trinity was built; the floor sagged, Lyon's store was below; McDermott Sr., Drever Sr. and Begg formed the building committee for Holy Trinity",
+  "quote": "Out of the theatre therefore grew the church",
+  "tags": [
+   "Holy Trinity",
+   "Red River Hall"
+  ]
+ },
+ {
+  "id": 13,
+  "p": 8,
+  "date": "",
+  "date_q": "",
+  "kind": "church",
+  "subject": "Methodist services (Rev. Young)",
+  "place": "house on Notre Dame street now the Sisters of Charity seminary",
+  "fact": "Rev. Mr. Young (Methodist) held services in a room in a house later used as a seminary by the Sisters of Charity on Notre Dame street",
+  "quote": "held services in a room in the house (now used as a seminary by the Sisters of Charity, on Notre Dame street)",
+  "tags": [
+   "Methodist"
+  ]
+ },
+ {
+  "id": 16,
+  "p": 9,
+  "date": "",
+  "date_q": "",
+  "kind": "business",
+  "subject": "John Higgins' store",
+  "place": "site of Higgins, Young & Jackson (1879)",
+  "fact": "John Higgins' general store stood on the spot later occupied by Higgins, Young & Jackson; Higgins & Lyon dissolved 1869",
+  "quote": "displayed his sign over the spot now occupied by the handsome establishment of Higgins, Young & Jackson",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 18,
+  "p": 10,
+  "date": "",
+  "date_q": "",
+  "kind": "building",
+  "subject": "W.H. Lyon's store (corner)",
+  "place": "corner where Caldwell's drug establishment is being erected (1879)",
+  "fact": "Lyon then built a substantial store on the corner later the site of Caldwell's drug store (under construction 1879); he stayed there until 1876",
+  "quote": "erected a substantial store on the corner where Caldwell’s drug establishment is now being erected, and in which he remained until 1876",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 19,
+  "p": 10,
+  "date": "",
+  "date_q": "",
+  "kind": "building",
+  "subject": "Dr. Schultz's store",
+  "place": "building known in 1879 as the Pomono House",
+  "fact": "Schultz's store was the building later known as the Pomono House",
+  "quote": "The store then occupied by Dr. Schultz was the building now known as the Pomono House",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 20,
+  "p": 10,
+  "date": "",
+  "date_q": "",
+  "kind": "business",
+  "subject": "H.S. Donaldson stationery",
+  "place": "Red River Hall ground floor (McDermott's row)",
+  "fact": "Donaldson took Lyon's place under Red River Hall",
+  "quote": "He took Lyon’s place, underneath the Red River Hall",
+  "tags": [
+   "McDermott's row"
+  ]
+ },
+ {
+  "id": 21,
+  "p": 11,
+  "date": "",
+  "date_q": "",
+  "kind": "business",
+  "subject": "E.L. Barber and W.G. Fonseca stores",
+  "place": "Point Douglas, opposite 'Fonseca's pump' on Main Street",
+  "fact": "Barber's and Fonseca's small general stores were at Point Douglas opposite Fonseca's pump on Main St",
+  "quote": "Their stores were at Point Douglas, opposite what is now known as “Fonseca’s pump” on Main Street",
+  "tags": [
+   "Point Douglas"
+  ]
+ },
+ {
+  "id": 22,
+  "p": 11,
+  "date": "",
+  "date_q": "",
+  "kind": "business",
+  "subject": "F. Gingras store",
+  "place": "about where Dodd & Co.'s boot and shoe store stands (1879)",
+  "fact": "Gingras' store stood about where Dodd & Co.'s boot and shoe store was in 1879",
+  "quote": "The store of F. Gingras stood about where Dodd & Co.’s hoot and shoe store now stands",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 23,
+  "p": 11,
+  "date": "",
+  "date_q": "",
+  "kind": "business",
+  "subject": "Emmerling's first hotel",
+  "place": "one of McDermott's buildings on Post Office street",
+  "fact": "George Emmerling first opened a hotel in one of McDermott's buildings on Post Office street",
+  "quote": "He at once opened a hotel in one of McDermott’s buildings on Post Office street",
+  "tags": [
+   "hotel",
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 26,
+  "p": 12,
+  "date": "",
+  "date_q": "",
+  "kind": "building",
+  "subject": "Wm. Drever's trading house",
+  "place": "house occupied in 1879 by the St. Nicholas Hotel",
+  "fact": "Drever traded from the house later the St. Nicholas Hotel",
+  "quote": "Mr. Wm. Drever did a small trading business in the house now occupied by the St. Nicholas Hotel",
+  "tags": [
+   "store"
+  ]
+ },
+ {
+  "id": 27,
+  "p": 12,
+  "date": "",
+  "date_q": "",
+  "kind": "building",
+  "subject": "HBC branch store in Winnipeg",
+  "place": "building used in 1879 by the Standard Printing Company",
+  "fact": "The HBC ran a branch store (Mr. Moncrief) in the building used in 1879 by the Standard Printing Co., never moved from where it was built",
+  "quote": "in the building at present used by the Standard Printing Company, which building has never been removed from the spot on which it was built",
+  "tags": [
+   "HBC",
+   "store"
+  ]
+ },
+ {
+  "id": 29,
+  "p": 13,
+  "date": "",
+  "date_q": "",
+  "kind": "business",
+  "subject": "Brien Devlin's eating house",
+  "place": "spot where Ossenbrugge's grocery stands (1879)",
+  "fact": "Devlin had a small eating house where Ossenbrugge's grocery was in 1879",
+  "quote": "had a small eating house on the spot where Ossenbrugge’s grocery store stands today",
+  "tags": [
+   "eating house"
+  ]
+ },
+ {
+  "id": 30,
+  "p": 13,
+  "date": "",
+  "date_q": "before",
+  "kind": "business",
+  "subject": "Arch. Wright harness maker",
+  "place": "Winnipeg",
+  "fact": "Wright (with Stalker) began harness-making before the rebellion",
+  "quote": "commenced business here as harness-maker in company with Mr. Stalker, before the rebellion",
+  "tags": [
+   "harness"
+  ]
+ },
+ {
+  "id": 84,
+  "p": 37,
+  "date": "",
+  "date_q": "",
+  "kind": "business",
+  "subject": "Robt. Stalker, first saddler",
+  "place": "one of McDermott's buildings on Post Office street",
+  "fact": "Stalker's saddlery was in a McDermott building on Post Office St; succeeded by Arch. Wright",
+  "quote": "carried on his business for a time in one of McDermott’s buildings on Post Office Street",
+  "tags": [
+   "Post Office street"
+  ]
+ },
+ {
+  "id": 89,
+  "p": 39,
+  "date": "",
+  "date_q": "",
+  "kind": "building",
+  "subject": "Garrett's Hotel",
+  "place": "log house this side of Houde's Hotel",
+  "fact": "Garrett's Hotel was the log house just this side of Houde's Hotel",
+  "quote": "Garrett’s Hotel, which was the log house situated this side of Houde’s Hotel",
+  "tags": [
+   "hotel",
+   "log"
+  ]
+ }
+]

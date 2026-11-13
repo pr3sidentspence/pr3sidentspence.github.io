@@ -1,0 +1,173 @@
+[
+ {
+  "issue": "other",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "4cbd790e-93d3-4986-8fcc-e46521023d94",
+   "name": "Knox church",
+   "address": null,
+   "source": "Goad_1906_Sheet_51.geojson",
+   "born": "1902-07-25",
+   "died": "1918-06-01",
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.144107,
+   "lat": 49.895551
+  },
+  "note": "colour #B19D92 died 1926"
+ },
+ {
+  "issue": "other",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "1a4db0c7-0d83-42e9-ac65-c21940af904a",
+   "name": "Knox church",
+   "address": null,
+   "source": "Goads_1906_Everything_wip_StMarys_H_Trinity_details_2026-06-05_0406.geojson",
+   "born": "1903-02-18",
+   "died": "1918-06-01",
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.144189,
+   "lat": 49.895475
+  },
+  "note": "{     \"issue\": \"other\",     \"date\": \"1917-07-01\",     \"year\": 1917.5,     \"building\": {         \"layer\": \"pfviewer\",         \"id\": \"4cbd790e-93d3-4986-8fcc-e46521023d94\",         \"name\": \"Knox church\",         \"address\": null,         \"source\": \"Goad_1906_Sheet_51.geojson\",         \"born\": \"1902-07-25\",         \"died\": \"1918-06-01\",         \"floors\": 2,         \"material\": \"brick\",         \"lon\": -97.144107,         \"lat\": 49.895551     },     \"note\": \"colour #B19D92 died 1926\" }"
+ },
+ {
+  "issue": "other",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "11edf8a3-7d2c-421a-b95a-1264786f6edb",
+   "name": "Knox church",
+   "address": null,
+   "source": "Goad_1906_Sheet_51.geojson",
+   "born": "1902-09-08",
+   "died": null,
+   "floors": 1,
+   "material": "brick",
+   "lon": -97.144045,
+   "lat": 49.895301
+  },
+  "note": "colour #B19D92 died 1926"
+ },
+ {
+  "issue": "other",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "14d1223e-63de-4b3c-b0b2-f85e726c19f3",
+   "name": "Knox church",
+   "address": null,
+   "source": "Goad_1906_Sheet_51.geojson",
+   "born": "1902-03-07",
+   "died": "1918-06-01",
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.143974,
+   "lat": 49.89541
+  },
+  "note": "colour #B19D92 died 1926"
+ },
+ {
+  "issue": "other",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "1a4db0c7-0d83-42e9-ac65-c21940af904a",
+   "name": "Knox church",
+   "address": null,
+   "source": "Goads_1906_Everything_wip_StMarys_H_Trinity_details_2026-06-05_0406.geojson",
+   "born": "1903-02-18",
+   "died": "1918-06-01",
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.144189,
+   "lat": 49.895475
+  },
+  "note": "colour #B19D92 died 1926"
+ },
+ {
+  "issue": "other",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "4cbd790e-93d3-4986-8fcc-e46521023d94",
+   "name": "Knox church",
+   "address": null,
+   "source": "Goad_1906_Sheet_51.geojson",
+   "born": "1902-07-25",
+   "died": "1918-06-01",
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.144107,
+   "lat": 49.895551
+  },
+  "note": "colour #B19D92 died 1926"
+ },
+ {
+  "issue": "other",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "6c6faea8-d5ed-4b6a-b906-f3fb3601dff2",
+   "name": "Knox church",
+   "address": null,
+   "source": "Goads_1906_Everything_wip_StMarys_H_Trinity_details_2026-06-05_0406.geojson",
+   "born": "1903-07-12",
+   "died": "1918-06-01",
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.143772,
+   "lat": 49.895342
+  },
+  "note": "colour #B19D92 died 1926"
+ },
+ {
+  "issue": "other",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "27700e0b-a6b8-4ccd-aaf6-6a8253656e42",
+   "name": "Knox church",
+   "address": null,
+   "source": "Goads_1906_Everything_wip_StMarys_H_Trinity_details_2026-06-05_0406.geojson",
+   "born": "1904-07-23",
+   "died": null,
+   "floors": 4.5,
+   "material": "brick",
+   "lon": -97.144078,
+   "lat": 49.895274
+  },
+  "note": "colour #B19D92 died 1926"
+ },
+ {
+  "issue": "other",
+  "date": "1917-07-01",
+  "year": 1917.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "74ae5df7-032a-4337-8c36-8d0e3fd18162",
+   "name": "Knox church",
+   "address": null,
+   "source": "Goad_1906_Sheet_51.geojson",
+   "born": "1901-12-10",
+   "died": "1918-06-01",
+   "floors": 1,
+   "material": "brick",
+   "lon": -97.143903,
+   "lat": 49.895601
+  },
+  "note": "colour #B19D92 died 1926"
+ }
+]

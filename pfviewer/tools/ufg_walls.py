@@ -40,10 +40,10 @@ def main():
     a = (ea[0] - ux * 1.0, ea[1] - uy * 1.0); b = (ea[0] + ux * 56.0, ea[1] + uy * 56.0)
     ring = wall(a, b, thick); ring.append(ring[0])
     feats = [
-      feat("Upper Fort Garry Original NE Wall", {"material": "stone", "floors": 2, "born": "1837-06-01", "construction_months": 24, "died": "1853-08-01",
-           "died_basis": "removed once the northern addition was complete (addition wall finished 1853-06-01)", "born_basis": "with the original stone walls",
+      feat("Upper Fort Garry Original NE Wall", {"material": "stone", "floors": 2, "born": "1837-06-01", "construction_months": 24, "died": "1871-05-28", "died_by": "collapse",
+           "died_basis": "Begg, Ten Years in Winnipeg p32: on 28 May 1871 a large part of the wall in front of the HBC store fell and was not rebuilt (was 1853-08-01, with the northern addition)", "born_basis": "with the original stone walls",
            "notes": "Restored where the earlier data had a gap on the north-east wall."}, {"type": "Polygon", "coordinates": [ring]}),
-      feat("Upper Fort Garry angled fence", {"type": "fence", "material": "wood", "fence_height": 1.83, "fence_gap": 0.04, "fence_width": 0.13, "fence_thickness": 0.04, "fence_color": "#7B7266", "born": "1853-08-01", "died": "1881-01-01",
+      feat("Upper Fort Garry angled fence", {"type": "fence", "material": "wood", "fence_height": 1.83, "fence_gap": 0.04, "fence_width": 0.13, "fence_thickness": 0.04, "fence_color": "#7B7266", "born": "1871-05-28", "died": "1881-01-01",
            "notes": "Joins the two fence pieces already in the data (7ec45547 and 267d371b)."},
            {"type": "LineString", "coordinates": [ll(42, -9), ll(21, 15)]}),
     ]

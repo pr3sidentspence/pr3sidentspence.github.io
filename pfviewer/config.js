@@ -31,7 +31,7 @@ const _SFX_CLASS = {
 const _sfx = (cls, file, o = {}) => ({ path: `./sounds/${file}.mp3`, ..._SFX_CLASS[cls], ...o });
 
 export const CONFIG = {
-  dataVersion: '2026-10-26a',   // cache-buster for data files; bump when anything in data/ changes (or add ?fresh to the URL)
+  dataVersion: '2026-11-12f',   // cache-buster for data files; bump when anything in data/ changes (or add ?fresh to the URL)
 
   // ── Data files ──────────────────────────────────────────────────────
   // GeoJSON layers loaded automatically on startup. Add/remove/rename
@@ -212,6 +212,7 @@ export const CONFIG = {
     roadColors: {
       summerEdge: [18, 17, 15], summerCentre: [5, 5, 4],
       winterEdge: [245, 246, 250], winterCentre: [32, 28, 24],
+      freshSnow: [236, 239, 244],   // a blizzard's unploughed snow, edge to edge (storms.snowpack.streetHalfDays)
     },
   },
 
@@ -266,6 +267,14 @@ export const CONFIG = {
   // ── Altitude ────────────────────────────────────────────────────────
   // maxM: the ceiling (default = the orbit's maxDistance). Haze (city smoke haze + distance fog) is full below
   // hazeFadeFromM and gone at hazeGoneFrac × maxM. Flying (walk mode, E/Q) speeds up with height: ×flySpeedAtMax at maxM.
+  // G key (Google Maps 3D): Google's camera came out a little ahead of pfviewer's, so the link's position steps back
+  // along the heading by backPerHeight × height above ground + backM metres. Tuned by eye; a guess until checked.
+  // OSM parks and mown grass (tools/osm_green.py → data/green.png/json), lawn-coloured on the terrain from each area's year
+  // (neighbourhood median mostly — a guess). amount: how far toward colour. ?off=green.
+  green: { file: './data/green.json', colour: 0x5A8434, amount: 0.65 },
+
+  googleMaps: { backPerHeight: 0.4, backM: 0 },
+
   altitude: { maxM: 6000, hazeFadeFromM: 150, hazeGoneFrac: 0.4, fadePower: 2, fogToo: true, flySpeedAtMax: 5, flySpeedCurve: 0.6, flySpeedScale: 3 },   // flySpeedScale: every flying speed × this once 10 m up (Mike, 2026-10-26: "triple flying speeds"); walking unchanged
     // fly speed ×(1+4·(alt/max)^curve): ×2 at 300 m, ×3 at 1 km, ×5 at the ceiling (curve 1 would be linear: only ×1.4 at 300 m)   // hazeGoneFrac 0.4 of 6000 keeps haze gone by 2400 m as before; fog ×(1−t)² with t = 0 at 150 m, 1 at 2400 m: ~40% left at 1 km, ~15% at 1.5 km
 
@@ -289,7 +298,8 @@ export const CONFIG = {
     maxPanes: 150000,     // …up to this many real panes at once (the painted windows take over beyond); 0-cost cap on close-up work
     tilesPerFrame: 2,     // new tiles switched on per frame (spreads GPU uploads)
     // Fake recess (shader): shadowed jambs + lintel, lit sill, optional sash bars. depth = share of the pane edge; shadow = darkest edge shade (0..1).
-    reveal: { depth: 0.11, shadow: 0.3, sillLight: 0.35, bars: true, barW: 0.018, barColor: [0.42, 0.4, 0.35] },
+    reveal: { depth: 0.11, shadow: 0.3, sillLight: 0.35, bars: true, barW: 0.018, barColor: [0.42, 0.4, 0.35],
+              grid: [3, 4] },   // props.window_grid: small panes, across × up (No. 4 Warehouse, 1874 photo)
     // Warm amber glow added to glass at night, scaled by darkness (0..1).
     nightGlowColor: { r: 0.47, g: 0.19, b: 0.02 },
   },
@@ -341,16 +351,27 @@ export const CONFIG = {
                 'born','died','born_basis','died_basis','died_by','died_cause','cause_of_death','fire_days','taper_top','smoke_stack','replaced_by','fires',
                 'base_floors','parapet','construction_months','no_windows','source_file','group','cohort',
                 'heritage_name','heritage_date','heritage_url','footprint_source','osm_id',
-                'st_name','st_type','streetcar_start','rail_class','wall_color','wall_stripes','window_arch','window_mullions','window_sides',
-                'assess_use','roof_height','roof_color','shed_down_bearing','portico','church','names','bridge_style','bridge_fit','fence_height','fence_gap','fence_width','fence_thickness','fence_color'],
+                'st_name','st_type','streetcar_start','rail_class','wall_color','wall_stripes','window_arch','window_mullions','window_sides','window_grid','doors','floor_above_water_m','gate',
+                'assess_use','roof_height','roof_color','shed_down_bearing','portico','rose_window','church','names','bridge_style','bridge_fit','fence_height','fence_gap','fence_width','fence_thickness','fence_color','false_front','signs'],
+    cribColor: 0x5A4A38,   // props.floor_above_water_m: the timber crib / fill a raised building stands on
+    doorColor: 0x2E241A,   // props.doors: big plank doorways (No. 4 Warehouse)
     floorHeight: 4.2,    // metres per floor (Victorian commercial average)
     // Roofs over complex outlines (> 14 points, or roof_type 'wings'): one ridge per convex wing,
     // ridge height = pitch × half the wing's short side, capped at maxRidgeM
     bastionRoofScale: 0.67,   // Upper Fort Garry's bastion cones were too tall: 2/3 of the generic conical height
     roofOverhangM: 0.45,   // pitched roofs project this far past the walls on all sides (eaves and gable-end rakes); capped at 20% of the short side. 0 = off. Not applied to wing/mansard/elevated roofs.
-    wingRoof: { auto: true, pitch: 0.6, maxRidgeM: 9 },   // auto: false = complex outlines stay flat unless roof_type 'wings'
+    wingRoof: { auto: true, pitch: 0.6, maxRidgeM: 9, solver: 'skeleton', skeletonConcave: true },   // auto: false = complex outlines stay flat unless roof_type 'wings'. solver 'skeleton': one hipped roof from the outline's straight skeleton (flat on top past maxRidgeM), 'wings': the old ridge per convex piece. skeletonConcave: L/T-shaped simple outlines get it too
+    // Lean-to roofs (Mike, 2026-11-05): a wood building with no roof_type that shares a wall with a bigger neighbour
+    // (a mudroom on the back of a house) gets a shed roof, high along the shared wall, falling away from it. Bigger =
+    // ≥ areaRatio × its area (and no fewer floors), or ≥ moreFloors more floors (and no smaller). The shared wall needs
+    // minContactM of touching length (walls within maxGapM, facing; lifespans overlap). rise: the drop from the high side to the low side, in floors.
+    // Matching paint and roofing: a wood piece touching a bigger wood piece (walls within autoShed.maxGapM, at least
+    // minContactM of them) is painted and roofed like it — up to the biggest of the group. Own wall_color wins.
+    matchPaint: { enabled: true, materials: ['wood', 'wood_residential', 'wood_industrial'], hostMaterials: ['wood', 'wood_residential'], minContactM: 1.5 },   // materials: pieces that match; hostMaterials: what they take it from
+    autoShed: { enabled: true, materials: ['wood', 'wood_industrial', 'log'], areaRatio: 1.5, moreFloors: 0.5, minContactM: 1.5, maxGapM: 1.6, rise: 0.4 },
     platformHeight: 0.6, // low platform/loading-dock structures
     minHeight: 2.0,
+    walkwayLiftM: 0.12,    // walkways (type walkway): draped, each corner this far over the ground (over water: over normal river level)
     eyeHeight: 1.75,     // walk-mode eye level
     parapet: { width: 0.38, height: 0.50, stoneWidth: 0.55, stoneHeight: 0.80 },
     // Specular highlight colour for wall materials (how glossy/shiny under
@@ -529,7 +550,8 @@ export const CONFIG = {
                    bridgesFile: './data/pastforward_2026_bridges.geojson',
                    catchRailM: 400, otherBorn: 1950, otherMinM: 1.0,   // raised strips (≥otherMinM) outside every corridor: a rail's year within catchRailM, else otherBorn (a guess: dikes, modern fill)
                    extraRailsFile: './data/osm_rails_extra.json',   // OSM lines the rail data lacks (tools/osm_rails.py; all born 1910, a guess)
-                   roadBorn: { 'Disraeli Fwy': 1960, 'Disraeli Bridge': 1960 } },
+                   roadBorn: { 'Disraeli Fwy': 1960, 'Disraeli Bridge': 1960 },
+                   keepNearBuildingM: 8 },   // no grading under (or this near the box of) a building older than the embankment — it stands on today's ground; −1 turns it off
     // Brown's Creek: a shallow valley carved along its line while it exists
     // (filled in since — the LiDAR is flat there); cosine profile, metres
     // Short segments a→b [lon,lat] along the Seine through the spots where bridge decks cut the LiDAR channel (carved to bedY — deliberately below the
@@ -613,6 +635,10 @@ export const CONFIG = {
 
   // ── Water ───────────────────────────────────────────────────────────
   water: {
+    // Land held dry behind dikes / sandbags (data/flood_protection.geojson): polygons drawn on the land side with
+    // properties name, from, to (ISO dates), crest_m (m above the normal river level it held to; leave out = held at any
+    // level), source. ?off=protection ignores it. cellM: mask resolution.
+    protection: { file: './data/flood_protection.geojson', cellM: 4 },
     color: 0x7A5230, specular: 0x3A2810,
     winterColor: 0xBBCCE8, winterSpecular: 0x8899CC,
     // Colour the water tints toward as the flood slider is dragged to its
@@ -713,6 +739,7 @@ export const CONFIG = {
       chordSize: 0.45, verticalSize: 0.3, diagonalSize: 0.22, lateralSize: 0.16,
     },
     fit: { bankAboveWaterM: 1.5, marginM: 14, maxHalfM: 500 },   // bridge_fit: ends land where ground rises this far above normal water, + margin
+    pontoon: { freeboardM: 0.8, scowSpacingM: 4.5, scowLengthM: 2.6, scowOverhangM: 1.6, deckColor: 0x7A6A56 },   // bridge_style 'pontoon': a floating plank deck on scows (the 1870s Assiniboine crossing at Main)
     rampLength: 40,         // metres past each deck end over which roads/rails ease back to grade
     rampGrade: 0.04,        // 1:25 approach slope
     alignCos: 0.8,          // |cos| between travel direction and span to count as "on" the bridge (~37°)
@@ -759,42 +786,46 @@ export const CONFIG = {
     speed: { upstream: 3.0, downstream: 4.2 },   // m/s; the Red flows north, the Assiniboine east
     draft: 0.45,                                 // metres of hull below the waterline
     dock: { lon: -97.13226, lat: 49.88590, heading: 261 },   // moored against the landing's T-head; heading ° (0=N, 90=E). Bow upstream: the Assiniboine runs east (~81°) here
+    // where the landing was before: until that date the docked boat lies there (Mike, 2026-11-09: the landing's dock sat 16.2 m further
+    // out, down the ramp's line, until No. 4 Warehouse moved back in 1878 — tools/hbc_warehouse4.py; move day a placeholder)
+    dockBefore: [{ until: '1878-03-15', lon: -97.1322806, lat: 49.8857551 }],
     colors: { hull: 0xE6E0CE, cabin: 0xF1EDE1, roof: 0x6B6255, trim: 0x3A3530, stack: 0x1E1C1A, wheel: 0x8B2A1E },
     wake: { length: 160, foamColor: 0xD9D2BF, foamAlpha: 0.45, armAlpha: 0.28, armAngleDeg: 19.5 },
     smokeTint: 0x8C8883,                         // wood-fired: greyer than the locomotives
     smoke: { puffs: 24, life: [4.5, 6.5], size0: 3, grow: 9, opacity: 0.6, rise: 2.2, interval: 0.28 },   // plume per stack: puff pool, life s, start size m, growth m, opacity, climb m/s, s between puffs
     // River centrelines (lon/lat, modern river data — water offsetZ applied),
-    // derived by marching perpendicular cross-sections of wpg_rivers.geojson.
+    // derived by marching perpendicular cross-sections of wpg_rivers.geojson; then re-centred on the channel in the
+    // terrain (dem.bin, below normal water), ~17 m on average — Mike, 2026-11-09: the floes hugged the Assiniboine's north shore.
     // Index order is downstream (Red south→north; Assiniboine west→Forks).
     routes: {
       red: [
-        [-97.11365,49.8682], [-97.11344,49.86909], [-97.11443,49.86988], [-97.11548,49.87036], [-97.11664,49.87068], [-97.11784,49.87092],
-        [-97.11908,49.87105], [-97.12033,49.8711], [-97.12159,49.87113], [-97.12284,49.87106], [-97.12408,49.87095], [-97.12533,49.87084],
-        [-97.12656,49.87068], [-97.12779,49.87053], [-97.12902,49.87035], [-97.13025,49.87019], [-97.13149,49.87008], [-97.13275,49.87009],
-        [-97.13398,49.87026], [-97.13513,49.8706], [-97.13614,49.8711], [-97.13683,49.87179], [-97.1372,49.87257], [-97.13749,49.87336],
-        [-97.1374,49.87418], [-97.13726,49.87498], [-97.13702,49.87578], [-97.13661,49.87654], [-97.13617,49.8773], [-97.13563,49.87803],
-        [-97.13502,49.87874], [-97.13427,49.87939], [-97.13347,49.88001], [-97.13277,49.88068], [-97.13206,49.88135], [-97.1313,49.882],
-        [-97.13053,49.88263], [-97.12972,49.88325], [-97.12893,49.88388], [-97.12819,49.88454], [-97.12748,49.8852], [-97.1268,49.88588],
-        [-97.12607,49.88654], [-97.12567,49.88732], [-97.12563,49.88813], [-97.12574,49.88894], [-97.12597,49.88974], [-97.12651,49.89048],
-        [-97.1272,49.89115], [-97.1278,49.89186], [-97.12832,49.8926], [-97.12892,49.89331], [-97.12955,49.89401], [-97.13016,49.89472],
-        [-97.13073,49.89544], [-97.13119,49.8962], [-97.13139,49.897], [-97.13121,49.89781], [-97.13072,49.89856], [-97.12991,49.89919],
-        [-97.1289,49.89967], [-97.1278,49.90007], [-97.12667,49.90043], [-97.12546,49.90066], [-97.12425,49.90086], [-97.12298,49.90084],
-        [-97.12173,49.90075], [-97.12048,49.90069], [-97.11923,49.90063], [-97.11798,49.90056], [-97.11673,49.90049], [-97.11548,49.90042],
-        [-97.11423,49.90036], [-97.11297,49.90034], [-97.11173,49.90051], [-97.11054,49.90077], [-97.10953,49.90127], [-97.10889,49.90199],
-        [-97.10864,49.90279], [-97.10885,49.90362], [-97.10967,49.90429], [-97.11077,49.90471], [-97.1119,49.90507], [-97.1131,49.90531],
-        [-97.11424,49.90566], [-97.11538,49.906], [-97.11649,49.90637], [-97.11751,49.90685], [-97.11852,49.90733], [-97.11952,49.90782],
-        [-97.1205,49.90832], [-97.12147,49.90884], [-97.12243,49.90936], [-97.1234,49.90987], [-97.12434,49.91041], [-97.12522,49.91098],
-        [-97.12592,49.91166], [-97.12645,49.9124], [-97.12664,49.9132], [-97.12703,49.914], [-97.12702,49.91482], [-97.12725,49.91508],
+        [-97.11345,49.86818], [-97.1134,49.8691], [-97.11461,49.86976], [-97.11562,49.8702], [-97.11674,49.8705], [-97.11791,49.87072],
+        [-97.11912,49.87084], [-97.12035,49.87088], [-97.12158,49.87091], [-97.1228,49.87084], [-97.12404,49.87075], [-97.12528,49.87064],
+        [-97.1265,49.87049], [-97.12773,49.87034], [-97.12896,49.87016], [-97.1302,49.86998], [-97.13147,49.86986], [-97.13279,49.86986],
+        [-97.13409,49.87004], [-97.1353,49.87042], [-97.13635,49.87098], [-97.13704,49.87173], [-97.13736,49.87254], [-97.13758,49.87336],
+        [-97.13744,49.87418], [-97.13725,49.87498], [-97.13698,49.87577], [-97.13655,49.87653], [-97.13609,49.87728], [-97.13551,49.87799],
+        [-97.13486,49.87867], [-97.13411,49.87931], [-97.13332,49.87994], [-97.13262,49.88062], [-97.1319,49.88128], [-97.13114,49.88192],
+        [-97.13036,49.88254], [-97.12956,49.88317], [-97.12877,49.8838], [-97.12815,49.88452], [-97.12744,49.88518], [-97.12678,49.88587],
+        [-97.12599,49.88651], [-97.12565,49.88732], [-97.12569,49.88813], [-97.12582,49.88893], [-97.12612,49.88971], [-97.12666,49.89042],
+        [-97.12736,49.89109], [-97.12795,49.89181], [-97.12847,49.89255], [-97.12908,49.89325], [-97.12973,49.89395], [-97.13034,49.89466],
+        [-97.13089,49.89539], [-97.13127,49.89619], [-97.13139,49.897], [-97.13113,49.8978], [-97.13059,49.89851], [-97.12976,49.89909],
+        [-97.12875,49.89952], [-97.12765,49.89989], [-97.12655,49.90023], [-97.12536,49.90043], [-97.12421,49.90062], [-97.12301,49.9006],
+        [-97.12176,49.90052], [-97.12051,49.90047], [-97.11926,49.90039], [-97.11801,49.90031], [-97.11677,49.90022], [-97.11551,49.90015],
+        [-97.11425,49.9001], [-97.11293,49.90005], [-97.11161,49.90023], [-97.11033,49.90052], [-97.1093,49.90114], [-97.10871,49.90195],
+        [-97.1086,49.90279], [-97.10896,49.90359], [-97.10985,49.90416], [-97.11093,49.90452], [-97.11202,49.90487], [-97.11323,49.9051],
+        [-97.11439,49.90546], [-97.11553,49.90581], [-97.11665,49.9062], [-97.11767,49.90671], [-97.11868,49.9072], [-97.11967,49.90769],
+        [-97.12067,49.90818], [-97.12167,49.90869], [-97.12264,49.9092], [-97.12361,49.90972], [-97.12453,49.91028], [-97.12541,49.91088],
+        [-97.12609,49.9116], [-97.12664,49.91236], [-97.12673,49.91319], [-97.12703,49.914], [-97.12674,49.91484], [-97.12692,49.9152],
       ],
       assiniboine: [
-        [-97.1695,49.87645], [-97.16837,49.87704], [-97.1673,49.87746], [-97.16626,49.87792], [-97.16516,49.87831], [-97.16402,49.87864],
-        [-97.16271,49.87851], [-97.16157,49.87815], [-97.16068,49.87756], [-97.16008,49.87684], [-97.15956,49.87611], [-97.15895,49.8754],
-        [-97.15828,49.87472], [-97.15737,49.87415], [-97.1562,49.87383], [-97.15493,49.87378], [-97.15373,49.87407], [-97.15277,49.87461],
-        [-97.15239,49.87541], [-97.1527,49.87622], [-97.15298,49.87701], [-97.15342,49.87777], [-97.15418,49.87842], [-97.15486,49.87911],
-        [-97.15501,49.87993], [-97.15449,49.8807], [-97.15341,49.88116], [-97.15228,49.88151], [-97.15106,49.88172], [-97.14979,49.8817],
-        [-97.14854,49.88176], [-97.14729,49.88182], [-97.14604,49.88187], [-97.14479,49.88199], [-97.14358,49.88219], [-97.14238,49.88244],
-        [-97.14123,49.88277], [-97.14019,49.88323], [-97.13917,49.8837], [-97.13816,49.88417], [-97.13711,49.88461], [-97.136,49.885],
-        [-97.13486,49.88533], [-97.13365,49.88557], [-97.1324,49.8857], [-97.13116,49.88583], [-97.1299,49.88576], [-97.12863,49.88576],
+        [-97.16943,49.8764], [-97.1683,49.87698], [-97.1672,49.87736], [-97.16616,49.87782], [-97.16505,49.87816], [-97.16398,49.87846],
+        [-97.1628,49.87832], [-97.16173,49.87801], [-97.16088,49.87747], [-97.16029,49.87677], [-97.15978,49.87604], [-97.15919,49.87531],
+        [-97.15852,49.8746], [-97.15754,49.87398], [-97.15628,49.87362], [-97.15488,49.87358], [-97.1536,49.87393], [-97.15268,49.87457],
+        [-97.15239,49.87541], [-97.15279,49.87621], [-97.15312,49.87698], [-97.1536,49.87771], [-97.15438,49.87833], [-97.15502,49.87907],
+        [-97.15507,49.87994], [-97.15443,49.88067], [-97.15332,49.88106], [-97.15219,49.88136], [-97.15103,49.88155], [-97.14978,49.88152],
+        [-97.14852,49.88157], [-97.14727,49.88162], [-97.14601,49.88166], [-97.14473,49.88179], [-97.14349,49.88199], [-97.14228,49.88227],
+        [-97.1411,49.88262], [-97.14005,49.8831], [-97.13901,49.88356], [-97.13801,49.88403], [-97.13698,49.88447], [-97.13588,49.88484],
+        [-97.13476,49.88515], [-97.13358,49.88537], [-97.13235,49.8855], [-97.13115,49.88563], [-97.12991,49.88554], [-97.12863,49.88553],
       ],
     },
   },
@@ -823,6 +854,14 @@ export const CONFIG = {
       25816: ['2012-04-08', null], 25823: ['2012-04-08', null], 25828: ['2012-04-08', null], 25829: ['2012-04-08', null],
       25830: ['2012-04-08', null], 25831: ['2012-04-08', null], 27293: ['2012-04-08', null], 27294: ['2012-04-08', null],
       28156: ['2020-04-12', null], 28157: ['2020-04-12', null],
+      // Midtown Bridge, officially opened 15 September 1955 (MHS, mhs.mb.ca/docs/sites/midtownbridge.shtml; the City's bridge
+      // chronology says 1954), and Donald St from its north end; northbound Donald diverted onto Smith (the curve, 14991) when
+      // the Donald/Smith pair went one-way, Sunday 27 June 1954 (Mike; Free Press, June 1954, via westenddumplings.blogspot.com)
+      // Assiniboine Ave's east end (9757 through Upper Fort Garry's walls and grounds, 9758 west from them to about Fort St):
+      // only once the fort was gone — the walls 1881, the last of it (the HBC store) 1882 (building_history); Mike, 2026-11-09:
+      // it showed from the fort's own 1835 buildings
+      9757: ['1882-06-01', null], 9758: ['1882-06-01', null],
+      13311: ['1955-09-15', null], 10947: ['1955-09-15', null], 14991: ['1954-06-27', null],
     },
     extra: [
       { name: 'Main St detour east of Upper Fort Garry', born: null, died: '1881-01-01', width: 9,
@@ -1103,6 +1142,23 @@ export const CONFIG = {
     },
   },
 
+  // ── Snow clearing (index.html tickSnowCrew) ─────────────────────────
+  // Mike, 2026-10-28: from 1960, while a blizzard's snow lies on the streets (storms.snowpack: freshFullCm, streetHalfDays),
+  // Cat-yellow front-end loaders pile the snow on the corner lots of intersections near the camera and graders run the
+  // streets (a cleared strip and a windrow on the right, fading behind them); most other traffic stays off the streets.
+  // Counts scale with how much fresh snow there is. Lights: ground pools at night, beams seen in the falling snow.
+  snowClearing: {
+    from: 1960,
+    minFresh: 0.12,            // no crews below this much fresh snow on the streets (0-1)
+    stormTrafficCut: 0.97,     // share of the autos off the streets during the blizzard itself (any year)
+    trafficCut: 0.85,          // … and while the streets lie white after it (season.fresh)
+    stuck: { max: 14, radiusM: 450, untilFresh: 0.25 },   // cars caught by the storm, drifted in on the kerbs near the camera; dug out below untilFresh
+    beamOpacity: 0.16,         // the light beams (additive) at night in falling snow
+    poolOpacity: 0.85,         // the lit ground ahead, at night
+    loader: { max: 6, radiusM: 380, speed: 2.4, reverseSpeed: 2.0 },   // within radiusM of the camera; m/s
+    grader: { max: 4, radiusM: 600, speed: 3.6, trailStepM: 1.6, trailSeconds: 6, trailPieces: 240, clearedColor: 0x77736E },
+  },
+
   // ── Fire engines ────────────────────────────────────────────────────
   // Run in along the nearest street when a building catches fire and park
   // there until it's out. Winnipeg: volunteer brigade 1874 (from); first
@@ -1168,22 +1224,34 @@ export const CONFIG = {
   // (midpoints of the landings in trees.ferries, which keep the banks clear);
   // the ferry runs perpendicular to the river there, bank to bank.
   //  • Winnipeg–St Boniface (Red): scow ferry by the 1860s (Duncan
-  //    Macdougall), west landing at the foot of Notre Dame East (Pioneer
-  //    Ave) → Provencher side; Robert Tait's franchise from 15 Mar 1878 and
-  //    his steam ferry Adelaide (side-wheel double-ender, 90×30 ft) from
-  //    9 June 1878; ended when the Broadway Bridge opened 16 Apr 1882.
-  //    (Start year approximate — "1860s".)
+  //    Macdougall). Begg, Ten Years in Winnipeg (1879): in spring 1873 it
+  //    was "situated at the mouth of the Assiniboine" (p83) and by autumn
+  //    1873 had been moved to the foot of Notre Dame Street (p89; the month
+  //    is a guess); McLane's government steam ferry from summer 1875 (p117;
+  //    its look is unknown — drawn like the Adelaide); Robert Tait's steam
+  //    ferry Adelaide (side-wheel double-ender, 90×30 ft) from 9 June 1878,
+  //    replacing "the ponderous old affair" (p190); ended when the Broadway
+  //    Bridge opened 16 Apr 1882. (Start year approximate — "1860s".)
+  //  • Point Douglas (Red): established 27 June 1872 (Begg p66), at or near
+  //    where the railway bridge would cross — put on the Louise Bridge line,
+  //    ended by that bridge (1881). Position a guess.
   //  • Assiniboine, just below Upper Fort Garry (Main St line): replaced by
   //    the first Main Street Bridge, 1881. Start date not found — assumed in
-  //    service from the start of the timeline.
+  //    service from the start of the timeline. Begg has the Assiniboine
+  //    ferries running in Nov 1876 (p140) and spring 1879 (p215), so it runs
+  //    alongside the pontoon bridge (1874) until 1881.
   ferries: [
-    { name: 'St Boniface ferry', river: 'red',         lon: -97.1273, lat: 49.8920, from: '1860-01-01', to: '1878-06-09', kind: 'scow' },
+    { name: 'St Boniface ferry (Forks)', river: 'red', lon: -97.1262, lat: 49.8864, from: '1860-01-01', to: '1873-08-01', kind: 'scow' },   // "at the mouth of the Assiniboine" — just below the confluence; position a guess
+    { name: 'St Boniface ferry', river: 'red',         lon: -97.1273, lat: 49.8920, from: '1873-08-01', to: '1875-07-01', kind: 'scow' },
+    { name: 'Steam ferry (McLane)', river: 'red',      lon: -97.1273, lat: 49.8920, from: '1875-07-01', to: '1878-06-09', kind: 'steam' },
+    { name: 'Point Douglas ferry', river: 'red',       lon: -97.1145, lat: 49.9050, from: '1872-06-27', to: '1881-06-01', kind: 'scow' },
     { name: 'Adelaide',          river: 'red',         lon: -97.1273, lat: 49.8920, from: '1878-06-09', to: '1882-04-16', kind: 'steam' },
     { name: 'Assiniboine ferry', river: 'assiniboine', lon: -97.1335, lat: 49.8852, from: '1850-01-01', to: '1881-06-01', kind: 'scow', northEndEastM: 30 },   // north landing 30 m east of the Main St line: Dept. of Resources & Development 1952 plan A-68 (Upper Fort Garry); estimated from the sheet
   ],
   ferryTiming: { crossSeconds: 70, dwellSeconds: 25,
     bankAboveWaterM: 0.4,   // a landing is where the ground rises this far above normal water
-    onBankM: 1 },            // …plus this far onto it (the ramp touches the bank)
+    onBankM: 1,              // …plus this far onto it (the ramp touches the bank)
+    floodAboveM: 2.0 },      // laid up (scow and cable gone) while the river is more than this above normal — Mike, 2026-11-09: "hide ferries during flood events"; the level is a guess
 
   // ── Windmills ───────────────────────────────────────────────────────
   // Red River Settlement tower mills (18 by 1856, 13 of them in St John, St Paul
@@ -1225,6 +1293,8 @@ export const CONFIG = {
     fireDays: 20,            // burn + charred ruin (stylised — long enough to see at slow play)
     randomFireShare: 0,      // fraction of dated demolitions shown as fires anyway (0 = only when the data says so)
     frameColor: 0xC8A66E,    // fresh lumber
+    winter: { from: '11-25', to: '03-25', rate: 0.12 },   // building work slows to this share of its pace between these dates (guess);
+                                                        // a building still finishes on its born date, most of its rising happens in the warm months
     // Material stacks at the kerb of the nearest road while a building goes up
     stacks: {
       maxRoadDistance: 25,     // metres past the building's half-size to look for a road
@@ -1271,6 +1341,7 @@ export const CONFIG = {
     jitter: 3,                  // metres of random scatter per tree
     maxRadius: 3500,            // only within this distance of the scene origin
     minAboveWater: 0.8,         // tree base must be at least this far above water.startY
+    bankSearchM: [50, 60],      // rows start at the terrain's waterline, searched this far inside / outside each river polygon's edge
     clearBuilding: 4, clearRoad: 3, clearRail: 4, clearBridge: 25, clearRiverStructure: 60,
     // Historic ferry landings to keep clear [lon, lat, radius m] — APPROXIMATE
     // positions from written accounts, adjust against the Goad sheets:
@@ -1279,6 +1350,8 @@ export const CONFIG = {
       [-97.1253, 49.8916, 70],  //   …east landing (Provencher)
       [-97.1340, 49.8862, 60],  // Assiniboine pontoon crossing near Upper Fort Garry (early 1870s), north side
       [-97.1330, 49.8843, 60],  //   …south side
+      [-97.1262, 49.8864, 110], // St Boniface ferry at the mouth of the Assiniboine (to 1873), both banks — a guess
+      [-97.1145, 49.9050, 110], // Point Douglas ferry (1872–81), both banks — a guess
     ],
     species: [                  // weight = share of trees; shape = crown archetype
       { name: 'American elm',   weight: 0.55, shape: 'vase',  scale: [0.85, 1.2] },
@@ -1316,7 +1389,7 @@ export const CONFIG = {
   // A building gets a sign (share, weighted up for big footprints) and, if it has floors, a few gilt window lettering signs (windowShare/windowMax).
   // What it says is picked deterministically from `occupants` (filtered by year y, footprint a, floors f) and changes every turnoverYears.
   signs: {
-    enabled: true, radiusM: 70, maxAltitudeM: 90, max: 300, minAreaM2: 25, share: 0.32, windowShare: 0.35, windowMax: 3, turnoverYears: 12,
+    enabled: true, radiusM: 70, customRadiusM: 600, awningMonths: [4, 10], maxAltitudeM: 90, max: 300, minAreaM2: 25, share: 0.32, windowShare: 0.35, windowMax: 3, turnoverYears: 12,
     wallHeightM: 0.6, windowHeightM: 0.34, doorHeightM: 4.65, atlasPx: [2048, 1024], slotPx: [256, 64],
     exclude: /church|cathedral|school|convent|hospital|cemetery|station|elevator|mill\b|works|factory|synagogue|temple|college|university|armou?ry|gaol|jail/i,
     // A Goad label that names a trade or use → that sign (first match wins, so a restaurant-with-stable is a RESTAURANT). t = lettering, s = style.
@@ -1375,10 +1448,30 @@ export const CONFIG = {
     otherDrawM: 3000, otherMaxStones: 30000,
     // other cemeteries fill in step with the population (person-years), not the calendar: [year, people] — Red River
     // Settlement then Winnipeg (approximate, from memory: 1849 census ≈5,400; city census 1881–1921; metro after)
+    rowDeg: { "St. John's Cathedral Cemetery": 45 },   // other cemeteries whose rows don't run north–south: degrees clockwise (Mike, 2026-10-26: St John's rows run roughly north-east)
     population: [[1818, 300], [1831, 2400], [1849, 5400], [1871, 12000], [1881, 8000 + 12000], [1891, 26000 + 9000], [1901, 42000 + 12000],
                  [1911, 136000 + 20000], [1921, 179000 + 50000], [1941, 222000 + 80000], [1961, 265000 + 210000], [1981, 564000],
                  [2001, 619000], [2021, 749000]] },   // other cemeteries (data/cemeteries_other.json): drawn within otherDrawM; a big one gets a coarser grid past otherMaxStones   // Elmwood headstones follow data/elmwood_years.json (cumulative interments); rowGapM = east-west spacing of rows, stoneGapM = spacing along a row; fullYear/fillPower are only the fallback if that file is missing
   marsh: { color: 0x5A6A38, dormantColor: 0x7A6A44, lift: 0.07, mosquitoAnchors: 30 },   // wet ground draped on the terrain
+
+  // ── Gates (initGates): two heavy plank doors with iron straps, hinged at the jambs on the inner face, swinging inward.
+  // Open at dawn (dawnH before sunrise) and shut at dusk (duskH after sunset), swinging over swingMin minutes of the clock.
+  // The opening and the stone over it are cut into the wall's data (tools/ufg_gate.py); lon/lat = the opening's centre on
+  // the wall's centreline. Sizes, dates and the 30-minute twilight are guesses.
+  gates: [
+    { name: 'Upper Fort Garry SE gate', lon: -97.1335893, lat: 49.8866658, wallBearing: 48.5, inwardBearing: 318.5,
+      widthM: 3.6, heightM: 4.2, wallThickM: 1.24, born: '1837-06-01', died: '1881-06-01',   // with the SEW Wall (ec0da9be)
+      dawnH: 0.5, duskH: 0.5, swingMin: 3, openDeg: 88, wood: '#4A3524', iron: '#262422',
+      // round-headed arch (heightM = the crown) in a raised stone surround on the outer face — Mike, 2026-11-09, from an
+      // engraving of the fort's gate; surround sizes are read off the picture (guesses)
+      wallHeightM: 8.4, surroundM: 0.8, surroundAboveM: 0.6, surroundDepthM: 0.35 },
+    // the Governor's Gate (the 1853 addition's north gate): passage cut by tools/ufg_north_gate.py through the gate block
+    // (wallThickM = its depth); the arch's stone up to the block's top (3.8 m to the parapet), no raised surround. The doors
+    // go with the fort (the walls came down 1881, the last of it 1882); the gate itself still stands. Sizes are guesses.
+    { name: "Upper Fort Garry north gate (Governor's Gate)", lon: -97.1353023, lat: 49.8879254, wallBearing: 48.5, inwardBearing: 138.5,
+      widthM: 2.6, heightM: 3.2, wallThickM: 4.61, born: '1853-08-01', died: '1882-06-01',
+      dawnH: 0.5, duskH: 0.5, swingMin: 3, openDeg: 88, wood: '#4A3524', iron: '#262422', spandrelTopM: 3.8, surroundM: 0 },   // the stone is drawn with the wall (its colour and texture): the wall piece with gate: <name>
+  ],
 
   // ── Water towers (initWaterTowers): tank on four braced legs. heightM = top of the roof's level ball; tankR / tankH the
   // straight side. phases when it was raised. Sources: historicplaces.ca 8133 and MHS (St. Boniface Waterworks; Union Stockyards).
@@ -1474,6 +1567,12 @@ export const CONFIG = {
       driftMaxM: 3.6,          // drift height at the worst (a first floor); houses are buried up to their eaves, taller buildings to the first floor
       driftHalfDays: 7,        // the dug-out share of a drift goes with this half-life
       driftPersist: 0.35,      // share of a drift that stays until the spring melt
+      freshFullCm: 15,         // a blizzard of this many cm (or more) turns the streets fully white
+      streetHalfDays: 1.5,     // fresh snow on the streets is ploughed off with this half-life (the roads go back to their winter colours)
+      treeHalfDays: 3,         // snow on the conifers' branches shakes / melts off with this half-life
+      freshFullCm: 15,         // a blizzard of this many cm (or more) turns the streets fully white
+      streetHalfDays: 1.5,     // fresh snow on the streets is ploughed off with this half-life (the roads go back to their winter colours)
+      treeHalfDays: 3,         // snow on the conifers' branches shakes / melts off with this half-life
       drifts: {                // the ramps of snow against the lee walls (geometry, near the camera)
         color: 0xEEF2F7, radius: 240, max: 700, cellM: 60,
         minDriftM: 0.35,       // no ramps below this drift height
@@ -1595,11 +1694,11 @@ export const CONFIG = {
     // Rotation speed is derived from actual travel speed each tick (not
     // baked in), so faster carts spin their wheels faster automatically.
     wheels: {
-      radius: 0.42,
-      tubeThickness: 0.05,   // rim cross-section radius
-      spokeCount: 8,
-      spokeThickness: 0.045, // box cross-section (both axes) of each spoke
-      hubRadius: 0.11,
+      radius: 0.84,          // doubled 2026-11-05 (Mike: "at least 2x bigger"); the wheels sit outboard of the bed
+      tubeThickness: 0.07,   // rim cross-section radius
+      spokeCount: 10,
+      spokeThickness: 0.06,  // box cross-section (both axes) of each spoke
+      hubRadius: 0.15,
       hubLength: 0.20,       // hub cylinder length along the axle
       color: 0x2A1E14,
     },
@@ -1755,6 +1854,10 @@ export const CONFIG = {
       car1950sIdle:     _sfx('vehicle', 'car-1950s-idle',    { loop: true, maxConcurrent: 2, gain: 0.4 }),   // not wired
       busDieselDrive:   _sfx('vehicle', 'bus-diesel-drive',  { loop: true, maxConcurrent: 2, gain: 0.6 }),   // buses (autos.types.bus), from audio.vehicleEras.busFrom
       busDieselIdle:    _sfx('vehicle', 'bus-diesel-idle',   { loop: true, maxConcurrent: 2, gain: 0.5 }),   // not wired
+      heavyMachinery:   _sfx('vehicle', 'heavy-machinery',   { loop: true, maxConcurrent: 3, gain: 0.7, refDistance: 18, maxDistance: 500, synth: 'dieselIdle' }),   // snow-clearing loaders and graders (snowClearing); synth stand-in until there's a file
+      backupBeeper:     _sfx('vehicle', 'backup-beeper',     { loop: true, maxConcurrent: 2, gain: 0.45, refDistance: 14, rolloffPower: 1.5, maxDistance: 450, synth: 'backupBeeper' }),   // a loader reversing; synthesized unless the file exists
+      snowShovel:       _sfx('foley',   'snow-shovel',       { gain: 0.5, refDistance: 8, maxDistance: 120, minGap: 2, variants: 3, every: [2, 6], dist: [10, 55],
+                                                               gate: { shovel: [0.5, 1], hour: [6.5, 21.5] } }),   // during and after a blizzard, camera near the ground (audio.shovelBelowM)
       carHorn:          _sfx('foley',   'car-horn',          { gain: 0.7, refDistance: 20, rolloffPower: 1.6, maxDistance: 500, minGap: 4, variants: 4, duck: 0.2 }),
       bicycleBell:      _sfx('foley',   'bicycle-bell',      { gain: 0.5, minGap: 8 }),                       // not wired: no cyclists
       // — Footsteps of the walker (walk mode), by surface under the camera
@@ -1845,6 +1948,7 @@ export const CONFIG = {
                    hornChance: 0.08 },   // chance an auto honks when it turns at a junction near the camera (carHorn)
     // Trains: idle ↔ running crossfade, whistle at departure/arrival, onboard bed near a moving train
     train: { fadeSeconds: 2.5, startLeadSeconds: 34, startFadeSeconds: 4, startRange: 900, whistleOnDepart: 0.3, whistleOnArrive: 0.15, whistleRandomPerSec: 1 / 900, onboardRadius: 14, onboardFade: 22 },
+    shovelBelowM: 30,          // snow shovelling (sfx snowShovel) is heard with the camera this close to the ground
     // Walk-mode footsteps. Surface under the camera: board walks/docks → plank (until the planks go: sidewalks.businessEnd), later sidewalks → stone,
     // roadway or yard → gravel; snow cover and mud override. metresPerStep: stride; the sprint stride is longer.
     footsteps: { metresPerStep: 0.8, sprintMetresPerStep: 1.1, snowAbove: 0.45, mudAbove: 0.4, offRoad: 'footstepsGravel', plankUntilYear: 1920, sidewalkBand: [0.5, 3.2] },
@@ -1907,6 +2011,7 @@ export const CONFIG = {
   cityTiles: {
     index: './data/tiles/b/index.json',
     loadRadiusM: 5000, unloadRadiusM: 6000, maxPending: 4, roofPitch: 0.55, snowColor: 0xF2F4F7,
+    skeletonRoofs: true,   // houses with an inside corner (L, T…): one straight-skeleton roof, ridges joined (false: a roof per rectangle)
     castShadow: true,   // outer-city buildings (and landmarks) cast shadows where the sun's shadow box reaches (lighting.sun.shadowFollow)
     palette: {
       siding: {
@@ -1932,6 +2037,13 @@ export const CONFIG = {
     chimneys: { brickShare: [0.85, 0.75, 0.5, 0.15], flue: { halfM: 0.08, aboveRoofM: 0.9, colour: 0x9C9EA0 }, smoke: true },
   },
 
+  // Painted / printed roof graphics, flat on a city-tile roof (initRoofDecals). centre and the ground point are world x
+  // (east), z (south) m; along = the text's reading direction (unit x, z); the text's top is to its left as seen from
+  // above. y = the terrain under groundAt (the building's own ground point: its first part's centroid) + topM.
+  roofDecals: [
+    { name: 'Canada Life Centre roof banner', born: 2022, died: 0, kind: 'canadaLife',   // Mike, 2026-11-05: "as of 2022"; size and place by eye from his aerial view
+      centre: [-599.6, 294.2], along: [0.3275, 0.9452], lengthM: 100, widthM: 30, groundAt: [-577.65, 225.78], topM: 20 },
+  ],
   // ── City fences (tools/parcel_fences.py → data/tiles/f) ────────────
   // Back- and side-yard fences on the property lines of houses built 1946 on (the City's assessment parcels): never in
   // front yards; a fence between neighbours from just behind the house front, returns from the lot lines to the house.

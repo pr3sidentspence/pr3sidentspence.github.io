@@ -1012,6 +1012,16 @@
         "OSM way 1128066090 (16 levels)",
         "night photo from Mike, 2026-10-26"
       ]
+    },
+    "way/33194163": {
+      "volumeStyles": {
+        "rest": {
+          "max": 15.6
+        }
+      },
+      "sources": [
+        "Mike, 2026-11-06 (batch 4): \"only the centre of this building should be this tall, the east and west wings are about 5 stories\" — 5 × 3 m + parapet"
+      ]
     }
   }
 }

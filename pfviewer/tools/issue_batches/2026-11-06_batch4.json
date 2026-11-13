@@ -1,0 +1,604 @@
+[
+ {
+  "issue": "should_be_dead",
+  "date": "1953-07-15",
+  "year": 1953.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a9ad0002-b9f5-4a6d-9243-1c7682bed884",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1903-08-25",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.138833,
+   "lat": 49.885808
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1953-07-15",
+  "year": 1953.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a654b5a0-7094-4100-8ad3-e51baaa81919",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1901-12-21",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.138955,
+   "lat": 49.885927
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1953-07-15",
+  "year": 1953.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "c41cba9f-bde3-4cad-b3ea-5e6303cc36e4",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1895-02-21",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.138384,
+   "lat": 49.886177
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1953-07-15",
+  "year": 1953.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "3c60a42d-be43-4097-a2ba-e0cc25b3225d",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1903-03-26",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.138513,
+   "lat": 49.886321
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1953-07-15",
+  "year": 1953.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "2f7c9bb3-8bde-4432-b975-ff6e3f618057",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1902-02-06",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.138531,
+   "lat": 49.886459
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "78a37932-737a-4655-805a-5b1f636f9d5e",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1902-09-13",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.139317,
+   "lat": 49.887487
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "af42453f-e4d3-4a67-b198-c3ff61e0ff28",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1901-02-01",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.139033,
+   "lat": 49.887583
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "58e0277b-a045-440f-99d2-022d205bd582",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1881-12-25",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.138872,
+   "lat": 49.887244
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8176bc09-8fb2-42ee-82e5-a10c96a3681b",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1902-11-04",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.138534,
+   "lat": 49.886738
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "2b65fc85-5003-433f-a488-7cbd67ae1b5a",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1902-06-12",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.139172,
+   "lat": 49.886311
+  }
+ },
+ {
+  "issue": "other",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "landmark",
+   "id": "landmark:way/33194163",
+   "osm": "way/33194163",
+   "name": "Chateau 100",
+   "address": "66 DONALD STREET",
+   "born": 1970,
+   "died": null,
+   "lon": -97.14014,
+   "lat": 49.886754
+  },
+  "note": "only the centre of this building should be this tall, the east and west wings are about 5 stories("
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "1cb23fd0-5572-4a98-a4aa-f833419f5095",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1889-08-14",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.139987,
+   "lat": 49.886422
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8d1da201-419a-41e2-8b05-786836aa01ac",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1904-07-14",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.139903,
+   "lat": 49.886406
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "51775e38-8064-4055-ae35-69a7162da3e6",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1905-06-24",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.139749,
+   "lat": 49.886176
+  }
+ },
+ {
+  "issue": "other",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "b76ef990-9dce-56b7-b9b0-e36f6984fe07",
+   "name": "Paterson Block",
+   "address": "1-54 DONALD STREET; 2-54 DONALD STREET; 3-54 DONALD STREET; 4-54 DONALD STREET; 5-54 DONALD STREET; 6-54 DONALD STREET",
+   "source": null,
+   "born": "1909-05-15",
+   "died": null,
+   "floors": null,
+   "material": "wood",
+   "lon": -97.139814,
+   "lat": 49.886035
+  },
+  "note": "not sure if this was replaced or had floors added. in 2026 it's 2.5 floors at the front, with a gabled N/S ridge roof and two East facing dormers. The rest of the building is flat top."
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "9eb4db5e-506c-4eef-88bc-d03b15ed9e9d",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1904-12-27",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.139636,
+   "lat": 49.885898
+  }
+ },
+ {
+  "issue": "roof",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "7d58275f-ff0e-4b6c-be8e-4fbbaaf48623",
+   "name": "Glines House (Tremblay Apartments)",
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1906-03-25",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.140424,
+   "lat": 49.886025
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "other",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "7d58275f-ff0e-4b6c-be8e-4fbbaaf48623",
+   "name": "Glines House (Tremblay Apartments)",
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1906-03-25",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.140424,
+   "lat": 49.886025
+  },
+  "note": "not quite mansard, the central flat roof section is truely flat, not just slightly pitched"
+ },
+ {
+  "issue": "other",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "7d58275f-ff0e-4b6c-be8e-4fbbaaf48623",
+   "name": "Glines House (Tremblay Apartments)",
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1906-03-25",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.140424,
+   "lat": 49.886025
+  },
+  "note": "has flat roof addition at the rear (not sure born) extending to the east property line"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "ab937024-8fbb-4d5a-8fe5-41b673dc9079",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1905-12-28",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.140333,
+   "lat": 49.88723
+  }
+ },
+ {
+  "issue": "colour",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "city",
+   "id": "city:-1_0:147",
+   "osm": "way/73318894",
+   "name": "Athol Apartments",
+   "kind": "apartments",
+   "basis": "neighbours",
+   "born": 1912,
+   "died": null,
+   "height": 12.6,
+   "lon": -97.141097,
+   "lat": 49.887038
+  },
+  "colour": "#6f3f2a",
+  "was": "#7a6f5f"
+ },
+ {
+  "issue": "other",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8788832b-2b92-423a-b990-c8d7ebece169",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1903-11-02",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.140961,
+   "lat": 49.88677
+  },
+  "note": "this is perhaps the same building but it has a flat front in 2026"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "0c04e27e-b16b-478d-a283-d0c2f032fcd4",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1889-11-02",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.140711,
+   "lat": 49.886664
+  }
+ },
+ {
+  "issue": "roof",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "city",
+   "id": "city:-1_0:144",
+   "osm": "way/73318851",
+   "name": "73 HARGRAVE STREET",
+   "kind": "house",
+   "basis": "after_predecessor",
+   "born": 1970,
+   "died": null,
+   "height": 6.6,
+   "lon": -97.14069,
+   "lat": 49.886555
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "other",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "city",
+   "id": "city:-1_0:144",
+   "osm": "way/73318851",
+   "name": "73 HARGRAVE STREET",
+   "kind": "house",
+   "basis": "after_predecessor",
+   "born": 1970,
+   "died": null,
+   "height": 6.6,
+   "lon": -97.14069,
+   "lat": 49.886555
+  },
+  "note": "flat topped mansard again"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "f58b8a74-67b5-4e1d-968a-4169f1f43eac",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1905-12-28",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.140194,
+   "lat": 49.885599
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "77d8c6b0-48c7-47cc-8ef3-cfc71eff65c4",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1897-06-17",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.140291,
+   "lat": 49.885757
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "0aaa4542-2683-4971-be9f-826f750c7eeb",
+   "name": "apartments",
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1897-06-05",
+   "died": null,
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.140013,
+   "lat": 49.885095
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "bcf79123-d756-4283-a30b-6ced74b72557",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1905-05-14",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.139518,
+   "lat": 49.885642
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a9bad3de-30bc-40b2-a8a1-f86892856ff4",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1901-12-06",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.139214,
+   "lat": 49.885205
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "5eb36862-eb48-4da1-96c1-f8177453f56b",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_45.geojson",
+   "born": "1903-06-08",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.139433,
+   "lat": 49.885124
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "6f8bd8ea-af95-4d05-960b-f7b05cd04567",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38.geojson",
+   "born": "1903-06-07",
+   "died": null,
+   "floors": 1.5,
+   "material": "brick",
+   "lon": -97.139853,
+   "lat": 49.884487
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "38875679-dd67-40d6-bcb3-cf2fde264138",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38.geojson",
+   "born": "1904-08-13",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.138728,
+   "lat": 49.88485
+  }
+ }
+]

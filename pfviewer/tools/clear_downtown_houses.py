@@ -14,6 +14,9 @@ blocks whose modern building has no year here) go with the nearest dated piece o
 road centrelines), else that block's earliest larger later building; pieces on a block with none are listed and left alone. Written to data/building_history.json (set.died, died_basis replaced_by_later_building,
 replaced_by), so regenerating the building files keeps them. Only pieces with no died date are touched.
 
+--area west (Mike, 2026-10-26, round the Winnipeg Art Gallery): Portage, Memorial, Broadway, Balmoral; any kind of piece, but only
+where no OSM building stands today (empty_only, under EMPTY_COVER).
+
 --area south (Mike, same day): Broadway down to the Assiniboine, Osborne St (Route 62 south of Broadway) to Main — the
 same, except the houses at KEEP points, which still stand."""
 import sys, os, re, ast, json, math, glob
@@ -38,6 +41,10 @@ AREAS = {   # streets (centrelines in data/wpg_roads.geojson) + rivers that clos
                        (49.88406461865855, -97.14356809143389), (49.88401518203148, -97.14378307869723), (49.88439663877216, -97.14329497553908),
                        (49.88449510108972, -97.14332234746463), (49.88481571725826, -97.14269806774294), (49.88505166807853, -97.14285929628042),
                        (49.88299963718971, -97.14244608752465)]},   # Mike, 2026-10-23: pitched-roof houses (and an outbuilding) still there
+    # Mike, 2026-10-26: old buildings on and round the Winnipeg Art Gallery's block should go before the gallery (1971). West of
+    # Memorial to Balmoral, Portage to Broadway: every kind of piece (works, shops, houses) that no OSM building stands on today.
+    'west': {'streets': ('Portage Ave', 'Memorial Blvd', 'Broadway', 'Balmoral St'), 'rivers': False, 'inside': (-97.1520, 49.8885),
+             'keep': [], 'empty_only': True, 'cap': 1971, 'sites': ['w25273914']},   # sites: OSM footprints that cleared whatever touches them (the gallery)   # cap: gone by the year before this at the latest (the gallery opened 1971; a guess for the rest)
 }
 AREA_NAME = sys.argv[sys.argv.index('--area') + 1] if '--area' in sys.argv else 'north'
 CFG = AREAS[AREA_NAME]
@@ -63,6 +70,23 @@ pin = to_m(Point(*CFG['inside']))
 AREA = [p for p in polygonize(unary_union(roads)) if p.contains(pin)][0]
 KEEP = [to_m(Point(lon, lat)) for lat, lon in CFG['keep']]
 print(f'area {AREA_NAME}: {AREA.area/1e6:.2f} km², bounds {[round(v) for v in AREA.bounds]}')
+EMPTY_COVER = 0.3   # empty_only areas: a piece is gone when OSM buildings today cover less than this share of it
+osm_now = None
+sites = []
+if CFG.get('empty_only'):
+    osm_now = []
+    for line in open(os.path.expanduser('~/gisdata/osm/wpg40_buildings.ndjson')):
+        r = json.loads(line)
+        try: g = to_m(shape({'type': 'MultiPolygon', 'coordinates': r['g']})).buffer(0)
+        except Exception: continue
+        if g.is_empty or not g.intersects(AREA): continue
+        if r['p']['id'] in CFG.get('sites', []): sites.append(g)
+        else: osm_now.append(g)
+    osm_tree = STRtree(osm_now)
+    print(len(osm_now), 'OSM buildings in the area today')
+def empty_now(g):
+    if g.area <= 0 or any(st.intersection(g).area > 0.02*g.area for st in sites): return True
+    return sum(osm_now[i].intersection(g).area for i in osm_tree.query(g)) < EMPTY_COVER*g.area
 
 NAMED_HOUSE = re.compile(r"\b(house|cottage|residence|villa)\b(?! of )", re.I)
 def house_like(pr, g):
@@ -93,7 +117,7 @@ for fn in OLD_FILES:
         if died or not AREA.contains(gm.representative_point()): continue
         if g['type'] == 'LineString': fences.append((pr['pf_uid'], gm, by))
         elif pr.get('pf_uid') in KEEP_UIDS or any(gm.distance(k) <= KEEP_M for k in KEEP): kept.append((pr['pf_uid'], pr.get('name') or '', by, round(gm.area), mine))
-        elif house_like(pr, gm):
+        elif (empty_now(gm) if osm_now is not None else house_like(pr, gm)):
             houses.append((pr['pf_uid'], gm, by, pr.get('name') or ''))
             if pr.get('name') and NAMED_HOUSE.search(pr['name']): print('  named house:', pr['name'], by, round(gm.area))
 for fp in glob.glob(os.path.join(DATA, 'tiles', 'b', '*_*.json')):
@@ -152,6 +176,12 @@ for uid, g, by, what in left:
     on = [i for i in btree.query(blocks[b]) if big_y[i] >= max(by + 2, GOAD_YEAR + 1) and blocks[b].contains(big[i].representative_point())] if b is not None else []
     if on: i = min(on, key=lambda i: big_y[i]); out[uid] = (big_y[i], big_name[i], f'with its block: its earliest larger building ({big_name[i]}) built {big_y[i]}')
     else: none.append((uid, what, by))
+if CFG.get('cap'):   # empty ground today: no later building replaced it, so a later neighbour's year is no limit — gone by the cap
+    C = CFG['cap']
+    for uid, v in list(out.items()):
+        if v[0] > C: out[uid] = (C, 'Winnipeg Art Gallery', f'empty ground today; gone by {C - 1} at the latest (the gallery opened {C}; a guess)')
+    for uid, what, by in none: out[uid] = (C, 'Winnipeg Art Gallery', f'empty ground today; gone by {C - 1} at the latest (the gallery opened {C}; a guess)')
+    none = []
 print(n_near, 'dated by a building within', NEAR_M, 'm;', len(out) - n_near, 'by their block;', len(none), 'left alone')
 print('died years:', sorted(Counter(v[0] - 1 for v in out.values()).items()))
 for n in none: print('  none:', n)
@@ -163,7 +193,8 @@ if '--apply' in sys.argv:
         e['notes'] = e.get('notes', '').replace(NOTE, '').strip()
         e['notes'] = (e['notes'] + ' ' if e['notes'] else '') + NOTE
         e['sources'].append(f'tools/clear_downtown_houses.py (Mike, 2026-10-23: no houses / sheds / stables left between '
-                                           f'{"Broadway, Memorial, Portage and Main" if AREA_NAME == "north" else "Broadway, Osborne, the Assiniboine and Main"}): {d}')
+                                           f'{ {"north": "Broadway, Memorial, Portage and Main", "south": "Broadway, Osborne, the Assiniboine and Main"}.get(AREA_NAME, "")}'
+                                           f'{"" if AREA_NAME != "west" else "Mike, 2026-10-26: nothing left of the old buildings between Portage, Memorial, Broadway and Balmoral where no building stands now"}): {d}')
         died = max(iso_in_years(uid, 'downtown_cleared', Y - 1, Y - 1), GOAD_SURVEY_ISO)
         s = e.setdefault('set', {})
         s.update(died=died, died_low=str(Y - 1), died_high=str(Y), died_basis='replaced_by_later_building', replaced_by=by_name)

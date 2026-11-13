@@ -1,0 +1,139 @@
+{
+ "type": "FeatureCollection",
+ "_about": "Flood protection areas for pfviewer (CONFIG.water.protection). One Polygon per area, drawn on the land side of the dike line (never over the river). properties: name, from (ISO date the dikes/sandbags were up), to (ISO date they came down; optional), crest_m (metres above normal river level the protection held to; omit = held at any level), source.",
+ "_example": {
+  "type": "Feature",
+  "properties": {
+   "name": "St Boniface dikes, 1950",
+   "from": "1950-04-25",
+   "to": "1950-06-15",
+   "crest_m": 9.0,
+   "source": "…"
+  },
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      "lon",
+      "lat"
+     ],
+     [
+      "…"
+     ]
+    ]
+   ]
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "St Boniface dikes, 1950",
+    "from": "1950-04-25",
+    "to": "1950-06-15",
+    "source": "Mike's outline (Planimetro pf-mvpsa4u0-f1yrpslz, 2026-10-26); dates a guess; no crest: held throughout",
+    "pf_uid": "pf-mvpsa4u0-f1yrpslz"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -97.12796394172149,
+       49.90214594423415
+      ],
+      [
+       -97.13236530938826,
+       49.90830101264833
+      ],
+      [
+       -97.12644220902065,
+       49.909883918471955
+      ],
+      [
+       -97.12385872907308,
+       49.90996509312958
+      ],
+      [
+       -97.12033007353493,
+       49.90927510853979
+      ],
+      [
+       -97.11787261699943,
+       49.90789513936022
+      ],
+      [
+       -97.11528913705186,
+       49.90489167702821
+      ],
+      [
+       -97.10974410692047,
+       49.90192880202501
+      ],
+      [
+       -97.11201252833786,
+       49.90042707085901
+      ],
+      [
+       -97.11232758686805,
+       49.897383021198195
+      ],
+      [
+       -97.1104372356869,
+       49.89287782770018
+      ],
+      [
+       -97.11035532046905,
+       49.89038373634475
+      ],
+      [
+       -97.10890605123016,
+       49.888610070075714
+      ],
+      [
+       -97.109123441616,
+       49.886743052950415
+      ],
+      [
+       -97.11854369166875,
+       49.88328907126861
+      ],
+      [
+       -97.12680452633037,
+       49.88422257983125
+      ],
+      [
+       -97.13557260522562,
+       49.88296234327168
+      ],
+      [
+       -97.13876099755116,
+       49.883755825549926
+      ],
+      [
+       -97.13937640506501,
+       49.88603631949737
+      ],
+      [
+       -97.1380434006098,
+       49.88919232692632
+      ],
+      [
+       -97.12868857634092,
+       49.8974784014209
+      ],
+      [
+       -97.12770360929515,
+       49.89979744012508
+      ],
+      [
+       -97.12796394172149,
+       49.90214594423415
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

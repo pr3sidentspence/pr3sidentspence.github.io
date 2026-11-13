@@ -16,8 +16,10 @@ Every OSM footprint in the extract (tools/extract_buildings.py) EXCEPT ones pfvi
     dates, and only a year tells which. Known (roll, building_years.json, Wikidata, OSM date) and after 1910 and the
     pieces' born years: kept. Otherwise listed, biggest first, in data/review_undated_footprints.geojson for a year to
     go into tools/building_years.json (then tools/died_upper_bounds.py → apply_died_bounds.py → this);
-  - inside the merge_assessment.py circle (RADIUS_M) and dated <= MERGE_CUTOFF — that pipeline already took or
-    deliberately left those.
+  - inside the merge_assessment.py circle (RADIUS_M), dated <= MERGE_CUTOFF and on ground pfviewer has buildings on
+    (standing or gone, within COVERED_M) — that pipeline already took or deliberately left those; where it has none
+    (the Goad sheets didn't reach) they're kept, if the year is a real one (roll, OSM, Wikidata) — a neighbours guess
+    of <= 1939 for an undated tower or shop is no evidence it's old (low apartment blocks and houses, <= 4 storeys, keep it).
 Born year, in order: building_years.json; Wikidata (osm_years.py); the parcel's assessment Year Built (residential +
 condo parcels only); OSM start_date / construction_date; for a
 footprint on ground a pfviewer building left, the year after it died (at the earliest — still checked against the
@@ -61,6 +63,8 @@ OLD_FILES = ['pastforward_2026_assessment.geojson', 'pastforward_2026_osm.geojso
 TILE_M = 1000
 RADIUS_M, MERGE_CUTOFF = 6000, 1939          # matching/merge_assessment.py --max-radius-m / --cutoff
 SAME_COVER = 0.5
+COVERED_M = 3      # merge-circle skip only where a pfviewer piece (standing or gone) is within this of the footprint (Mike, 2026-10-26:
+                   # north of Armstrong's Point, outside the digitized Goad sheets, the pre-1939 houses were all missing)
 NEAR_K, NEAR_M = 15, 400
 PLACEHOLDER_YEAR = 1970
 CONTAINER_MIN_YEAR = 1910                     # a container's year must be after this (Goad 1906/1917 pieces) ...
@@ -229,7 +233,7 @@ def make_landmark(b, g, p, h, y, basis, kind, pr):
     except ValueError: L['floors'] = None
     if (p.get('building:material') or '') in ('glass', 'mirror'): L['facade'] = {'type': 'curtain'}
     elif kind == 'apartments': L['facade'] = {'type': 'punched', 'bayM': 3.0, 'winW': 0.55, 'winH': 0.5, 'cornerM': 1.2}
-    c = colour_of(p)
+    c = COLOURS.get(b['oid']) or colour_of(p)   # building_years colours win here too (Mike's R-tool reports, 2026-11-02)
     if c and c - 1 != GLASS: L['wall'] = '#%06x' % (c - 1)
     L.update(hand)
     fp = L['footprint']
@@ -284,7 +288,14 @@ def drawn_volumes(L, ringxz):
 AUTO_LANDMARK_M = 45     # every building at least this tall gets the landmark renderer (windows, night lights)
 stats = Counter(); tiles = defaultdict(list); metas = defaultdict(list); groups = defaultdict(list); undated = []
 LANDMARKS = json.load(open(os.path.join(HERE, 'landmarks.json')))['landmarks']; landmarks_out = {}
-HEIGHTS = {k: v['m'] for k, v in json.load(open(os.path.join(HERE, 'building_years.json'))).get('heights', {}).items()}
+HEIGHTS = {k: v['m'] for k, v in json.load(open(os.path.join(HERE, 'building_years.json'))).get('heights', {}).items()}   # buildings or parts
+PART_YEARS = {k: int(v['year']) for k, v in json.load(open(os.path.join(HERE, 'building_years.json'))).get('partYears', {}).items()}   # a later addition (part): its own year
+ROOFS = {k: v['bearing'] for k, v in json.load(open(os.path.join(HERE, 'building_years.json'))).get('roofs', {}).items()}   # part: ridge bearing from north
+def ridge_of(poly):   # tile roof field: the long side of the oriented rectangle, as a bearing from north + 1 (0 = flat)
+    q = list(poly.minimum_rotated_rectangle.exterior.coords)
+    e1 = (q[1][0]-q[0][0], q[1][1]-q[0][1]); e2 = (q[2][0]-q[1][0], q[2][1]-q[1][1])
+    L = e1 if math.hypot(*e1) >= math.hypot(*e2) else e2
+    return int(round(math.degrees(math.atan2(L[0], L[1])))) % 180 + 1
 TRACE = set(os.environ.get('TRACE_IDS', '').split(','))   # TRACE_IDS=way/1,way/2: print why each is skipped
 def _names(v):   # a name, or [[from, to, name], …] when it changed (periods: the earlier names; name: the current one)
     if not v.get('periods'): return v['name']
@@ -327,7 +338,11 @@ for b in blds:
         pred = [dead_year[i] for i in dtree.query(g) if g.intersection(dead[i]).area >= 0.3*min(g.area, dead[i].area)]
         if pred and (not y or y <= max(pred)): y, basis = max(pred) + 1, 'after_predecessor'
         if not y: y, basis = PLACEHOLDER_YEAR, 'placeholder'
-    if inside and y <= MERGE_CUTOFF and basis != 'manual':   # a hand-set year means pfviewer's own merge missed it
+    lv = max(parse_len(p.get('building:levels')) or 0, (parse_len(p.get('height')) or 0)/3.2) or None   # either tag can be the tall one
+    low_res = kind in ('apartments', 'house', 'garage') and not b.get('parts') and (lv <= 4 if lv else g.area < 1500)   # parts: a tower on a podium   # walk-ups and houses: the neighbours' year will do
+    covered = inside and y <= MERGE_CUTOFF and ((basis not in ('roll', 'osm_start_date', 'wikidata') and not low_res)   # a guessed year can't say a tower or a shop is old
+                                                or len(stree.query(g.buffer(COVERED_M), predicate='intersects')) or len(dtree.query(g.buffer(COVERED_M), predicate='intersects')))
+    if covered and basis != 'manual':   # a hand-set year means pfviewer's own merge missed it; no pfviewer piece there at all: Goad never got there
         if b['oid'] in TRACE: print('TRACE', b['oid'], 'merge circle', y, basis)
         stats['skip_merge_circle'] += 1; continue
     # height
@@ -345,12 +360,7 @@ for b in blds:
     # roof
     roof = 0
     if kind in ('house', 'garage') and g.area < 400 and h < 12:   # any shape: the viewer splits it into rectangles (or hips the outline)
-        r = g.minimum_rotated_rectangle
-        if True:
-            q = list(r.exterior.coords)
-            e1 = (q[1][0]-q[0][0], q[1][1]-q[0][1]); e2 = (q[2][0]-q[1][0], q[2][1]-q[1][1])
-            L = e1 if math.hypot(*e1) >= math.hypot(*e2) else e2
-            roof = int(round(math.degrees(math.atan2(L[0], L[1])))) % 180 + 1   # ridge bearing from north, +1 so 0 = flat
+        roof = ridge_of(g)
     def part_top(qp):
         t = parse_len(qp.get('height'))
         try: return t or (float(qp['building:levels'])*(3.0 if kind in ('house', 'apartments') else 4.0) if qp.get('building:levels') else 0)
@@ -363,20 +373,20 @@ for b in blds:
     x0, z0 = tx*TILE_M, tz*TILE_M
     bcol = COLOURS.get(b['oid']) or colour_of(p)
     meta = [b['oid'], p.get('building'), NAMES.get(b['oid'], p.get('name')), pr['addr'] if pr else None, pr['use'] if pr and pr['use'] else None, hs]
-    def emit(poly, top, bottom, rf, col):
+    def emit(poly, top, bottom, rf, col, born=None):
         ring = list(poly.exterior.coords)[:-1]
         if len(ring) < 3: return
         if poly.exterior.is_ccw: ring = ring[::-1]  # clockwise in (x, north) = counter-clockwise seen from above in (x, z south)
         flat = []
         for x, yn in ring: flat += [int(round((x - x0)*10)), int(round((-yn - z0)*10))]
         metas[(tx, tz)].append(meta)
-        tiles[(tx, tz)].append([y, DIED.get(b['oid'], 0), int(round(top*10)), KINDS.index(kind), BASIS.index(basis), rf, int(round(bottom*10)), col] + flat)
+        tiles[(tx, tz)].append([max(born or y, y), DIED.get(b['oid'], 0), int(round(top*10)), KINDS.index(kind), BASIS.index(basis), rf, int(round(bottom*10)), col] + flat)
     first = len(tiles[(tx, tz)])
     if b.get('parts'):
         lv = 3.0 if kind in ('house', 'apartments') else 4.0
         for q in b['parts']:
-            qp = q['p']
-            top = parse_len(qp.get('height'))
+            qp = q['p']; qid = ('way/' if qp['id'][0] == 'w' else 'relation/') + qp['id'][1:]
+            top = HEIGHTS.get(qid) or parse_len(qp.get('height'))
             if not top and qp.get('building:levels'):
                 try: top = float(qp['building:levels'])*lv
                 except ValueError: top = None
@@ -388,7 +398,8 @@ for b in blds:
             if bottom is None and qp.get('building:part') == 'roof': bottom = top - 1.0   # a canopy, not a volume to the ground
             bottom = bottom or 0
             if top <= bottom + 0.3: continue
-            emit(q['g'], top, bottom, 0, colour_of(qp) or bcol); stats['part'] += 1
+            rf = ROOFS[qid] % 180 + 1 if qid in ROOFS else ridge_of(q['g']) if qp.get('roof:shape') == 'gabled' else 0   # Portage Place's glass skylights
+            emit(q['g'], top, bottom, rf, colour_of(qp) or bcol, PART_YEARS.get(qid)); stats['part'] += 1
         rest = g.difference(unary_union([q['g'] for q in b['parts']]))
         for poly in (getattr(rest, 'geoms', None) or [rest]):
             if poly.geom_type == 'Polygon' and poly.area >= 20 and not poly.buffer(-1.0).is_empty: emit(poly, h, 0, 0, bcol); stats['part_rest'] += 1

@@ -188,6 +188,122 @@
     "way/1128066090": {
       "year": 2021,
       "source": "Mike, 2026-10-26: Halo apartments, 'only about 5 years old' (year an estimate; the roll has no year for apartment blocks, the tiles had 1985/86 from the neighbours)"
+    },
+    "way/1331732201": {
+      "year": 2025,
+      "source": "The Pemby, 1025 Pembina Hwy — Mike (2026-10-27): under 3 years old; on the site of the Pembina Hotel (1953, demolished mid-2022, https://mhs.mb.ca/docs/sites/pembinahotel.shtml). Year a guess."
+    },
+    "way/33193707": {
+      "year": 1962,
+      "source": "360 Broadway (Shawano Wapunong Building), 6 storeys, Waisman Ross — 1961 (BOMA 2019 directory) / 1962 (archiseek) — Mike issue report 2026-11-02 (R tool), batch 1"
+    },
+    "way/32544480": {
+      "year": 1967,
+      "source": "Kelly House apartments, 15 Carlton — the Kelly mansion was demolished late 1965 for a ten-storey block (mhs.mb.ca/docs/sites/kellyhousecarlton.shtml); completion year a guess — Mike issue report 2026-11-02 (R tool), batch 1"
+    },
+    "way/1414153319": {
+      "year": 1974,
+      "source": "350 St Mary Ave (Delta Hotel) — opened 1974 (hotel listings) — Mike issue report 2026-11-02 (R tool), batch 1"
+    },
+    "way/33094694": {
+      "year": 1979,
+      "source": "Cityplace (Eaton Place) parkade — clearance salesroom demolished Nov 1977 for the spiral parkade, opened 1979 (en.wikipedia.org/wiki/Cityplace_(Winnipeg)) — Mike issue report 2026-11-02 (R tool), batch 1"
+    },
+    "way/73318895": {
+      "year": 1960,
+      "source": "16 Edmonton St, 3-storey apartments — PLACEHOLDER: no year found; a 1960 tile building overlaps the same Goad piece — Mike issue report 2026-11-02 (R tool), batch 1"
+    },
+    "way/61192347": {
+      "year": 1960,
+      "source": "Roney Plaza, 10 Edmonton St, 6 storeys — PLACEHOLDER: no year found — Mike issue report 2026-11-02 (R tool), batch 1"
+    },
+    "way/308826470": {
+      "year": 2021,
+      "source": "Qaumajuq (WAG Inuit Art Centre), groundbreaking May 2018, opened March 2021 — https://www.wag.ca/art/stories/inuit-art-centre-construction-update/ — Mike issue report 2026-11-02 (R tool), batch 2"
+    },
+    "way/33167179": {
+      "year": 1989,
+      "source": "Sister MacNamara School, 460 Sargent — site cleared Feb 1988, tendered June 1988 — https://mhs.mb.ca/docs/sites/sistermacnamaraschool.shtml — Mike issue report 2026-11-02 (R tool), batch 2"
+    },
+    "way/73316674": {
+      "year": 1912,
+      "source": "Cadomin Building, 280 Main, completed 1912 — https://winnipegarchitecture.ca/places/280-main-street/ — Mike issue report 2026-11-02 (R tool), batch 2"
+    },
+    "way/61134722": {
+      "year": 1974,
+      "source": "Kensington Building, 275 Portage, 1973–74 (the 1905 block before it burned) — https://winnipegarchitecture.ca/places/275-portage-avenue/ — Mike issue report 2026-11-02 (R tool), batch 2"
+    },
+    "way/73319851": {
+      "year": 1954,
+      "source": "Manitoba Building (St. Paul Fire and Marine), 270 Osborne N, 1953–54 — https://winnipegarchitecture.ca/places/270-osborne-street-north/ — Mike issue report 2026-11-02 (R tool), batch 2"
+    },
+    "way/73319869": {
+      "year": 1927,
+      "source": "Mall Plaza, 464 St Mary, opened Dec 1927 — https://winnipegdowntownplaces.blogspot.com/2012/01/464-st-mary-mall-plaza-abbott-clinic.html — Mike issue report 2026-11-02 (R tool), batch 2"
+    },
+    "way/73319852": {
+      "year": 1910,
+      "source": "Belvidere Apartments, 275 Colony, 1910 — https://mhs.mb.ca/docs/sites/belvidereapartments.shtml — Mike issue report 2026-11-02 (R tool), batch 2"
+    },
+    "way/33167136": {
+      "year": 1961,
+      "source": "Macdonald Building, 344 Edmonton, 1960–61 — https://mhs.mb.ca/docs/sites/macdonaldbuilding.shtml — Mike issue report 2026-11-02 (R tool), batch 2"
+    },
+    "way/1391922767": {
+      "year": 1976,
+      "source": "200 Portage Ave, 5-storey office, 1976 (leasing brochure) — Mike issue report 2026-11-02 (R tool), batch 2"
+    },
+    "way/128694651": {
+      "year": 1980,
+      "source": "Ellice Place, 555 Ellice, 1979–80 (site cleared by fires incl. the Haselmere, Jan 1974) — https://winnipegdowntownplaces.blogspot.com/2017/03/555-ellice-avenue-ellice-place.html — Mike issue report 2026-11-02 (R tool), batch 2"
+    },
+    "way/33166397": {
+      "year": 2018,
+      "source": "Giant Tiger, Donald at Ellice — store completed 2018 (ehansch.com project page; inferred to be this one) — Mike issue report 2026-11-02 (R tool), batch 2"
+    },
+    "way/59986837": {
+      "year": 2003,
+      "source": "Esplanade Riel (restaurant + pylon), completed 2003, opened 2004 — https://en.wikipedia.org/wiki/Esplanade_Riel — Mike issue report 2026-11-05"
+    },
+    "relation/4109935": {
+      "year": 1959,
+      "source": "Hotel Royal Plaza, 330 Kennedy, opened July 1959 — https://winnipegdowntownplaces.blogspot.ca/2009/04/330-kennedy-street-hi-hostel.html — Mike issue report 2026-11-05 (R tool), batch 3"
+    },
+    "way/61134707": {
+      "year": 1959,
+      "source": "Stanley Knowles Building (Dominion Income Tax), 391 York, 1959 — https://www.archiseek.com/?p=15688 — Mike issue report 2026-11-05 (R tool), batch 3"
+    },
+    "way/39492644": {
+      "year": 1988,
+      "source": "400 Webb Place apartments (Portage Place housing), completed 1988 — https://www.skydb.net/building/754002525/ (one database; low confidence) — Mike issue report 2026-11-05 (R tool), batch 3"
+    },
+    "way/1339100556": {
+      "year": 1988,
+      "source": "400 Webb Place apartments (Portage Place housing), completed 1988 — https://www.skydb.net/building/754002525/ (one database; low confidence) — Mike issue report 2026-11-05 (R tool), batch 3"
+    },
+    "way/33167162": {
+      "year": 1988,
+      "source": "400 Webb Place apartments (Portage Place housing), completed 1988 — https://www.skydb.net/building/754002525/ (one database; low confidence) — Mike issue report 2026-11-05 (R tool), batch 3"
+    },
+    "way/243989499": {
+      "year": 1988,
+      "source": "400 Webb Place apartments (Portage Place housing), completed 1988 — https://www.skydb.net/building/754002525/ (one database; low confidence) — Mike issue report 2026-11-05 (R tool), batch 3"
+    },
+    "way/307748506": {
+      "year": 1988,
+      "source": "400 Webb Place apartments (Portage Place housing), completed 1988 — https://www.skydb.net/building/754002525/ (one database; low confidence) — Mike issue report 2026-11-05 (R tool), batch 3"
+    },
+    "way/39492647": {
+      "year": 1988,
+      "source": "400 Webb Place apartments (Portage Place housing), completed 1988 — https://www.skydb.net/building/754002525/ (one database; low confidence) — Mike issue report 2026-11-05 (R tool), batch 3"
+    },
+    "way/39492648": {
+      "year": 1988,
+      "source": "400 Webb Place apartments (Portage Place housing), completed 1988 — https://www.skydb.net/building/754002525/ (one database; low confidence) — Mike issue report 2026-11-05 (R tool), batch 3"
+    },
+    "way/307748507": {
+      "year": 1988,
+      "source": "400 Webb Place apartments (Portage Place housing), completed 1988 — https://www.skydb.net/building/754002525/ (one database; low confidence) — Mike issue report 2026-11-05 (R tool), batch 3"
     }
   },
   "names": {
@@ -260,6 +376,22 @@
     "way/73316226": {
       "m": 98.5,
       "source": "Radisson Hotel Winnipeg Downtown, 29 floors — https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Winnipeg"
+    },
+    "way/1104843213": {
+      "m": 8.6,
+      "source": "Mike, 2026-11-05 (batch 3): Pinnacle Building part, 2 storeys"
+    },
+    "way/1104843214": {
+      "m": 8.6,
+      "source": "Mike, 2026-11-05 (batch 3): Pinnacle Building part, 2 storeys"
+    },
+    "way/1104843215": {
+      "m": 12.6,
+      "source": "Mike, 2026-11-05 (batch 3): Pinnacle Building part, 3 storeys"
+    },
+    "way/1104843216": {
+      "m": 8.6,
+      "source": "Mike, 2026-11-05 (batch 3): Pinnacle Building part, 2 storeys"
     }
   },
   "colours": {
@@ -278,12 +410,168 @@
     "relation/4189076": {
       "colour": "#E4DDCB",
       "source": "Manitoba Tyndall stone, white against the dark terminal (westenddumplings); Mike's postcard, 2026-10-24"
+    },
+    "way/26968126": {
+      "colour": "#BCB5A9",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): 375 YORK AVENUE"
+    },
+    "way/33068607": {
+      "colour": "#BEB8AC",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Two Lakeview Square"
+    },
+    "relation/19345127": {
+      "colour": "#45414E",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): 363 BROADWAY"
+    },
+    "way/32544458": {
+      "colour": "#B39F7A",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Monterey Apartments"
+    },
+    "way/32554343": {
+      "colour": "#C17953",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Colonial House"
+    },
+    "way/61192349": {
+      "colour": "#A4B7A9",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Lincoln Towers"
+    },
+    "way/307242604": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): St Mary’s Parish Hall"
+    },
+    "way/352385021": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): 370 YORK AVENUE"
+    },
+    "way/306971235": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): 373 BROADWAY"
+    },
+    "way/73316251": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Imperial House"
+    },
+    "way/99135322": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): 61 CARLTON STREET"
+    },
+    "way/33068167": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Midtown Manor"
+    },
+    "way/61134708": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): 201 KENNEDY STREET"
+    },
+    "way/1418544251": {
+      "colour": "#817765",
+      "source": "Mike, 2026-11-05 (R tool colour pick, batch 3): Pinnacle Building"
+    },
+    "way/307193286": {
+      "colour": "#865B5F",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Graham Block"
+    },
+    "way/307193287": {
+      "colour": "#68768D",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): 403 GRAHAM AVENUE"
+    },
+    "way/307184419": {
+      "colour": "#DBA470",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): 412 PORTAGE AVENUE"
+    },
+    "way/73319839": {
+      "colour": "#986452",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Sanhurst Apartments"
+    },
+    "way/73319809": {
+      "colour": "#8D6553",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Yale Apartments"
+    },
+    "way/73319842": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Southgate Apartments"
+    },
+    "way/73319865": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Cameron Apartments"
+    },
+    "way/73320195": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Atherton Place"
+    },
+    "way/73320310": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Oxford Apartments"
+    },
+    "way/73320166": {
+      "colour": "#C8A588",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): 290 LANGSIDE STREET"
+    },
+    "way/537760728": {
+      "colour": "#B3CCBC",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Lions View"
+    },
+    "way/310320067": {
+      "colour": "#A8633E",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Astoria Apartments"
+    },
+    "way/310320068": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Cavell Apartments"
+    },
+    "way/310320076": {
+      "colour": "#936234",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): Royal York Apartments"
+    },
+    "way/310320075": {
+      "colour": "#B7B0A3",
+      "source": "Mike, 2026-11-02 (R tool colour pick, batch 2): MacMillan Court"
+    },
+    "way/73318894": {
+      "colour": "#6F3F2A",
+      "source": "Mike, 2026-11-06 (R tool colour pick, batch 4): Athol Apartments"
     }
   },
   "died": {
     "way/112885533": {
       "year": 2024,
       "source": "Mike, 2026-10-25: the structure at the centre of St. Mary's Cemetery (520 Osborne) was demolished between March and August 2024"
+    },
+    "way/307748507": {
+      "year": 1988,
+      "source": "Mike, 2026-11-05: the low 400 Webb Place outline isn't there in 2023 — hidden (born = died)"
+    }
+  },
+  "roofs": {
+    "way/307245663": {
+      "bearing": 163,
+      "source": "Mike, 2026-11-05 (batch 3): Portage Place glass roof, peaked, ridge in line with Kennedy St"
+    }
+  },
+  "partYears": {
+    "way/307322984": {
+      "year": 2005,
+      "source": "4th floor — Millennium Library: the 2003–05 renovation added a fourth floor and a four-storey solar glass wall on the reading terrace over Library Park; reopened 8 Nov 2005 (https://en.wikipedia.org/wiki/Millennium_Library_(Winnipeg), https://winnipegdowntownplaces.blogspot.com/2009/07/251-donald-street-millennium-library.html). Mike, 2026-11-05"
+    },
+    "way/307215852": {
+      "year": 2005,
+      "source": "level 5 (over the new 4th floor, so no earlier) — Millennium Library: the 2003–05 renovation added a fourth floor and a four-storey solar glass wall on the reading terrace over Library Park; reopened 8 Nov 2005 (https://en.wikipedia.org/wiki/Millennium_Library_(Winnipeg), https://winnipegdowntownplaces.blogspot.com/2009/07/251-donald-street-millennium-library.html). Mike, 2026-11-05"
+    },
+    "way/307462783": {
+      "year": 2005,
+      "source": "glass wall — Millennium Library: the 2003–05 renovation added a fourth floor and a four-storey solar glass wall on the reading terrace over Library Park; reopened 8 Nov 2005 (https://en.wikipedia.org/wiki/Millennium_Library_(Winnipeg), https://winnipegdowntownplaces.blogspot.com/2009/07/251-donald-street-millennium-library.html). Mike, 2026-11-05"
+    },
+    "way/307464965": {
+      "year": 2005,
+      "source": "glass wall — Millennium Library: the 2003–05 renovation added a fourth floor and a four-storey solar glass wall on the reading terrace over Library Park; reopened 8 Nov 2005 (https://en.wikipedia.org/wiki/Millennium_Library_(Winnipeg), https://winnipegdowntownplaces.blogspot.com/2009/07/251-donald-street-millennium-library.html). Mike, 2026-11-05"
+    },
+    "way/307464967": {
+      "year": 2005,
+      "source": "glass wall — Millennium Library: the 2003–05 renovation added a fourth floor and a four-storey solar glass wall on the reading terrace over Library Park; reopened 8 Nov 2005 (https://en.wikipedia.org/wiki/Millennium_Library_(Winnipeg), https://winnipegdowntownplaces.blogspot.com/2009/07/251-donald-street-millennium-library.html). Mike, 2026-11-05"
+    },
+    "way/307464971": {
+      "year": 2005,
+      "source": "glass wall — Millennium Library: the 2003–05 renovation added a fourth floor and a four-storey solar glass wall on the reading terrace over Library Park; reopened 8 Nov 2005 (https://en.wikipedia.org/wiki/Millennium_Library_(Winnipeg), https://winnipegdowntownplaces.blogspot.com/2009/07/251-donald-street-millennium-library.html). Mike, 2026-11-05"
     }
   }
 }
