@@ -33,8 +33,8 @@ Kind: OSM building tag; a generic tag (building=yes, residential, ...) takes the
 
 Output (JSON, gzip-served): index.json {tileM, tiles: {"tx,tz": count}, kinds, basis, ...} and one file per tile
 "tx_tz.json": {o:[x0,z0], b:[[born, died, heightDm, kind, basis, roof, minDm, colour, ringXZ...], ...]} — ring in
-decimetres from the tile's corner (world x east, z south, viewer project()); roof = 0 flat, else the ridge bearing in
-degrees + 1; minDm = where the walls start (building parts over others); colour = 0xRRGGBB + 1, 0 = by kind.
+decimetres from the tile's corner (world x east, z south, viewer project()); roof = 0 flat, < 0 a dome (−rise in dm, inside the
+height), else the ridge bearing in degrees + 1; minDm = where the walls start (building parts over others); colour = 0xRRGGBB + 1, 0 = by kind.
 grp (optional): [[first record, count], ...] — records that are one building's parts, to stand on one ground height.
 
 Building parts (OSM building:part, PARTS_NDJSON from the same extract): a building with parts is drawn as its parts
@@ -290,6 +290,7 @@ stats = Counter(); tiles = defaultdict(list); metas = defaultdict(list); groups 
 LANDMARKS = json.load(open(os.path.join(HERE, 'landmarks.json')))['landmarks']; landmarks_out = {}
 HEIGHTS = {k: v['m'] for k, v in json.load(open(os.path.join(HERE, 'building_years.json'))).get('heights', {}).items()}   # buildings or parts
 PART_YEARS = {k: int(v['year']) for k, v in json.load(open(os.path.join(HERE, 'building_years.json'))).get('partYears', {}).items()}   # a later addition (part): its own year
+DOMES = {k: v['rise'] for k, v in json.load(open(os.path.join(HERE, 'building_years.json'))).get('domes', {}).items()}   # part: dome rise (m)
 ROOFS = {k: v['bearing'] for k, v in json.load(open(os.path.join(HERE, 'building_years.json'))).get('roofs', {}).items()}   # part: ridge bearing from north
 def ridge_of(poly):   # tile roof field: the long side of the oriented rectangle, as a bearing from north + 1 (0 = flat)
     q = list(poly.minimum_rotated_rectangle.exterior.coords)
@@ -399,6 +400,9 @@ for b in blds:
             bottom = bottom or 0
             if top <= bottom + 0.3: continue
             rf = ROOFS[qid] % 180 + 1 if qid in ROOFS else ridge_of(q['g']) if qp.get('roof:shape') == 'gabled' else 0   # Portage Place's glass skylights
+            if qp.get('roof:shape') == 'dome' and qid not in ROOFS:   # roof = −rise in dm (inside the height): domes override, roof:height, ~0.4 × radius
+                rh = DOMES.get(qid) or parse_len(qp.get('roof:height')) or 0.4 * math.sqrt(q['g'].area / math.pi)
+                rf = -max(1, int(round(min(rh, top - bottom - 0.5) * 10))) if top - bottom > 1.5 else 0
             emit(q['g'], top, bottom, rf, colour_of(qp) or bcol, PART_YEARS.get(qid)); stats['part'] += 1
         rest = g.difference(unary_union([q['g'] for q in b['parts']]))
         for poly in (getattr(rest, 'geoms', None) or [rest]):

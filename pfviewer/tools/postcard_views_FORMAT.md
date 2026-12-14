@@ -45,3 +45,20 @@ Behaviour (all tunable under `CONFIG.postcards`):
   **card ↗** opens `url`.
 - Cost: brute force over typed arrays — measured (slow laptop) 0.09 ms/query at
   5,000 views, 0.4 ms at 20,000, 2 ms at 100,000 (`window._pcBench(n)`).
+
+## Other artifacts (photos, drawings, maps …) — 2026-11-17
+
+Same records, same file shape. pfviewer reads `data/artifact_views.json` if it exists
+(`CONFIG.postcards.artifactFile`), otherwise `data/postcard_views.json`. Extra fields:
+
+- `kind`: `"postcard"` (default), `"photo"`, `"drawing"`, `"painting"`, `"map"`, `"document"`, `"object"` —
+  picks the icon (📮 📷 ✏️ 🖼️ 🗺️ 📄 🏺); with more than one kind in the file the panel gets a
+  show/hide chip per kind and the badge shows 🗂️.
+- `date_type`: `"mailed"` (default) or `"taken"`. A taken date is the photo's own day: with no
+  `year_low`/`year_high` its year is the photo year (matched ± slack like any photo year), not
+  just an upper bound. "On this date" uses it either way.
+- No `az` (no heading known): the record matches whenever the camera is within `matchRadiusM`,
+  whichever way it faces, and is listed with "no heading". A saved fit gives it one.
+
+Everything else (matching, go to view, overlay, saved fits, `?card=` links) works the same for
+every kind.

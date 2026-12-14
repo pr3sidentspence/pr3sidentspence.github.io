@@ -31,7 +31,7 @@ const _SFX_CLASS = {
 const _sfx = (cls, file, o = {}) => ({ path: `./sounds/${file}.mp3`, ..._SFX_CLASS[cls], ...o });
 
 export const CONFIG = {
-  dataVersion: '2026-11-12f',   // cache-buster for data files; bump when anything in data/ changes (or add ?fresh to the URL)
+  dataVersion: '2026-12-14b',   // cache-buster for data files; bump when anything in data/ changes (or add ?fresh to the URL)
 
   // ── Data files ──────────────────────────────────────────────────────
   // GeoJSON layers loaded automatically on startup. Add/remove/rename
@@ -306,7 +306,11 @@ export const CONFIG = {
 
   // ── Procedural window dimensions/density ───────────────────────────
   windows: {
-    church: { spacing: 4, width: 1.0, sill: 1.6, heightShare: 0.6 },   // lancet windows on churches (false = none)
+    church: { spacing: 4, width: 1.0, sill: 1.6, heightShare: 0.6,   // lancet windows on churches (false = none)
+      // towers: church pieces of minFloors+ storeys under maxAreaM2, sides < maxSideM and squarish (or props.church_tower
+      // true/false) get a short lancet every other storey per face (ground storey plain), a belfry opening belfryW × belfryH in
+      // the top storey and, unless roof_type is set, a pyramid spire (roof_height or 0.6 × the walls, ≤ 25 m)
+      tower: { minFloors: 3, maxAreaM2: 120, maxSideM: 13, belfryW: 1.6, belfryH: 3.0 } },
     width: 1.00,           // standard window width (m)
     height: 1.75,          // standard window height (m)
     sillHeight: 0.90,      // sill height above floor (m)
@@ -320,6 +324,10 @@ export const CONFIG = {
     // windows (e.g. floors=2.93 gets windows like floors=3). Below this,
     // the partial floor gets dormers (or nothing) instead of overrun windows.
     halfFloorRoundUpThreshold: 0.9,
+    // Street fronts (Mike, 2026-11-16: anything fronting a non-alley street gets windows on that side — sheds and narrow fronts
+    // too, one window where the usual margins leave no room). A wall fronts a street when a line straight out from it crosses a
+    // street centreline within maxM. Lanes/paths in skipTypes (st_type) don't count. Party walls still get none.
+    streetFront: { enabled: true, maxM: 32, skipTypes: ['LANE', 'PATH', 'WALK', 'TRAIL'] },
   },
 
   // ── Dormers (added to peaked-roof buildings with a half-storey) ────
@@ -347,15 +355,19 @@ export const CONFIG = {
     detailDistance: 1500,  // parapets, roof caps, chimneys hidden beyond this (m)
     // Feature properties kept in memory after load (everything else in the
     // data files is dropped at load — add a name here if new code needs it)
-    keepProps: ['id','uid','pf_uid','chimney','name','address','material','floors','type','roof_type','area_m2',
+    keepProps: ['id','uid','pf_uid','chimney','name','address','material','floors','type','roof_type','dormer_sides','area_m2',
                 'born','died','born_basis','died_basis','died_by','died_cause','cause_of_death','fire_days','taper_top','smoke_stack','replaced_by','fires',
                 'base_floors','parapet','construction_months','no_windows','source_file','group','cohort',
                 'heritage_name','heritage_date','heritage_url','footprint_source','osm_id',
                 'st_name','st_type','streetcar_start','rail_class','wall_color','wall_stripes','window_arch','window_mullions','window_sides','window_grid','doors','floor_above_water_m','gate',
-                'assess_use','roof_height','roof_color','shed_down_bearing','portico','rose_window','church','names','bridge_style','bridge_fit','fence_height','fence_gap','fence_width','fence_thickness','fence_color','false_front','signs'],
+                'assess_use','roof_height','roof_color','shed_down_bearing','portico','rose_window','church','names','bridge_style','bridge_fit','fence_style','fence_height','fence_gap','fence_width','fence_thickness','fence_color','false_front','signs','floor_height','ridge_bearing','dormers','church_tower','roof_parts','roof_pitch','chimneys_at','chimney_w','chimney_d','flagpoles','flagpole_m','flag_color','front_color','front_face'],
     cribColor: 0x5A4A38,   // props.floor_above_water_m: the timber crib / fill a raised building stands on
     doorColor: 0x2E241A,   // props.doors: big plank doorways (No. 4 Warehouse)
     floorHeight: 4.2,    // metres per floor (Victorian commercial average)
+    // Storey height by material (Mike, 2026-11-15: in the 1878 Main St photo the two-storey frame shops reach only about half way
+    // up Stobart, Eden & Co.'s three-storey brick block). Frame houses/shops ~3.0–3.3 m floor to floor; log ~2.7; frame mills and
+    // warehouses taller. Anything not listed uses floorHeight. A building's own props.floor_height (m, building_history `set`) wins.
+    floorHeightByMaterial: { wood: 3.2, wood_residential: 3.2, log: 2.8, wood_industrial: 3.8 },
     // Roofs over complex outlines (> 14 points, or roof_type 'wings'): one ridge per convex wing,
     // ridge height = pitch × half the wing's short side, capped at maxRidgeM
     bastionRoofScale: 0.67,   // Upper Fort Garry's bastion cones were too tall: 2/3 of the generic conical height
@@ -378,6 +390,7 @@ export const CONFIG = {
     // direct light) — most walls use `default`, iron-clad walls are shinier.
     wallSpecular: { default: 0x1a1a1a, iron: 0x303838 },
     roofSpecular: 0x080808,
+    roofSunContrast: 1.1,   // roofs: 1 + k·(n·sun − up·sun) — sun side brighter, lee side darker, flat roofs unchanged (live: window._roofSunK.value)
     // Flat tar-paper roof caps (most common roof type) and stone parapet caps.
     roofCap: {
       tarPaperColor: 0x38342E, tarPaperWinterColor: 0xF5F6FA,
@@ -428,6 +441,10 @@ export const CONFIG = {
     },
     iron:   { postColor: 0x554433, railColor: 0x665544 },
     log:    { postColor: 0x7A5C3A, railColor: 0x8A6845, postSpacing: 2.0, leanRadians: 0.30 },
+    // Lot-line fences (fence_style 'card', tools/lot_fences_1880.py — Mike, 2026-11-13: in the old photos every stretch of
+    // property line without a building on it had a low fence): one textured card instead of modelled pickets. repeatM: the
+    // texture's length (m), with `pickets` pickets in it; stepM: the card follows the ground in pieces this long.
+    card: { height: 1.0, repeatM: 2.4, pickets: 16, gapRatio: 0.5, stepM: 4 },
   },
 
   // ── Chimneys & building smoke ────────────────────────────────────
@@ -487,7 +504,7 @@ export const CONFIG = {
     // day of year) and emit pale vapour (tint, opacity). domesticShare = how much of the city haze is domestic.
     vapor: { yearFrom: 1915, yearTo: 1950, heatOn: [274, 288], heatOff: [121, 151], tint: 0xDDE0E2, opacity: 0.8, domesticShare: 0.75 },
     winterMultiplier: 1.80,   // heating load roughly doubles smoke in winter
-    summerMultiplier: 0.70,   // hot months — industrial/cooking only
+    summerMultiplier: 0.30,   // hot months — industrial/cooking only (was 0.70; Mike 2026-11-16: too much summer smoke)
     // LOD. Per-chimney puffs come from the nearest in-view chimneys within
     // farDist (3D metres from the camera); the count tapers from
     // maxNearEmitters as the camera climbs from nearDist to farDist above
@@ -862,10 +879,19 @@ export const CONFIG = {
       // it showed from the fort's own 1835 buildings
       9757: ['1882-06-01', null], 9758: ['1882-06-01', null],
       13311: ['1955-09-15', null], 10947: ['1955-09-15', null], 14991: ['1954-06-27', null],
+      // Memorial Blvd (Mike, 2026-11-19: drawn from the 1880s). Portage → St Mary opened 18 Nov 1926 (MHS Transactions 3,
+      // transportation.shtml); St Mary → Broadway first listed in the 1928 directory (Manitoba History 51, broadwaysite.shtml) —
+      // PLACEHOLDER 1928-01-01; the rolls end buildings on its line in 1931. Buildings on it die the year before
+      // (tools/memorial_blvd_2026_11_19.py)
+      22874: ['1926-11-18', null], 13284: ['1926-11-18', null], 13283: ['1928-01-01', null], 13282: ['1928-01-01', null],
     },
     extra: [
       { name: 'Main St detour east of Upper Fort Garry', born: null, died: '1881-01-01', width: 9,
         path: [[-97.13347,49.88643],[-97.13290,49.88668],[-97.13280,49.88700],[-97.13370,49.88772],[-97.13446,49.88808]] },
+      // Mike, 2026-11-16 (1900 photo): a street E–W through the lot north of the city market, Princess to King, 23 m north of the
+      // market hall and parallel to it. Born unknown; gone with the market (1964) — PLACEHOLDER; no building ever stands on it.
+      { name: 'Street north of the city market', born: null, died: '1964-07-01', width: 8,
+        path: [[-97.141055,49.900067],[-97.139929,49.899705]] },
     ],
   },
 
@@ -964,6 +990,7 @@ export const CONFIG = {
   // also sets the viewer to the card's date. fov = vertical degrees.
   postcards: {
     file: './data/postcard_views.json',
+    artifactFile: null,   // './data/artifact_views.json' once FastForward exports photos etc. (kind, date_type) — then used instead of `file` (null: no 404 while it doesn't exist)
     matchRadiusM: 40, matchAzDeg: 35, matchElDeg: 25,
     nearbyRadiusM: 400, listMax: 8, matchListMax: 20, sameDateDays: 7,   // listMax = nearby rows; matchListMax = matching rows
     defaultHeightM: 2.5, defaultOpacity: 0.5, jumpDate: true,
@@ -980,14 +1007,19 @@ export const CONFIG = {
   // "when the phone people ran out of roofs" (MHS) — and electric light
   // 1882–83: poles on the major streets from majorFrom, every street from
   // allFrom (approximate).
+  // Tilt-shift depth of field, on by default (?dof=0 or the Advanced button turns it off; ?dof=2 doubles the strength): band = share of the screen height kept sharp around the middle, maxBlurPx = blur radius at the
+  // top/bottom edge (x ?dof strength), fadeAglM = [camera height above ground where it starts, where it is full].
+  dof: { band: 0.18, maxBlurPx: 9, fadeAglM: [25, 90] },
+
   utilityPoles: {
     telegraphFrom: 1871.85, majorFrom: 1882, allFrom: 1900,
     majorStreets: ['Main','Portage','Provencher','Broadway','Notre Dame','William','Logan','Higgins','Princess','Market','Bannatyne','McDermot','Graham','Donald','Fort','Garry','Kennedy','Selkirk'],
     wires: { telegraph: 2, major: 4, all: 8 },
     radius: 350, rebuildDistance: 90,
     orbitMaxAltitude: 120,     // the orbit camera also shows poles/wires when it is within this height of the ground (walk mode always does)
-    spacing: 38, kerbOffset: 1.0,
+    spacing: 38, kerbOffset: 1.0, streetInset: 3,   // streetInset: metres the poles stand out into the street from the kerb line (Mike, 2026-12-10)
     height: 9.5, armLength: 2.2,
+    mainStreet: { from: 1900, height: 13, arms: 12, armFromM: 6.5 },   // Main St poles (Mike, 2026-12-10, photos ~1902): ~4 floors tall, 12 cross-bars from 2 floors up to the top; the year it starts is a GUESS (allFrom)
     sag: 0.7, sagSegments: 4,
     color: 0x5A4A3A, wireColor: 0x1A1816,
     // Downtown (ring: lon,lat — the Assiniboine to the CPR main line, Balmoral/Memorial to the Red) the wires went underground

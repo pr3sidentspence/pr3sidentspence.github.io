@@ -304,6 +304,286 @@
     "way/307748507": {
       "year": 1988,
       "source": "400 Webb Place apartments (Portage Place housing), completed 1988 — https://www.skydb.net/building/754002525/ (one database; low confidence) — Mike issue report 2026-11-05 (R tool), batch 3"
+    },
+    "way/73318849": {
+      "year": 1960,
+      "source": "PLACEHOLDER — Eden Towers, 421 Assiniboine Ave: no year found online (Mike, 2026-11-16, batch 5: the 1900s houses under it should be gone)"
+    },
+    "way/73318852": {
+      "year": 1960,
+      "source": "PLACEHOLDER — Eastry House, 61 Edmonton St: no year found online (Mike, 2026-11-16, batch 5: the 1900s houses under it should be gone)"
+    },
+    "way/28989857": {
+      "year": 1904,
+      "source": "Winnipeg Land Titles Building, 433 Broadway: built 1903–04 (Samuel Hooper), opened 10 July 1905 — MHS mhs.mb.ca/docs/sites/winnipeglandtitles.shtml (Mike, 2026-11-16: missing in 1912)"
+    },
+    "way/965251530": {
+      "year": 1980,
+      "source": "PLACEHOLDER — Manitoba Adolescent Treatment Centre (MATC), 228 Maryland St: built year not found; MATC moved in 1994 (matc.ca timeline), so earlier (Mike, 2026-11-20 issue report: missing, \"at least 20 years\" old). Roll-less non-residential footprint sat in the merge circle and was skipped."
+    },
+    "way/73320161": {
+      "year": 1959,
+      "source": "PLACEHOLDER — Alloway Court, 14 Alloway Ave: no year found; Mike (2026-03-10 issue report): \"matching the style of the one to the east (Regal Court, 1959), probably similar age\""
+    },
+    "way/27945005": {
+      "year": 1956,
+      "source": "Gordon Bell High School, 3 Borrowman Place: current building 1955–56 (Wikipedia; winnipegarchitecture.ca/places/3-borrowman-avenue)"
+    },
+    "way/28256339": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 705 Broadway (commercial): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/73320240": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 270-274 Portage Avenue (commercial): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/73320270": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 288 Sherbrook Street (commercial): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/73320276": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 291 Sherbrook Street (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/73320292": {
+      "year": 1965,
+      "source": "PLACEHOLDER — Casa Loma (apartments): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/73320302": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 255 Sherbrook Street (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/73320315": {
+      "year": 1965,
+      "source": "PLACEHOLDER — Thomson Funeral Home (funeral_hall): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/73320323": {
+      "year": 1965,
+      "source": "PLACEHOLDER — Parsons Plumbing & Heating (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/98253007": {
+      "year": 1965,
+      "source": "PLACEHOLDER — Rexall (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/102025335": {
+      "year": 1965,
+      "source": "PLACEHOLDER — Seven8Nine Hookah Lounge (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/102025358": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 777 Portage Avenue (office): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/102025391": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 781 Portage Avenue (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/136652043": {
+      "year": 1990,
+      "source": "PLACEHOLDER — Tim Hortons, 255 Maryland St: year not found"
+    },
+    "way/243985336": {
+      "year": 1965,
+      "source": "PLACEHOLDER — Spectrum Health Centre (commercial): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/243985337": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/243985338": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/243985339": {
+      "year": 1965,
+      "source": "PLACEHOLDER — Lions Manor (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/243985340": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/243985341": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/257131339": {
+      "year": 1965,
+      "source": "PLACEHOLDER — Intertribal Child & Family Services (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/257131340": {
+      "year": 1965,
+      "source": "PLACEHOLDER — Community Health & Social Services Centre (office): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/537761321": {
+      "year": 1975,
+      "source": "PLACEHOLDER — McDonald's, 664 Portage Ave: year not found"
+    },
+    "way/815605946": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 701 Portage Avenue (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/815605947": {
+      "year": 1965,
+      "source": "PLACEHOLDER — New Directions (commercial): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/964381246": {
+      "year": 1965,
+      "source": "PLACEHOLDER — Sherbrook Block (apartments): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/964381253": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 343 Sherbrook Street (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1033877845": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 346 Maryland Street (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1033877854": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1033877855": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1049120019": {
+      "year": 1965,
+      "source": "PLACEHOLDER — Victor Manor (apartments): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1052391260": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 741 Portage Avenue (retail): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1073414187": {
+      "year": 1965,
+      "source": "PLACEHOLDER — West Broadway Community Organization (office): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1073414188": {
+      "year": 1910,
+      "source": "PLACEHOLDER — 742, 744 Broadway (house): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1075159328": {
+      "year": 1965,
+      "source": "PLACEHOLDER — Awasis Agency of Northern Manitoba (commercial): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1211032543": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1211032551": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1211032552": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1211032573": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1211032595": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 656 St Matthews Avenue (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212095283": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212095284": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212095294": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212558683": {
+      "year": 1960,
+      "source": "PLACEHOLDER — garage (garage): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212558693": {
+      "year": 1960,
+      "source": "PLACEHOLDER — garage (garage): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212558697": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212558699": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212558701": {
+      "year": 1960,
+      "source": "PLACEHOLDER — garage (garage): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212558705": {
+      "year": 1960,
+      "source": "PLACEHOLDER — garage (garage): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212558707": {
+      "year": 1960,
+      "source": "PLACEHOLDER — garage (garage): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212558722": {
+      "year": 1960,
+      "source": "PLACEHOLDER — garage (garage): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212558726": {
+      "year": 1965,
+      "source": "PLACEHOLDER — yes (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212558742": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 278 Toronto Street (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212558743": {
+      "year": 1960,
+      "source": "PLACEHOLDER — garage (garage): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1212558752": {
+      "year": 1960,
+      "source": "PLACEHOLDER — garage (garage): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1319464571": {
+      "year": 1960,
+      "source": "PLACEHOLDER — garage (garage): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1319483543": {
+      "year": 1960,
+      "source": "PLACEHOLDER — garage (garage): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1319483544": {
+      "year": 1960,
+      "source": "PLACEHOLDER — garage (garage): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1352495506": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 660 St Matthews Avenue (yes): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1384714861": {
+      "year": 1990,
+      "source": "PLACEHOLDER — canopy at the Shell, 701 Portage Ave"
+    },
+    "way/1385407386": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 699 Broadway (commercial): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1427785763": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 712 Portage Avenue (retail): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1427785764": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 700;704;708 Portage Avenue (retail): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1427785765": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 696;698 Portage Avenue (commercial): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
+    },
+    "way/1427785766": {
+      "year": 1965,
+      "source": "PLACEHOLDER — 686 Portage Avenue (office): year not found; modern guess (Mike, 2026-11-23 issue report: buildings missing between Broadway and Portage at Maryland — undated OSM outlines were skipped)"
     }
   },
   "names": {
@@ -392,6 +672,18 @@
     "way/1104843216": {
       "m": 8.6,
       "source": "Mike, 2026-11-05 (batch 3): Pinnacle Building part, 2 storeys"
+    },
+    "way/1391499381": {
+      "m": 23.0,
+      "source": "Mike, 2026-11-19: Union Station's dome 'could be more domey' — aerial: octagonal copper dome under a dark octagonal lantern; main dome to 23 m (OSM 21, roof:height 5)"
+    },
+    "way/1391499382": {
+      "m": 24.5,
+      "source": "Mike, 2026-11-19: Union Station's dome 'could be more domey' — aerial: octagonal copper dome under a dark octagonal lantern; lantern clears the higher dome (OSM 21.5)"
+    },
+    "way/965251530": {
+      "m": 12,
+      "source": "Mike, 2026-12-06 issue report: MATC is 3 floors (≈ 3 × 3.7 m + parapet)"
     }
   },
   "colours": {
@@ -572,6 +864,12 @@
     "way/307464971": {
       "year": 2005,
       "source": "glass wall — Millennium Library: the 2003–05 renovation added a fourth floor and a four-storey solar glass wall on the reading terrace over Library Park; reopened 8 Nov 2005 (https://en.wikipedia.org/wiki/Millennium_Library_(Winnipeg), https://winnipegdowntownplaces.blogspot.com/2009/07/251-donald-street-millennium-library.html). Mike, 2026-11-05"
+    }
+  },
+  "domes": {
+    "way/1391499381": {
+      "rise": 7.0,
+      "source": "Mike, 2026-11-19: Union Station's dome 'could be more domey' — aerial: octagonal copper dome under a dark octagonal lantern; rise 7 m over a 12.8 m radius (guess from the photo)"
     }
   }
 }

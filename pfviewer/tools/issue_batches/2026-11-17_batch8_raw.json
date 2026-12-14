@@ -1,0 +1,2293 @@
+[
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "38546c2a-ff5b-4391-a467-73156d7ed951",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38B.geojson",
+   "born": "1905-12-28",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142943,
+   "lat": 49.882957
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "98c7a0e0-df5c-4565-99dc-5468b516ec3d",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38B.geojson",
+   "born": "1889-11-08",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.14208,
+   "lat": 49.883572
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "3e9d9f0e-4484-4d8d-a487-0ecee4a554bb",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38B.geojson",
+   "born": "1903-12-23",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.141869,
+   "lat": 49.883704
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "df3c6d31-8fe0-4146-ba86-b95754448a04",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38B.geojson",
+   "born": "1900-09-23",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.141659,
+   "lat": 49.883781
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "0d9a7720-595e-43f6-b5da-b5e383ad1195",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38B.geojson",
+   "born": "1905-04-18",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.141529,
+   "lat": 49.883863
+  }
+ },
+ {
+  "issue": "other",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "city",
+   "id": "city:-1_1:5",
+   "osm": "way/32554343",
+   "name": "Colonial House",
+   "kind": "apartments",
+   "basis": "neighbours",
+   "born": 1946,
+   "died": null,
+   "height": 9.6,
+   "lon": -97.141802,
+   "lat": 49.884334
+  },
+  "note": "The connecting portion between the two wings should only be 1 floor"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "64ef5b7a-2514-45bf-bfdf-d013b4bd58ee",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38B.geojson",
+   "born": "1905-12-28",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142283,
+   "lat": 49.883969
+  }
+ },
+ {
+  "issue": "roof",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a54979bf-0616-4095-9c5d-78fc2333f122",
+   "name": "Henry M. Belcher House",
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1900-06-14",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142696,
+   "lat": 49.884752
+  },
+  "roof": "hipped"
+ },
+ {
+  "issue": "roof",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "0a80b65d-0a9e-595e-9c51-67d2ad9f1755",
+   "name": "Michael Kelly House",
+   "address": "45 Edmonton Street",
+   "source": null,
+   "born": "1908-09-01",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.142838,
+   "lat": 49.885055
+  },
+  "roof": "hipped"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "e1bf4b7b-3713-46f7-9d6d-119c12c13e3e",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1905-08-02",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.142912,
+   "lat": 49.885172
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "f10560b6-265a-4072-9683-aa3438561ee1",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1904-10-15",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142973,
+   "lat": 49.8853
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "bf5e1e25-aad2-4a37-ae0f-c0ddfff0fa6d",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1905-04-07",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.143057,
+   "lat": 49.885445
+  }
+ },
+ {
+  "issue": "other",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "city",
+   "id": "city:-1_0:82",
+   "osm": "way/33193707",
+   "name": "Shawano Wapunong Building",
+   "kind": "commercial",
+   "basis": "manual",
+   "born": 1962,
+   "died": null,
+   "height": 24.6,
+   "lon": -97.143009,
+   "lat": 49.886636
+  },
+  "note": "south-eastern section about 50% of footprint should only be 1 floor"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "364a9e53-2259-4306-abbf-c11fa6a940ef",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1888-10-28",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142016,
+   "lat": 49.886211
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "94f07b12-7c48-40f6-bcb4-83744d7b877e",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1904-01-08",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142021,
+   "lat": 49.886358
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8d8321d3-ef9f-481d-a50c-3016afb4165b",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1905-12-28",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142138,
+   "lat": 49.886491
+  }
+ },
+ {
+  "issue": "other",
+  "date": "1880-10-01",
+  "year": 1880.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "426da092-ce00-415e-953a-c57fc5c77f05",
+   "name": "The Rialto: Stables AND Tailoring AND Offices",
+   "address": null,
+   "source": "blks_6_10.geojson",
+   "born": "1880-08-01",
+   "died": null,
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.139536,
+   "lat": 49.89814
+  },
+  "note": "in 1878 this appears to have been Stobart Eden  & Co."
+ },
+ {
+  "issue": "other",
+  "date": "1871-10-03",
+  "year": 1871.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "12d8554e-eddb-4edd-aa87-c7018fe27608",
+   "name": "Grace Methodist Church",
+   "address": null,
+   "source": "McPhillips_1880_Sheet_20.geojson",
+   "born": "1871-09-17",
+   "died": "1880-12-01",
+   "floors": 1.5,
+   "material": "wood",
+   "lon": -97.13661,
+   "lat": 49.892941
+  },
+  "note": "ridge should run roughly east west"
+ },
+ {
+  "issue": "born_too_late",
+  "date": "1880-10-01",
+  "year": 1880.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "4bdcb348-7d16-41c9-bdee-d7bbc08358fc",
+   "name": "Baptist Church",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1880-08-01",
+   "died": "1904-01-27",
+   "floors": 2.5,
+   "material": "wood",
+   "lon": -97.138279,
+   "lat": 49.901293
+  }
+ },
+ {
+  "issue": "born_too_late",
+  "date": "1880-10-01",
+  "year": 1880.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "2704c4d2-8648-46de-91e1-485564c2412c",
+   "name": "Baptist Church Vestibule",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1880-08-01",
+   "died": "1904-01-27",
+   "floors": 1,
+   "material": "wood",
+   "lon": -97.138324,
+   "lat": 49.901234
+  }
+ },
+ {
+  "issue": "height",
+  "date": "1880-10-01",
+  "year": 1880.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "84db4e3e-d37e-4ecc-8b36-6d14a1f58ef1",
+   "name": "Rossin House",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1878-03-01",
+   "died": "1902-04-24",
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.139588,
+   "lat": 49.898882
+  },
+  "floors": 2.5
+ },
+ {
+  "issue": "geometry",
+  "date": "1871-10-01",
+  "year": 1871.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "4aa13f65-1c35-46d5-9d61-2e2b74b52483",
+   "name": "Grace Methodist Church",
+   "address": null,
+   "source": "McPhillips_1880_Sheet_20.geojson",
+   "born": "1871-09-17",
+   "died": "1880-12-01",
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.13661,
+   "lat": 49.892941
+  },
+  "note": "the central part of the large structure is from 1871 but the wings extending N and S are from 1877."
+ },
+ {
+  "issue": "other",
+  "date": "1871-10-01",
+  "year": 1871.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "12d8554e-eddb-4edd-aa87-c7018fe27608",
+   "name": "Grace Methodist Church",
+   "address": null,
+   "source": "McPhillips_1880_Sheet_20.geojson",
+   "born": "1871-09-17",
+   "died": "1880-12-01",
+   "floors": 1.5,
+   "material": "wood",
+   "lon": -97.13661,
+   "lat": 49.892941
+  },
+  "note": "this is the corrrect 1871 footprint."
+ },
+ {
+  "issue": "roof",
+  "date": "1871-10-01",
+  "year": 1871.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "fd286b2d-c949-45eb-96b2-0d4246cd7965",
+   "name": "Grace Methodist Church",
+   "address": null,
+   "source": "McPhillips_1880_Sheet_20.geojson",
+   "born": "1871-09-17",
+   "died": "1880-12-01",
+   "floors": 1,
+   "material": "wood",
+   "lon": -97.136729,
+   "lat": 49.892929
+  },
+  "roof": "gabled",
+  "note": "should be ridge running 90deg to this"
+ },
+ {
+  "issue": "hero",
+  "date": "1902-01-01",
+  "year": 1902,
+  "building": {
+   "layer": "pfviewer",
+   "id": "fd7b0f6b-6208-485f-95fa-996ef33c1d6e",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_20.geojson",
+   "born": "1895-05-12",
+   "died": null,
+   "floors": 4,
+   "material": "brick",
+   "lon": -97.145268,
+   "lat": 49.902266
+  },
+  "note": "this is a church with tower"
+ },
+ {
+  "issue": "roof",
+  "date": "1902-01-01",
+  "year": 1902,
+  "building": {
+   "layer": "pfviewer",
+   "id": "f7336f32-d3ee-400c-88ae-5b5b9da52594",
+   "name": "Central school number one",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1899-02-12",
+   "died": null,
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.146299,
+   "lat": 49.900564
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "height",
+  "date": "1902-01-01",
+  "year": 1902,
+  "building": {
+   "layer": "pfviewer",
+   "id": "ad330ccf-a103-49e8-992b-5b460d4a6aa6",
+   "name": "Central school number one",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1892-09-20",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.146372,
+   "lat": 49.900586
+  },
+  "floors": 2,
+  "note": "Much higher floors"
+ },
+ {
+  "issue": "height",
+  "date": "1902-01-01",
+  "year": 1902,
+  "building": {
+   "layer": "pfviewer",
+   "id": "f7336f32-d3ee-400c-88ae-5b5b9da52594",
+   "name": "Central school number one",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1899-02-12",
+   "died": null,
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.146299,
+   "lat": 49.900564
+  },
+  "floors": 3,
+  "note": "Much higher floors"
+ },
+ {
+  "issue": "born_too_early",
+  "date": "1902-01-01",
+  "year": 1902,
+  "building": {
+   "layer": "pfviewer",
+   "id": "1b001f17-b6cb-4a74-8ebd-54924a3e5893",
+   "name": "Confectionery under construction August 1906",
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1892-01-03",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.142778,
+   "lat": 49.90025
+  }
+ },
+ {
+  "issue": "roof",
+  "date": "1902-01-01",
+  "year": 1902,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a7488d08-949d-4298-91f3-5742c14b0eb5",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1902-02-11",
+   "died": "1915-10-02",
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.145278,
+   "lat": 49.900021
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "other",
+  "date": "1915-07-01",
+  "year": 1915.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "e3f26734-3b4f-4405-88fe-22759b7d6164",
+   "name": null,
+   "address": null,
+   "source": "goad_1906_sheet_65.geojson",
+   "born": "1880-01-02",
+   "died": null,
+   "floors": 4.5,
+   "material": "brick",
+   "lon": -97.152903,
+   "lat": 49.902684
+  },
+  "note": "Tower of Collegiate Institute"
+ },
+ {
+  "issue": "born_too_late",
+  "date": "1915-07-01",
+  "year": 1915.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "466e0fc0-3734-4af7-865b-bedc2a90eaed",
+   "name": "Collegiate Institute",
+   "address": null,
+   "source": "goad_1906_sheet_65.geojson",
+   "born": "1905-12-28",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.153,
+   "lat": 49.902714
+  }
+ },
+ {
+  "issue": "roof",
+  "date": "1900-10-01",
+  "year": 1900.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "28ff3f00-221d-4b73-ba03-8e258c140932",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1890-02-19",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.144071,
+   "lat": 49.900311
+  },
+  "roof": "flat"
+ },
+ {
+  "issue": "roof",
+  "date": "1900-10-01",
+  "year": 1900.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "28ff3f00-221d-4b73-ba03-8e258c140932",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1890-02-19",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.144071,
+   "lat": 49.900311
+  },
+  "roof": "other (see note)",
+  "note": "gabled running ridge E-W with 6 dormers"
+ },
+ {
+  "issue": "born_too_late",
+  "date": "1906-10-01",
+  "year": 1906.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "b076cff7-be06-4e53-ac1c-4f40ffcfe2f6",
+   "name": "Chinese Restaurant and Chinese stable",
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1904-05-06",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.143615,
+   "lat": 49.900135
+  }
+ },
+ {
+  "issue": "other",
+  "date": "1906-10-01",
+  "year": 1906.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "b076cff7-be06-4e53-ac1c-4f40ffcfe2f6",
+   "name": "Chinese Restaurant and Chinese stable",
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1904-05-06",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.143615,
+   "lat": 49.900135
+  },
+  "note": "present in 1900 photo"
+ },
+ {
+  "issue": "roof",
+  "date": "1906-10-01",
+  "year": 1906.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a7488d08-949d-4298-91f3-5742c14b0eb5",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1902-02-11",
+   "died": "1915-10-02",
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.145278,
+   "lat": 49.900021
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "born_too_late",
+  "date": "1904-10-01",
+  "year": 1904.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "409cf898-aa1e-44ff-9f15-1c550a0490db",
+   "name": "Central school No. 2",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1904-04-20",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.147177,
+   "lat": 49.900843
+  }
+ },
+ {
+  "issue": "other",
+  "date": "1904-10-01",
+  "year": 1904.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "409cf898-aa1e-44ff-9f15-1c550a0490db",
+   "name": "Central school No. 2",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1904-04-20",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.147177,
+   "lat": 49.900843
+  },
+  "note": "seen in 1900 photo"
+ },
+ {
+  "issue": "height",
+  "date": "1904-10-01",
+  "year": 1904.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "4cf5cd45-c006-41cb-8b66-d23092d15bb1",
+   "name": "Normal School",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1904-07-20",
+   "died": null,
+   "floors": 2.5,
+   "material": "stone",
+   "lon": -97.147864,
+   "lat": 49.901262
+  },
+  "floors": 2.5
+ },
+ {
+  "issue": "roof",
+  "date": "1904-10-01",
+  "year": 1904.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "4cf5cd45-c006-41cb-8b66-d23092d15bb1",
+   "name": "Normal School",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1904-07-20",
+   "died": null,
+   "floors": 2.5,
+   "material": "stone",
+   "lon": -97.147864,
+   "lat": 49.901262
+  },
+  "roof": "gabled"
+ },
+ {
+  "issue": "other",
+  "date": "1905-10-01",
+  "year": 1905.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "46274389-8b14-4786-a9d3-3b2650d189c8",
+   "name": "Wesley Church",
+   "address": null,
+   "source": "goad_1906_sheet_65.geojson",
+   "born": "1904-10-17",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.15046,
+   "lat": 49.902265
+  },
+  "note": "seems odd"
+ },
+ {
+  "issue": "other",
+  "date": "1906-10-01",
+  "year": 1906.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "2da40176-70c8-5216-9f6a-3cc1ae4b01cf",
+   "name": "Manitoba Medical College (University of Manitoba Faculty of Medicine)",
+   "address": "750 Bannatyne Avenue",
+   "source": null,
+   "born": "1905-10-18",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.160908,
+   "lat": 49.904263
+  },
+  "note": "there is something about this size iin a 1900 pohoto"
+ },
+ {
+  "issue": "other",
+  "date": "1900-07-01",
+  "year": 1900.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "28ff3f00-221d-4b73-ba03-8e258c140932",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1890-02-19",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.144071,
+   "lat": 49.900311
+  },
+  "note": "each tooth of the building should have a  2ndary ridge along it."
+ },
+ {
+  "issue": "other",
+  "date": "1901-04-15",
+  "year": 1901.29,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a821131b-76aa-4330-913b-e6ed7724cac9",
+   "name": "Holt Block: market hotel",
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1882-09-14",
+   "died": null,
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.141533,
+   "lat": 49.900007
+  },
+  "note": "In 1900 this was the globe hotel as per photo"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1901-04-15",
+  "year": 1901.29,
+  "building": {
+   "layer": "ground",
+   "lon": -97.141508,
+   "lat": 49.899883
+  }
+ },
+ {
+  "issue": "missing_building",
+  "date": "1901-05-15",
+  "year": 1901.37,
+  "building": {
+   "layer": "ground",
+   "lon": -97.144006,
+   "lat": 49.900649
+  }
+ },
+ {
+  "issue": "missing_building",
+  "date": "1901-05-15",
+  "year": 1901.37,
+  "building": {
+   "layer": "ground",
+   "lon": -97.144012,
+   "lat": 49.90064
+  },
+  "note": "there is a building (church? fire hall?) with tower on the SE corner about here in 1900. Ask about it and I will provide screenshoot."
+ },
+ {
+  "issue": "roof",
+  "date": "1901-05-15",
+  "year": 1901.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "f7852d29-a23a-4510-8fb1-0c431b91e467",
+   "name": "market",
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1885-08-15",
+   "died": "1964-07-01",
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.140542,
+   "lat": 49.899629
+  },
+  "roof": "gabled",
+  "note": "with three short round towers evenly spaced along it"
+ },
+ {
+  "issue": "other",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "2ebfe808-8f5e-4236-b6c3-d7d17d930823",
+   "name": "Drugs AND Hardware",
+   "address": null,
+   "source": "sheet6_buildings.geojson",
+   "born": "1885-11-20",
+   "died": null,
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.140511,
+   "lat": 49.900176
+  },
+  "note": "this should be a three storry brick building with a twin to its immediatesouth."
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "c675cfeb-6329-4744-8cd5-671e196b6414",
+   "name": "DWG",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1880-08-01",
+   "died": "1904-07-06",
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.140282,
+   "lat": 49.900105
+  }
+ },
+ {
+  "issue": "other",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "c675cfeb-6329-4744-8cd5-671e196b6414",
+   "name": "DWG",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1880-08-01",
+   "died": "1904-07-06",
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.140282,
+   "lat": 49.900105
+  },
+  "note": "should be a 2 story flat top building here and the open space immediately south"
+ },
+ {
+  "issue": "height",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "171e91a0-3368-4b37-9c37-5a4506d11d79",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1899-11-09",
+   "died": null,
+   "floors": 4,
+   "material": "brick",
+   "lon": -97.141715,
+   "lat": 49.899465
+  },
+  "floors": 3.5,
+  "note": "half floor has a flat top mansard roof"
+ },
+ {
+  "issue": "other",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "d6ce2cd5-9bf3-4388-a881-759f5aaea320",
+   "name": "extremes block: Implements and bank of Hamilton and harvesters implements and frosten wood machinery and warehouse",
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1898-08-12",
+   "died": null,
+   "floors": 4,
+   "material": "brick",
+   "lon": -97.141273,
+   "lat": 49.900346
+  },
+  "note": "this should be 2 distinct buildings the north side being 3 floors and the south 4. Divide roughly equally N-S"
+ },
+ {
+  "issue": "colour",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "22e8cd2a-d224-44d9-a8e8-9bb6e35c2ee3",
+   "name": "Wesley Church",
+   "address": null,
+   "source": "Goads_1906_Everything_wip_StMarys_H_Trinity_details_2026-06-05_0406.geojson",
+   "born": "1899-12-27",
+   "died": null,
+   "floors": 5,
+   "material": "brick",
+   "lon": -97.150508,
+   "lat": 49.902364
+  },
+  "colour": "#976051",
+  "was": "#b7b0a3"
+ },
+ {
+  "issue": "roof",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "466e0fc0-3734-4af7-865b-bedc2a90eaed",
+   "name": "Collegiate Institute",
+   "address": null,
+   "source": "goad_1906_sheet_65.geojson",
+   "born": "1892-01-01",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.153,
+   "lat": 49.902714
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "roof",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "ad330ccf-a103-49e8-992b-5b460d4a6aa6",
+   "name": "Central school number one",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1892-09-20",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.146372,
+   "lat": 49.900586
+  },
+  "roof": "other (see note)",
+  "note": "cross gables"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "ground",
+   "lon": -97.14783,
+   "lat": 49.901336
+  },
+  "note": "in 1900 there is a row of townhouse style homes/appartments running NS here . NS gables with two dormers on EW sides, three identical buildings . possibly attacked on 1st floor, or maybe detached.Like three houses same style."
+ },
+ {
+  "issue": "missing_building",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "ground",
+   "lon": -97.150747,
+   "lat": 49.903427
+  },
+  "note": "large building e-w 1.5 stories with many dormers along EW sides. Looks like it runs from NS centre of block to N side. Has about 12 dormers on the EW sides."
+ },
+ {
+  "issue": "geometry",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "4be498da-9698-4f92-963b-76b68f74c05c",
+   "name": null,
+   "address": "401 ELGIN AVENUE",
+   "source": "1.geojson",
+   "born": "1891-03-01",
+   "died": null,
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.144646,
+   "lat": 49.901917
+  },
+  "note": "by 1900 there should be  alarger house here, covering this footprint and the space to the west. 2.5 stories with dormers and mansarrd roof."
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "3e077063-5d05-424c-b4ef-b34acfd5b213",
+   "name": "Carriage workshop and blacksmith",
+   "address": null,
+   "source": "1.geojson",
+   "born": "1886-01-03",
+   "died": null,
+   "floors": 2,
+   "material": "wood_industrial",
+   "lon": -97.141634,
+   "lat": 49.900984
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "3e077063-5d05-424c-b4ef-b34acfd5b213",
+   "name": "Carriage workshop and blacksmith",
+   "address": null,
+   "source": "1.geojson",
+   "born": "1886-01-03",
+   "died": null,
+   "floors": 2,
+   "material": "wood_industrial",
+   "lon": -97.141634,
+   "lat": 49.900984
+  },
+  "note": "by 1900 this and the space to the E and the next building to the E should al be 3 store flat tops."
+ },
+ {
+  "issue": "missing_building",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "ground",
+   "lon": -97.140442,
+   "lat": 49.89987
+  },
+  "note": "thre should be a road running east-west in this lot north of market"
+ },
+ {
+  "issue": "roof",
+  "date": "1900-12-19",
+  "year": 1900.97,
+  "building": {
+   "layer": "pfviewer",
+   "id": "28ff3f00-221d-4b73-ba03-8e258c140932",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1890-02-19",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.144071,
+   "lat": 49.900311
+  },
+  "roof": "other (see note)",
+  "note": "THE NORTH SIDE DORMERS SHOULD HAVE PEAKS AS HIGH AS THE CURRENT SOUTH SIDE ONES."
+ },
+ {
+  "issue": "missing_building",
+  "date": "1880-08-02",
+  "year": 1880.58,
+  "building": {
+   "layer": "ground",
+   "lon": -97.134115,
+   "lat": 49.888457
+  }
+ },
+ {
+  "issue": "missing_building",
+  "date": "1880-08-02",
+  "year": 1880.58,
+  "building": {
+   "layer": "ground",
+   "lon": -97.134102,
+   "lat": 49.888362
+  },
+  "note": "IN 1881 THERE WAS a small square footprint building 1 floor with a pyramidal roof"
+ },
+ {
+  "issue": "geometry",
+  "date": "1880-08-02",
+  "year": 1880.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "d5aca68e-7f17-479d-a6a6-1143561a6af6",
+   "name": "HBC Offices",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1880-08-01",
+   "died": "1901-08-03",
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.135044,
+   "lat": 49.888324
+  },
+  "note": "East wall has 5 columns of windows the center column is offset slightly more to the easy and has an extra floor and an arched doorway with steps in place of lower window."
+ },
+ {
+  "issue": "other",
+  "date": "1880-08-02",
+  "year": 1880.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "ec0da9be-a369-42ff-aa59-989d3c27e96c",
+   "name": "Upper Fort Garry Original SEW Wall",
+   "address": null,
+   "source": "UFG_George_Bryce.geojson",
+   "born": "1837-06-01",
+   "died": "1881-06-01",
+   "floors": 2,
+   "material": "stone",
+   "lon": -97.133868,
+   "lat": 49.887382
+  },
+  "note": "By 1880 it looks like the entire East wall was replaced with fence running from NE corner of that building (where fence already terminates) al the way to the NW bastion"
+ },
+ {
+  "issue": "roof",
+  "date": "1883-08-02",
+  "year": 1883.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "e22a4b83-db39-41fe-b4b3-fdc9d334baa3",
+   "name": "Customs Wharehouse Express Department",
+   "address": null,
+   "source": "Goad_1906_Sheet_2_Finished.geojson",
+   "born": "1876-04-01",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.136211,
+   "lat": 49.890482
+  },
+  "roof": "mansard",
+  "note": "with dormers and 4 square substantial chimneys"
+ },
+ {
+  "issue": "roof",
+  "date": "1883-08-02",
+  "year": 1883.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "76d56643-e99d-4363-942f-ab15641c8f68",
+   "name": "Dominion Lands Office",
+   "address": null,
+   "source": "Goad_1906_Sheet_2_Finished.geojson",
+   "born": "1874-06-01",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.136338,
+   "lat": 49.890806
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "height",
+  "date": "1883-08-02",
+  "year": 1883.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "bd2f1560-20a7-4a2c-8235-0f91ed6540c6",
+   "name": "Post Office AND Savings Bank ANDGovernment offices",
+   "address": null,
+   "source": "blks_6_10.geojson",
+   "born": "1876-08-01",
+   "died": "1927-08-17",
+   "floors": 4,
+   "material": "brick",
+   "lon": -97.138278,
+   "lat": 49.897243
+  },
+  "floors": 2,
+  "note": "looks like 2 double tall floors, and a mansard roof with a larke front \"dormer\" like structure. Also two large rectangular brick chimneys near S wall"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1889-08-02",
+  "year": 1889.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8f45ac00-f3d3-4f58-9343-630523953558",
+   "name": "Boots & Shoes",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1878-06-01",
+   "died": "1897-03-22",
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.139504,
+   "lat": 49.898414
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1889-08-02",
+  "year": 1889.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8f45ac00-f3d3-4f58-9343-630523953558",
+   "name": "Boots & Shoes",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1878-06-01",
+   "died": "1897-03-22",
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.139504,
+   "lat": 49.898414
+  },
+  "note": "this or the building to the N, or maybe both, should become the 4 story ryan's block  (as DRAWN in 1889"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1912-08-02",
+  "year": 1912.58,
+  "building": {
+   "layer": "ground",
+   "lon": -97.14726,
+   "lat": 49.88632
+  }
+ },
+ {
+  "issue": "missing_building",
+  "date": "1912-08-02",
+  "year": 1912.58,
+  "building": {
+   "layer": "ground",
+   "lon": -97.147374,
+   "lat": 49.886264
+  },
+  "note": "an 1889 illustration shows the courthouse here by now. Not sure if accurate"
+ },
+ {
+  "issue": "roof",
+  "date": "1912-08-02",
+  "year": 1912.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "f43ba506-08af-4cba-a052-15ae49e6a5c3",
+   "name": "Police Court",
+   "address": null,
+   "source": "sheet6_buildings.geojson",
+   "born": "1895-07-16",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.138952,
+   "lat": 49.900572
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "roof",
+  "date": "1912-08-02",
+  "year": 1912.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8eb422bc-1749-4a80-b4b6-2ec6ebb8bbc4",
+   "name": "Police Court",
+   "address": null,
+   "source": "Goad_1906_Everything_20260421.geojson",
+   "born": "1902-08-26",
+   "died": null,
+   "floors": 3.5,
+   "material": "brick",
+   "lon": -97.138978,
+   "lat": 49.900547
+  },
+  "roof": "mansard",
+  "note": "with additional smaller tower with pyramidal roof in its centre"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1890-01-01",
+  "year": 1890,
+  "building": {
+   "layer": "ground",
+   "lon": -97.14482,
+   "lat": 49.896993
+  }
+ },
+ {
+  "issue": "missing_building",
+  "date": "1890-01-01",
+  "year": 1890,
+  "building": {
+   "layer": "ground",
+   "lon": -97.144838,
+   "lat": 49.896949
+  },
+  "note": "winnipeg opera house photoed here in 1890 (died by fire in 1926)"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1875-10-01",
+  "year": 1875.75,
+  "building": {
+   "layer": "ground",
+   "lon": -97.127879,
+   "lat": 49.906499
+  },
+  "note": "Barber House born 1862, still standing"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "c20df653-6aa4-401e-8d74-8a091412a802",
+   "name": "Auditorium Rink and Theatre",
+   "address": null,
+   "source": "Goad_1906_Sheet_2_Finished.geojson",
+   "born": "1904-08-26",
+   "died": null,
+   "floors": 2.5,
+   "material": "wood_industrial",
+   "lon": -97.137845,
+   "lat": 49.889453
+  },
+  "note": "remove smokestacks"
+ },
+ {
+  "issue": "roof",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8d341ca7-800a-48e9-b8cc-19d8ee03d8ad",
+   "name": "DWG",
+   "address": null,
+   "source": "Goad_Sheet_3_All.geojson",
+   "born": "1901-02-22",
+   "died": "1969-07-12",
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.138001,
+   "lat": 49.891212
+  },
+  "roof": "shed",
+  "note": "high end at east, extends over the 3 buildings west of this."
+ },
+ {
+  "issue": "roof",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "e66fb844-2e6f-48ba-9005-e247126500c1",
+   "name": "DWG",
+   "address": null,
+   "source": "blocktest.geojson",
+   "born": "1886-08-24",
+   "died": "1957-08-13",
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.13904,
+   "lat": 49.891449
+  },
+  "roof": "other (see note)",
+  "note": "complex... roughlt pyramidal with dormers."
+ },
+ {
+  "issue": "colour",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a75cdbc8-e429-41cc-a7a9-d5606b50dc9c",
+   "name": "DWG",
+   "address": null,
+   "source": "Goad_Sheet_3_All.geojson",
+   "born": "1880-01-02",
+   "died": "1969-06-18",
+   "floors": 1.5,
+   "material": "brick",
+   "lon": -97.138227,
+   "lat": 49.891286
+  },
+  "colour": "#8d584b",
+  "was": "#b7b0a3"
+ },
+ {
+  "issue": "colour",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "710333da-b4f1-4dc1-8b07-2f1f32d5b9a5",
+   "name": "DWG",
+   "address": null,
+   "source": "Goad_Sheet_3_All.geojson",
+   "born": "1883-02-08",
+   "died": "1969-09-21",
+   "floors": 1.5,
+   "material": "brick",
+   "lon": -97.138166,
+   "lat": 49.891174
+  },
+  "colour": "#8a5649",
+  "was": "#b7b0a3"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8f215a85-3d45-4c39-8c3c-b5f60b76039a",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_2_Finished.geojson",
+   "born": "1883-12-09",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.137137,
+   "lat": 49.889713
+  }
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.137423,
+   "lat": 49.889759
+  },
+  "note": "slightly L shaped building with top of L at east fronting fort. replacing building that is also in this report."
+ },
+ {
+  "issue": "roof",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "d189a80c-dcc3-4d8e-b0db-b26b7e838215",
+   "name": "Canadian Northern Railway Station AND Train Shed",
+   "address": null,
+   "source": "blocktest.geojson",
+   "born": "1903-12-13",
+   "died": null,
+   "floors": 2.5,
+   "material": "wood_industrial",
+   "lon": -97.136143,
+   "lat": 49.89321
+  },
+  "roof": "gabled",
+  "note": "tall gabled roof with 6 dormers on each long side. also a line of windows on each side. can provide reference photo. roof is slightly more than 2x the first floor in height (for a total height of slightly more than 3)"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8c55f7db-4eba-4b2c-83e5-bc0b3a710c32",
+   "name": "Stable AND Marble Works",
+   "address": null,
+   "source": "Goad_Sheet_3_All.geojson",
+   "born": "1887-11-08",
+   "died": "1921-10-24",
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.136498,
+   "lat": 49.89268
+  }
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8c55f7db-4eba-4b2c-83e5-bc0b3a710c32",
+   "name": "Stable AND Marble Works",
+   "address": null,
+   "source": "Goad_Sheet_3_All.geojson",
+   "born": "1887-11-08",
+   "died": "1921-10-24",
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.136498,
+   "lat": 49.89268
+  },
+  "note": "this and all buildings on the east side of main between wesley and st mary should be replaced by the exhibition building. columns, domes at NW and SW corners. can provide reference."
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "d189a80c-dcc3-4d8e-b0db-b26b7e838215",
+   "name": "Canadian Northern Railway Station AND Train Shed",
+   "address": null,
+   "source": "blocktest.geojson",
+   "born": "1903-12-13",
+   "died": null,
+   "floors": 2.5,
+   "material": "wood_industrial",
+   "lon": -97.136143,
+   "lat": 49.89321
+  },
+  "note": "I might have mixed this up with another. the tall roof with 12 dormers is to the SE. will need further investigation."
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.138326,
+   "lat": 49.890895
+  }
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.138299,
+   "lat": 49.890868
+  },
+  "note": "need to add the alleys in."
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "210194dc-e86d-447c-8aea-78b454f4376c",
+   "name": "Plumber AND Apartments",
+   "address": null,
+   "source": "Goad_Sheet_3_All.geojson",
+   "born": "1885-08-24",
+   "died": null,
+   "floors": 4,
+   "material": "brick",
+   "lon": -97.137696,
+   "lat": 49.891876
+  },
+  "note": "painted sign at top south side \"COTTER BRG PLUMBING HEATING\" then under that on the right 1/3: \"Automatic Sprinkler<br/>SYSTEMS\". Alll this is white text on black painted brick background"
+ },
+ {
+  "issue": "roof",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8c0833fd-7713-4ea6-a433-ea8b5c65d420",
+   "name": "Customs Examining Wharehouse",
+   "address": null,
+   "source": "Goad_1906_Sheet_2_Finished.geojson",
+   "born": "1897-06-14",
+   "died": null,
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.13634,
+   "lat": 49.890627
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "210194dc-e86d-447c-8aea-78b454f4376c",
+   "name": "Plumber AND Apartments",
+   "address": null,
+   "source": "Goad_Sheet_3_All.geojson",
+   "born": "1885-08-24",
+   "died": null,
+   "floors": 4,
+   "material": "brick",
+   "lon": -97.137696,
+   "lat": 49.891876
+  },
+  "note": "fewer windows"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "38213ac3-23a3-422e-90ff-6bc59e2f48b3",
+   "name": "The Royal Furniture Company and unlocked tire company and offices",
+   "address": null,
+   "source": "Goad_1906_fixedish.geojson",
+   "born": "1882-05-10",
+   "died": "1979-07-15",
+   "floors": 6,
+   "material": "brick",
+   "lon": -97.138499,
+   "lat": 49.893366
+  },
+  "note": "in 1920 at least,  coca-cola ad S wall, east 1/3 of building.another ad above it but I can't make it out. no ad under coca-cola one, can provide reference photo"
+ },
+ {
+  "issue": "height",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "7b0d9c76-57f3-40d0-a271-9b9cfcf8b185",
+   "name": "Furniture storage",
+   "address": null,
+   "source": "blocktest.geojson",
+   "born": "1880-01-02",
+   "died": null,
+   "floors": 3,
+   "material": "concrete",
+   "lon": -97.137418,
+   "lat": 49.891362
+  },
+  "floors": 2,
+  "note": "in 1920 at least only 2 floors"
+ },
+ {
+  "issue": "roof",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "b68e2f33-c961-46ae-bd27-60957c02de4b",
+   "name": null,
+   "address": null,
+   "source": "Goad_Sheet_3_All.geojson",
+   "born": "1901-08-19",
+   "died": "1969-04-23",
+   "floors": 1,
+   "material": "wood_industrial",
+   "lon": -97.137138,
+   "lat": 49.890977
+  },
+  "roof": "shed",
+  "note": "meeting roof of house immediately to west"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.136086,
+   "lat": 49.891715
+  },
+  "note": "long solid fence from st mary to boradway almost 2 floors tall"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "eac81f97-7612-47fc-8e38-dd4c96d1a111",
+   "name": "Scott Block Col Scott Furniture Company",
+   "address": null,
+   "source": "blocktest.geojson",
+   "born": "1889-01-14",
+   "died": null,
+   "floors": 6,
+   "material": "brick",
+   "lon": -97.137543,
+   "lat": 49.892781
+  },
+  "note": "fewer windows on long sides. painted side east 1/4 of S wall 1/2way up, white on black, \"CAMPBELL<br/>STUDIO\""
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.140178,
+   "lat": 49.89357
+  }
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.140214,
+   "lat": 49.893533
+  },
+  "floors": 4,
+  "note": "block with \"PRINTING\" painted on left 1/3 halfway up, and letters about 1/2 floor tall"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.13991,
+   "lat": 49.893622
+  },
+  "floors": 2,
+  "note": "squat block east of one with \"PRINTING\" on it."
+ },
+ {
+  "issue": "roof",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "74c88f5d-667e-4846-a7de-ba826068a133",
+   "name": "DWG",
+   "address": null,
+   "source": "blocktest.geojson",
+   "born": "1902-11-23",
+   "died": "1957-12-15",
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.139577,
+   "lat": 49.892573
+  },
+  "roof": "gabled",
+  "note": "east extensions covered with their own gabled roof meeting the main n/s one"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "64d5f30a-34a9-40f1-bce1-323c64bb7d9b",
+   "name": "Stable",
+   "address": null,
+   "source": "blocktest.geojson",
+   "born": "1884-09-14",
+   "died": "1989-06-24",
+   "floors": 2,
+   "material": "wood_industrial",
+   "lon": -97.139088,
+   "lat": 49.892492
+  },
+  "note": "replaced with 2 story block?"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.14122,
+   "lat": 49.892691
+  },
+  "floors": 6,
+  "note": "block with beveled SW corner"
+ },
+ {
+  "issue": "roof",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "1c11a365-3621-4513-84cc-770c4f45fff1",
+   "name": "DWG",
+   "address": null,
+   "source": "Goad_1906_Sheet_48.geojson",
+   "born": "1901-07-15",
+   "died": "1957-02-26",
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.140289,
+   "lat": 49.88981
+  },
+  "roof": "flat",
+  "note": "most of the buildings, if not all from here north to Next EW street (St Mary?) should have gabled or hipped roofs"
+ },
+ {
+  "issue": "roof",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a8dddbc2-3643-48c2-883f-25d1528ce1d9",
+   "name": "Lee Court (under construction)",
+   "address": null,
+   "source": "Goad_1906_Sheet_49.geojson",
+   "born": "1881-02-09",
+   "died": "1975-07-01",
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.141782,
+   "lat": 49.891201
+  },
+  "roof": "gabled",
+  "note": "at least some parts of this building seem to have gabled roof in 1920"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.142698,
+   "lat": 49.893572
+  },
+  "note": "something is filling this space in 1920, perhaps addition of building to east"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "f1ae2677-effd-5b1c-975e-8cfce9601402",
+   "name": "Sterling Bank Building",
+   "address": "283 Portage Avenue",
+   "source": null,
+   "born": "1911-03-27",
+   "died": null,
+   "floors": 8,
+   "material": "brick",
+   "lon": -97.142722,
+   "lat": 49.89438
+  },
+  "note": "arch detail, roof flairs out at top creating an overhang"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "99e66fe1-4636-476f-a41b-f98ac9fd64d6",
+   "name": "Timothy Easton's Departmental Store",
+   "address": null,
+   "source": "Goad_1906_Sheet_50.geojson",
+   "born": "1883-10-14",
+   "died": "2003-11-15",
+   "floors": 6,
+   "material": "brick",
+   "lon": -97.143905,
+   "lat": 49.893062
+  },
+  "note": "needs windows on south side"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "99e66fe1-4636-476f-a41b-f98ac9fd64d6",
+   "name": "Timothy Easton's Departmental Store",
+   "address": null,
+   "source": "Goad_1906_Sheet_50.geojson",
+   "born": "1883-10-14",
+   "died": "2003-11-15",
+   "floors": 6,
+   "material": "brick",
+   "lon": -97.143905,
+   "lat": 49.893062
+  },
+  "note": "flagpoles at each corner"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "e2ae8520-bf1a-5ae4-a0ac-12e767d976da",
+   "name": "Paris Building",
+   "address": "259 Portage Avenue",
+   "source": null,
+   "born": "1915-06-04",
+   "died": null,
+   "floors": 9,
+   "material": "brick",
+   "lon": -97.141525,
+   "lat": 49.894785
+  },
+  "note": "double height windows all floors on south side.  8 across"
+ },
+ {
+  "issue": "hero",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "f9b00e8a-3a03-5479-bec6-8d29c4d3dcdd",
+   "name": "Electric Railway Chambers",
+   "address": "213 Notre Dame Avenue",
+   "source": null,
+   "born": "1912-04-12",
+   "died": null,
+   "floors": 12,
+   "material": "brick",
+   "lon": -97.140313,
+   "lat": 49.89564
+  },
+  "note": "erb"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "39ec9ded-fb5b-5ab1-be6f-30c318b56171",
+   "name": "Lindsay Building",
+   "address": "228 Notre Dame Avenue",
+   "source": null,
+   "born": "1911-08-26",
+   "died": null,
+   "floors": 10,
+   "material": "brick",
+   "lon": -97.141169,
+   "lat": 49.895469
+  },
+  "note": "no windows S wall. fire escapes down middle of S wall east side of S wall painted sign white on black \"LINDSAY<br/>- LIFE -<br/>INSURANCE\""
+ },
+ {
+  "issue": "colour",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "300c9326-a103-4ee8-a4c9-f1bebc3da820",
+   "name": "Post Office (Sixth)",
+   "address": null,
+   "source": "Goad_1906_fixedish.geojson",
+   "born": "1908-01-01",
+   "died": "1962-10-01",
+   "floors": 5,
+   "material": "brick",
+   "lon": -97.140304,
+   "lat": 49.89437
+  },
+  "colour": "#897f4c",
+  "was": "#b7b0a3"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "55589b11-94cf-4047-8638-2de2a58f50f5",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_fixedish.geojson",
+   "born": "1883-06-01",
+   "died": null,
+   "floors": 5,
+   "material": "brick",
+   "lon": -97.139824,
+   "lat": 49.894641
+  },
+  "note": "LOOKS LIke it expanded to west roughly doubling in size, not sure when"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "1014aa00-f0ae-4208-9260-24e16ac67554",
+   "name": "Vendome Hotel",
+   "address": null,
+   "source": "Goad_1906_fixedish.geojson",
+   "born": "1900-03-11",
+   "died": null,
+   "floors": 4,
+   "material": "brick",
+   "lon": -97.139851,
+   "lat": 49.894338
+  },
+  "note": "needs S side windows at least where not blocked by bldg to S"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "add5372e-0614-43d7-9e88-dc5adca55b94",
+   "name": "Plumber",
+   "address": null,
+   "source": "Goad_1906_fixedish.geojson",
+   "born": "1881-01-12",
+   "died": "1960-06-01",
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.139607,
+   "lat": 49.894164
+  },
+  "note": "no windows on S wall"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "add5372e-0614-43d7-9e88-dc5adca55b94",
+   "name": "Plumber",
+   "address": null,
+   "source": "Goad_1906_fixedish.geojson",
+   "born": "1881-01-12",
+   "died": "1960-06-01",
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.139607,
+   "lat": 49.894164
+  },
+  "note": "cancel no s wall windows"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "6e16e8bf-2a5a-4d04-9cf7-dc35853acbbb",
+   "name": "Carpenter",
+   "address": null,
+   "source": "Goad_1906_fixedish.geojson",
+   "born": "1899-05-18",
+   "died": null,
+   "floors": 2,
+   "material": "wood_industrial",
+   "lon": -97.13926,
+   "lat": 49.893529
+  },
+  "note": "ridge E/W. same style on attached buildings to west"
+ },
+ {
+  "issue": "roof",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "55a21e42-c6dc-4696-ba84-3ad5060a5974",
+   "name": "DWG",
+   "address": null,
+   "source": "Goad_Sheet_3_All.geojson",
+   "born": "1897-02-13",
+   "died": "1957-11-10",
+   "floors": 1,
+   "material": "wood",
+   "lon": -97.139566,
+   "lat": 49.892701
+  },
+  "roof": "hipped"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.139707,
+   "lat": 49.892983
+  },
+  "floors": 1.5,
+  "note": "small house facing graham, gabled roof with NS ridge"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "64f641e3-ab31-4a3e-b4a8-2efdc69dcd3d",
+   "name": "Queen's Hotel (Montgomery Block)",
+   "address": null,
+   "source": "Goad_1906_fixedish.geojson",
+   "born": "1900-04-02",
+   "died": null,
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.139607,
+   "lat": 49.895428
+  },
+  "note": "dark bottom floor, light upper floors"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.140427,
+   "lat": 49.89891
+  },
+  "note": "somewhere in this region is a water tower about 6 floors tall can't see base could be freestanding, could be on a roof"
+ },
+ {
+  "issue": "height",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "c0ab7c1f-4524-4436-8b2f-e3becf4526ab",
+   "name": "Child's Block (Office Building) - Under Contruction",
+   "address": null,
+   "source": "Goad_1906_Everything_20260421.geojson",
+   "born": "1902-06-23",
+   "died": "1989-12-14",
+   "floors": 5,
+   "material": "brick",
+   "lon": -97.13926,
+   "lat": 49.895702
+  },
+  "floors": 12,
+  "note": "seems way to short check actual"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "5d40d22a-e415-41fc-a819-4db11e8bf4c9",
+   "name": "Merchant's Bank of Canada and Offices",
+   "address": null,
+   "source": "Goad_1906_fixedish.geojson",
+   "born": "1902-01-23",
+   "died": null,
+   "floors": 7,
+   "material": "brick",
+   "lon": -97.138165,
+   "lat": 49.896188
+  },
+  "note": "possibly taller in 1920"
+ },
+ {
+  "issue": "other",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "d189a80c-dcc3-4d8e-b0db-b26b7e838215",
+   "name": "Canadian Northern Railway Station AND Train Shed",
+   "address": null,
+   "source": "blocktest.geojson",
+   "born": "1903-12-13",
+   "died": null,
+   "floors": 2.5,
+   "material": "wood_industrial",
+   "lon": -97.136143,
+   "lat": 49.89321
+  },
+  "note": "6 dormers per side, horizontal strip of windows near peak above dormers (cauing slight grain elevator profile from the short end)"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.134974,
+   "lat": 49.89322
+  },
+  "note": "I think an elevated rail line should cross here eventually meeting up with CNR bridge West side"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.136938,
+   "lat": 49.893555
+  },
+  "note": "ex building, may have put it in wrong place earlier"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1920-07-01",
+  "year": 1920.5,
+  "building": {
+   "layer": "ground",
+   "lon": -97.137588,
+   "lat": 49.890212
+  },
+  "floors": 1,
+  "note": "the L shapred building I described in another note should actually be here  and it looks like it still stands, so it can be grabbed from OSM data."
+ }
+]

@@ -203,6 +203,7 @@ body:not(.advanced) #layer-bar,
 body:not(.advanced) #winter-btn,
 body:not(.advanced) #flood-control,
 body:not(.advanced) #haze-btn,
+body:not(.advanced) #dof-btn,
 body:not(.advanced) #cam-readout,
 body:not(.advanced) #fov-control{display:none !important;}
 #fov-control{position:fixed;right:12px;bottom:150px;z-index:22;background:rgba(9,8,10,.72);border:1px solid #2a1e0e;border-radius:6px;padding:6px 9px;font:11px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#C8A05A;display:flex;align-items:center;gap:8px;}
@@ -260,9 +261,10 @@ body:not(.advanced) #fov-control{display:none !important;}
     <b>Orbit:</b> drag · scroll to zoom<br>
     <span class="key">F</span>&nbsp; Walk mode &nbsp;&nbsp;<span class="key">Ctrl</span>+hover building info<br>
     <span class="key">H</span>&nbsp; Home view &nbsp;&nbsp;<span class="key">M</span>&nbsp; Minimap<br>
-    <span class="key">C</span>&nbsp; Copy camera link &nbsp;&nbsp;<span class="key">T</span>&nbsp; Fly to hovered building<br>
+    <span class="key">C</span>&nbsp; Copy camera link &nbsp;&nbsp;<span class="key">T</span>&nbsp; Fly to hovered building / ground<br>
     <span class="key">L</span>&nbsp; Street names &nbsp;&nbsp;<span class="key">G</span>&nbsp; Google Maps (<span class="key">Shift</span> 2D)<br>
-    <span class="key">R</span>&nbsp; Report a building issue (pfIssues() in console)<br>
+    <span class="key">?</span>&nbsp; Hide/show this box<br>
+    <span class="key">R</span>&nbsp; Report a building issue, or on empty ground a missing one (pfIssues() in console)<br>
     <span id="fps-hint">
       <span class="key">W A S D</span> Move &nbsp;<span class="key">Mouse</span> Look<br>
       <span class="key">Shift</span> Sprint &nbsp;<span class="key">Q / E</span> Down / Up<br>
@@ -325,6 +327,7 @@ body:not(.advanced) #fov-control{display:none !important;}
 <div id="cam-readout"></div>
 <div id="fov-control"><span id="fov-mode">orbit</span> FoV <input type="range" id="fov-slider" min="30" max="110" step="1"><span id="fov-val"></span>°</div>
 <button id="haze-btn" onclick="toggleHaze()" style="position:fixed;top:54px;right:120px;background:rgba(9,8,10,0.85);border:1px solid #2a1e0e;border-radius:6px;padding:6px 14px;font-size:0.7rem;letter-spacing:0.14em;color:#88AACC;font-family:Georgia,serif;cursor:pointer;pointer-events:auto;z-index:10;">☁ Haze: on</button>
+<button id="dof-btn" onclick="toggleDof()" style="position:fixed;top:88px;right:120px;background:rgba(9,8,10,0.85);border:1px solid #2a1e0e;border-radius:6px;padding:6px 14px;font-size:0.7rem;letter-spacing:0.14em;color:#88AACC;font-family:Georgia,serif;cursor:pointer;pointer-events:auto;z-index:10;">◎ Tilt-shift: on</button>
 <button id="winter-btn" onclick="toggleWinter()" style="display:none;position:fixed;top:18px;right:120px;background:rgba(9,8,10,0.85);border:1px solid #2a1e0e;border-radius:6px;padding:6px 14px;font-size:0.7rem;letter-spacing:0.14em;color:#88AACC;font-family:Georgia,serif;cursor:pointer;pointer-events:auto;z-index:10;">❄ Winter</button>
 
 <div id="facade-picker" style="display:none;position:fixed;top:50%;right:24px;transform:translateY(-50%);background:rgba(9,8,10,0.95);border:1px solid #C8A05A;border-radius:12px;padding:16px;pointer-events:auto;z-index:20;max-width:220px;text-align:center;">
@@ -519,6 +522,11 @@ function unproject(wx, wz) {
 const MATS = CONFIG.materials;
 const PEAKED_MATS = new Set(['wood','log','concrete','unknown','iron','wood_industrial']);
 const FLOOR_H    = CONFIG.building.floorHeight;
+// Storey height (m) of one building: props.floor_height, else CONFIG.building.floorHeightByMaterial, else floorHeight.
+// floors stays the storey count (windows, dormers, signs per storey); this only sets how tall each one is.
+const _FH_MAT = CONFIG.building.floorHeightByMaterial||{};
+const floorH = p => +(p?.floor_height) || _FH_MAT[p?.material] || FLOOR_H;
+const FLOOR_H_MIN = Math.min(FLOOR_H, ...Object.values(_FH_MAT));
 const PLATFORM_H = CONFIG.building.platformHeight;
 const MIN_H      = CONFIG.building.minHeight;
 const EYE_H      = CONFIG.building.eyeHeight;
@@ -542,6 +550,51 @@ renderer.domElement.addEventListener('webglcontextlost',e=>{
   console.error('WebGL context lost',lowMemProfile?'(low-memory profile)':'');
 });
 renderer.setSize(innerWidth, innerHeight);
+
+// ── Tilt-shift depth of field (opt-in: ?dof or ?dof=<strength>, e.g. ?dof=2) ─────────────────────────────────────────────────
+// The scene is drawn into a multisampled half-float target, then one full-screen pass blurs it more the further a pixel is above or below the
+// screen's middle band (a miniature-model look; no depth pass, so it's cheap and works with the log depth buffer). It fades out near the ground
+// (walk mode / low orbit) where a plain tilt-shift would look wrong. Tweak with CONFIG.dof {band, maxBlurPx, fadeAglM:[from,to]}.
+const _DOF=(()=>{ const q=new URLSearchParams(location.search); const v=q.get('dof'), k=parseFloat(v);   // on by default; ?dof=0 or the Advanced button (remembered) turns it off
+  let off=false; try{ off=localStorage.getItem('pf_dof')==='0'; }catch(e){}
+  if(v!==null&&k===0) off=true; else if(q.has('dof')) { off=false; }
+  return {k:isFinite(k)&&k>0?k:1, rt:null, w:0, h:0, off}; })();
+window.toggleDof=toggleDof;   // the button's inline onclick needs a global (this script is a module)
+function toggleDof(){ _DOF.off=!_DOF.off; try{ localStorage.setItem('pf_dof',_DOF.off?'0':'1'); }catch(e){} _dofBtn(); }
+function _dofBtn(){ const b=document.getElementById('dof-btn'); if(b) b.textContent='◎ Tilt-shift: '+(_DOF.off?'off':'on'); }
+addEventListener('DOMContentLoaded',_dofBtn);
+let _dofQuad=null;
+window._dofBench=(n=60)=>{   // needs ?dof. Times n renders (gl.finish after each) with the blur off, then on, from the current view; also the per-frame cost of rendering alone
+  
+  const gl=renderer.getContext(), run=(off)=>{ _DOF.off=off; for(let i=0;i<5;i++){ off?renderer.render(scene,camera):_dofRender(); } gl.finish();
+    const t=performance.now(); for(let i=0;i<n;i++){ off?renderer.render(scene,camera):_dofRender(); gl.finish(); } return (performance.now()-t)/n; };
+  const was=_DOF.off, a=run(true), b=run(false), c=run(true), d=run(false); _DOF.off=was;
+  const off=(a+c)/2, on=(b+d)/2, px=renderer.getDrawingBufferSize(new THREE.Vector2());
+  return {renderOffMs:+off.toFixed(2), renderOnMs:+on.toFixed(2), extraMs:+(on-off).toFixed(2), overheadPct:+(100*(on-off)/off).toFixed(1), fpsOff:Math.round(1000/off), fpsOn:Math.round(1000/on), buffer:px.x+'x'+px.y, agl:+(camera.position.y).toFixed(0)};
+};
+function _dofRender(){
+  const C=CONFIG.dof||{}, db=renderer.getDrawingBufferSize(new THREE.Vector2());
+  if(!_dofQuad){
+    _dofQuad={ scene:new THREE.Scene(), cam:new THREE.OrthographicCamera(-1,1,1,-1,0,1), mat:new THREE.ShaderMaterial({
+      uniforms:{ tex:{value:null}, texel:{value:new THREE.Vector2()}, band:{value:C.band??0.18}, maxPx:{value:C.maxBlurPx??9}, amount:{value:1} },
+      vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }',
+      fragmentShader:`uniform sampler2D tex; uniform vec2 texel; uniform float band, maxPx, amount; varying vec2 vUv;
+        void main(){   // (ShaderMaterial's prefix already defines linearToOutputTexel)
+          float d=abs(vUv.y-0.5)*2.0, r=maxPx*amount*smoothstep(band*2.0,1.0,d);
+          vec4 c=texture2D(tex,vUv); float n=1.0;
+          if(r>0.4){ c=vec4(0.0); n=0.0;
+            for(int i=0;i<24;i++){ float f=float(i)+0.5, a=f*2.39996323, rad=sqrt(f/24.0)*r; c+=texture2D(tex,vUv+vec2(cos(a),sin(a))*rad*texel); n+=1.0; } }
+          gl_FragColor=linearToOutputTexel(vec4((c/n).rgb,1.0));
+        }`, depthTest:false, depthWrite:false }) };
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),_dofQuad.mat); m.frustumCulled=false; _dofQuad.scene.add(m);
+  }
+  if(!_DOF.rt||_DOF.w!==db.x||_DOF.h!==db.y){ _DOF.rt?.dispose(); _DOF.w=db.x; _DOF.h=db.y;
+    _DOF.rt=new THREE.WebGLRenderTarget(db.x,db.y,{type:THREE.HalfFloatType,samples:4,depthBuffer:true}); _dofQuad.mat.uniforms.texel.value.set(1/db.x,1/db.y); }
+  const agl=camera.position.y-sampleTerrainY(camera.position.x,camera.position.z), F=C.fadeAglM||[25,90];
+  _dofQuad.mat.uniforms.amount.value=_DOF.k*THREE.MathUtils.smoothstep(agl,F[0],F[1]);
+  renderer.setRenderTarget(_DOF.rt); renderer.render(scene,camera); renderer.setRenderTarget(null);
+  _dofQuad.mat.uniforms.tex.value=_DOF.rt.texture; renderer.render(_dofQuad.scene,_dofQuad.cam);
+}
 // PowerVR (Pixel 10's Tensor G5, Imagination D-Series) driver bug: the WebGL
 // context is lost after a few thousand draws that sample a shadow map. No
 // setting avoids it except not sampling shadows, so real-time shadows are off
@@ -2056,7 +2109,7 @@ function _cityTileMesh(data){
     const xs=new Array(n), zs=new Array(n); let cx=0, cz=0;
     for(let i=0;i<n;i++){ xs[i]=ox+b[8+2*i]/10; zs[i]=oz+b[9+2*i]/10; cx+=xs[i]; cz+=zs[i]; }
     cx/=n; cz/=n;
-    const gi=grpOf.get(bi), base=gi==null?sampleTerrainY(cx,cz):(baseOf.get(gi)??baseOf.set(gi,sampleTerrainY(cx,cz)).get(gi)), y0=mindm?base+mindm/10:base-0.6, top=base+hdm/10;
+    const gi=grpOf.get(bi), base=gi==null?sampleTerrainY(cx,cz):(baseOf.get(gi)??baseOf.set(gi,sampleTerrainY(cx,cz)).get(gi)), y0=mindm?base+mindm/10:base-0.6, top=base+hdm/10-(roof<0?-roof/10:0);   // a dome (roof < 0, its rise in dm) is inside the height
     const [wall,roofCol]=_cityColours(kinds[kind],born,_cityHash(cx,cz));
     wallRGB=rgb(colour?colour-1:wall); roofRGB=colour?rgb(colour-1).map(v=>v*0.8|0):rgb(roofCol); L=[born,died];
     let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
@@ -2072,6 +2125,14 @@ function _cityTileMesh(data){
       idx.push(a,t1,bb, a,t0,t1);
     }
     curStyle=0;
+    if(roof<0){   // dome (OSM roof:shape=dome; Union Station, Mike 2026-11-19 "could be more domey"): the outline shrunk to the centre
+      const rh=-roof/10, S=8, r0=pos.length/3;   // along a quarter circle, so an octagon gets an octagonal dome
+      for(let k=0;k<S;k++){ const t=k/S*Math.PI/2, s=Math.cos(t), y=top+rh*Math.sin(t); for(let i=0;i<n;i++) v(cx+(xs[i]-cx)*s,y,cz+(zs[i]-cz)*s,1); }
+      const apex=v(cx,top+rh,cz,1);
+      for(let k=0;k<S-1;k++) for(let i=0;i<n;i++){ const j=(i+1)%n, a=r0+k*n+i, b2=r0+k*n+j, c2=r0+(k+1)*n+j, d=r0+(k+1)*n+i; up(a,b2,c2); up(a,c2,d); }
+      for(let i=0;i<n;i++) up(r0+(S-1)*n+i,r0+(S-1)*n+(i+1)%n,apex);
+      continue;
+    }
     if(!roof){
       const tri=THREE.ShapeUtils.triangulateShape(xs.map((x,i)=>new THREE.Vector2(x,zs[i])),[]);
       const r0=pos.length/3;
@@ -2229,6 +2290,7 @@ function _cityMaterial(){
       .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n  totalEmissiveRadiance+=uWinGlow*uWinNight*winMask*winLit;');
   };
   m.customProgramCacheKey=()=>'cityTiles4';
+  roofSunContrast(m,'vRoof');   // roofs only, not the walls
   cityTiles.u=u; return m;
 }
 window._cityTileBench=async key=>{ const j=await (await fetch(`${CONFIG.cityTiles.index.replace(/index\.json$/,'')}${key}.json`)).json(); const t0=performance.now(); const m=_cityTileMesh(j); return {ms:+(performance.now()-t0).toFixed(1),b:j.b.length,verts:m.geometry.attributes.position.count,tris:m.geometry.index.count/3}; };
@@ -2374,9 +2436,14 @@ function initRoofDecals(){
       sh.vertexShader='uniform float uCityYear; uniform vec2 uLife;\n'+sh.vertexShader.replace('#include <project_vertex>',
         '#include <project_vertex>\n  if(uCityYear<uLife.x||(uLife.y>0.&&uCityYear>=uLife.y)) gl_Position=vec4(0.,0.,-2.,1.);'); };
     m.customProgramCacheKey=()=>'roofDecal';
-    const mesh=new THREE.Mesh(g,m); mesh.receiveShadow=true; mesh.name=D.name; scene.add(mesh);
+    const mesh=new THREE.Mesh(g,m); mesh.receiveShadow=true; mesh.name=D.name; mesh.userData.life=[D.born,D.died||0]; scene.add(mesh); _roofDecalMeshes.push(mesh);
   }
 }
+// Also hidden on the CPU outside its years, so in 1850 it is never drawn and its shader never compiled (Mike, 2026-11-19:
+// the Canada Life Centre banner's shader compiled in an 1850 view). The shader test above stays for the in-between frame.
+const _roofDecalMeshes=[];
+function tickRoofDecals(){ const y=buildingYearUniform.value;
+  for(const m of _roofDecalMeshes){ const [b,d]=m.userData.life; m.visible=y>=b&&!(d>0&&y>=d); } }
 async function initCityFences(){
   const F=CONFIG.cityFences; if(!F?.index||F.enabled===false||OFF.has('fences')) return;   // ?off=fences
   try{ const r=await fetch(F.index+DATA_V); if(!r.ok) return; cityFences.index=await r.json(); }
@@ -2901,7 +2968,7 @@ function _buildLandmark(L){
   const walls=wallMeshes[0];
   const rg=new THREE.BufferGeometry(); rg.setAttribute('position',new THREE.Float32BufferAttribute(rp,3)); rg.setAttribute('aLife',new THREE.Float32BufferAttribute(rl,2));
   rg.setAttribute('color',new THREE.Float32BufferAttribute(rc,3)); rg.computeVertexNormals();
-  const roofMat=new THREE.MeshLambertMaterial({color:0xFFFFFF,vertexColors:true,side:vols.some(V=>V.roof)?THREE.DoubleSide:THREE.FrontSide}); _lifespanCollapse(roofMat); withTopSnow(roofMat);   // flat roofs and podium tops hold the snow
+  const roofMat=new THREE.MeshLambertMaterial({color:0xFFFFFF,vertexColors:true,side:vols.some(V=>V.roof)?THREE.DoubleSide:THREE.FrontSide}); _lifespanCollapse(roofMat); withTopSnow(roofMat); roofSunContrast(roofMat);   // flat roofs and podium tops hold the snow
   const roof=new THREE.Mesh(rg,roofMat); roof.castShadow=true; roof.receiveShadow=true; roof.customDepthMaterial=collapseDepthMaterial(); group.add(roof);
   // signs: {kind, text, from, to, bearings:[compass], u, height (m above ground; default the middle of the top band), size}
   const mainFaces=_landmarkFaces(main.ring);
@@ -3141,6 +3208,17 @@ function withTopSnow(mat, twoSided=false){
   mat.customProgramCacheKey=()=>(k0?k0():'')+'|topSnow'+(twoSided?2:1);
   return mat;
 }
+// Snow on building roofs, by slope (Mike, 2026-12-10: very steep roofs shouldn't hold snow): the roof's winter colour mixes in by season.snow
+// only where the surface is flatter than ~60° (full under ~45°). Replaces the flat colour lerp for the merged roof meshes; returns the uniform.
+function withRoofSnow(mat,winterHex){
+  const U={value:0}, W={value:new THREE.Color(winterHex)}, prev=mat.onBeforeCompile, k0=mat.customProgramCacheKey?.bind(mat);
+  mat.onBeforeCompile=(sh,r)=>{ if(prev) prev.call(mat,sh,r);
+    sh.uniforms.uRoofSnow=U; sh.uniforms.uRoofWinter=W;
+    sh.vertexShader='varying float vRoofN;\n'+sh.vertexShader.replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\n  vRoofN=(vec4(transformedNormal,0.)*viewMatrix).y;');
+    sh.fragmentShader='uniform float uRoofSnow; uniform vec3 uRoofWinter;\nvarying float vRoofN;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n  diffuseColor.rgb=mix(diffuseColor.rgb,uRoofWinter,uRoofSnow*smoothstep(.45,.7,abs(vRoofN)));'); };
+  mat.customProgramCacheKey=()=>(k0?k0():'')+'|roofSnow';
+  return U;
+}
 // Winter slows building work (CONFIG.construction.winter, Mike 2026-10-28: "most construction should not progress in winter"):
 // progress runs on a work clock that ticks at `rate` between `from` and `to` and at full speed the rest of the year, so a
 // building still finishes on its born date but most of the rising happens in the warm months. uWork = (from, to, rate)
@@ -3194,6 +3272,23 @@ function yearFrac(date){ return date.getFullYear()+_dayOfYear(date.getMonth()+1,
 // aBuild = [baseY, topY, constructionYears (negative = stud-framed), demolitionYears (negative = fire)].
 // Zeros (or missing attribute) = no construction/demolition animation — just born/died.
 const NO_BUILD=[0,0,0,0];
+// The lot-line fence card's texture (CONFIG.fences.card): pointed white pickets on two rails, a post at the start of each
+// repeat, transparent between. One canvas, shared.
+let _picketCardTex=null;
+function picketCardTexture(){
+  if(_picketCardTex) return _picketCardTex;
+  const C=CONFIG.fences.card, W=256, Hc=128, cv=document.createElement('canvas'); cv.width=W; cv.height=Hc;
+  const c=cv.getContext('2d'), pw=W/C.pickets, bw=pw/(1+C.gapRatio), top=Hc*(1-1/(C.height+0.05)*C.height);
+  c.fillStyle='#fff';
+  for(let i=0;i<C.pickets;i++){   // pickets, pointed tops
+    const x=i*pw+(pw-bw)/2; c.beginPath(); c.moveTo(x,Hc); c.lineTo(x,top+bw*0.6); c.lineTo(x+bw/2,top); c.lineTo(x+bw,top+bw*0.6); c.lineTo(x+bw,Hc); c.fill();
+  }
+  c.fillStyle='#e4e2da';
+  for(const r of [0.22,0.72]) c.fillRect(0,Hc-(r*C.height+0.05)/(C.height+0.05)*Hc-4,W,8);   // rails
+  c.fillRect(0,top+bw*0.4,bw*1.1,Hc-top);   // a post
+  const t=new THREE.CanvasTexture(cv); t.wrapS=THREE.RepeatWrapping; t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
+  return _picketCardTex=t;
+}
 function tagLifespan(geom, born, died, build=NO_BUILD){
   const n=geom.attributes.position.count;
   const arr=new Float32Array(n*2), b=new Float32Array(n*4);
@@ -3214,6 +3309,7 @@ const BLD_TEX_W=1024;
 const BLD_STRIDE=16;   // floats per building (4 texels; the 4th = roof seed, roof year — see roofOf)
 let bldRows=new Float32Array(BLD_STRIDE*8192), bldCount=0;
 const bldTableUniform={value:null};
+const _uidRows=new Map(), _liveHidden=new Set();   // live link (?live): building uid → its rows in the lifespan table; uids hidden because Planimetro is editing them
 const NO_STRIPES=[0,0,0,0,0];   // [colour+1 (0 = none), every, height, offset, base]
 function addBuildingRow(born,died,build,hasWindows=0,stripes=NO_STRIPES,roof=null){
   if(bldCount===0){ bldRows.fill(0,0,BLD_STRIDE); bldRows[0]=NO_BORN; bldRows[1]=NO_DIED; bldCount=1; }
@@ -3231,7 +3327,7 @@ function stripesOf(props){
   if(typeof v!=='object') v={color:v};
   const col=wallColourOverride({wall_color:v.color,uid:props.uid});
   if(col==null) return NO_STRIPES;
-  return [col+1, v.every??FLOOR_H, v.height??0.45, v.offset??0, v.base??0];
+  return [col+1, v.every??floorH(props), v.height??0.45, v.offset??0, v.base??0];
 }
 // Upload after each layer is built (and after live loads)
 function refreshBuildingTable(){
@@ -3446,6 +3542,25 @@ vec2 dHdxy_fwd(){
   return vec2(bumpScale*textureGrad(bumpMap,a+gx,gx,gy).x-H, bumpScale*textureGrad(bumpMap,a+gy,gx,gy).x-H);
 }
 `;
+// Roofs: sun-facing slopes brighter, slopes facing away darker, flat roofs unchanged — the soft sky fill otherwise lit both
+// sides of a gable nearly alike, so a peaked roof read as flat (Mike, 2026-11-19). The factor is 1 + k·(n·sun − up·sun) per
+// pixel (geometric normal, so bump relief isn't exaggerated), k = CONFIG.building.roofSunContrast fading out with the sun.
+// Live: window._roofSunK.value = 1.2
+const _roofSunK=window._roofSunK={value:CONFIG.building.roofSunContrast??0.8};
+function roofSunContrast(mat,mask='1.'){
+  const prev=mat.onBeforeCompile, k0=mat.customProgramCacheKey?.bind(mat);
+  mat.onBeforeCompile=(sh,r)=>{ if(prev) prev(sh,r);
+    sh.uniforms.uRoofSunK=_roofSunK;
+    sh.fragmentShader='uniform float uRoofSunK;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`
+#if NUM_DIR_LIGHTS > 0
+  { vec3 rsN=normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition))), rsS=directionalLights[0].direction;
+    float rsUp=dot(normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),rsS);
+    float rsK=uRoofSunK*clamp(length(directionalLights[0].color)*.8,0.,1.)*(${mask});
+    outgoingLight*=clamp(1.+rsK*(dot(rsN,rsS)-rsUp),.35,1.6); }
+#endif
+#include <opaque_fragment>`); };
+  mat.customProgramCacheKey=()=>(k0?k0():'')+'|roofSun'; return mat;
+}
 function roofPeakShader(mat,force=-1){
   const prev=mat.onBeforeCompile, k0=mat.customProgramCacheKey?.bind(mat);
   mat.onBeforeCompile=(sh,r)=>{ if(prev) prev(sh,r);
@@ -3620,7 +3735,7 @@ function _constructionPieces(r){
   if(r.framed){
     // Studs every ~1.2 m on each wall line, plates at each floor + wall top
     const levels=[];
-    for(let f=0;f<=Math.ceil(r.floors);f++) levels.push(Math.min(r.wallTop,b+f*FLOOR_H));
+    for(let f=0;f<=Math.ceil(r.floors);f++) levels.push(Math.min(r.wallTop,b+f*(r.fh??FLOOR_H)));
     for(const e of r.edges){
       const n=Math.max(1,Math.round(e.len/1.2));
       for(let k=0;k<=n;k++){
@@ -3987,7 +4102,7 @@ for(const[key,def]of Object.entries(MATS)){
 }
 
 // ── Roof geometry ──────────────────────────────────────────────────
-function buildRoofGeometry(ring,roofBaseY,ridgeHOverride=null,overhang=0){
+function buildRoofGeometry(ring,roofBaseY,ridgeHOverride=null,overhang=0,ridgeBearing=null){
   const n=ring.length;if(n<3)return null;
   let cx=0,cz=0;for(const[x,z]of ring){cx+=x;cz+=z;}cx/=n;cz/=n;
   // Ridge along the long side of the minimum-area bounding rectangle (tried
@@ -4003,6 +4118,10 @@ function buildRoofGeometry(ring,roofBaseY,ridgeHOverride=null,overhang=0){
     const area=(a1-a0)*(b1-b0);
     if(area<bestArea-1e-6){bestArea=area; if(a1-a0>=b1-b0){ax=ux;az=uz;}else{ax=-uz;az=ux;}}
   }
+  // props.ridge_bearing (compass degrees; Mike, 2026-11-16: Grace Methodist's ridge runs across, not along): the ridge axis
+  // nearest that bearing among the outline's two rectangle axes — x east, z south
+  if(ridgeBearing!=null){ const b=ridgeBearing*Math.PI/180, wx=Math.sin(b), wz=-Math.cos(b);
+    if(Math.abs(ax*wx+az*wz)<Math.abs(-az*wx+ax*wz)){ const t=ax; ax=-az; az=t; } }
   let tMin=Infinity,tMax=-Infinity;
   for(const[x,z]of ring){const t=(x-cx)*ax+(z-cz)*az;tMin=Math.min(tMin,t);tMax=Math.max(tMax,t);}
   const margin=(tMax-tMin)*0.05,rMin=tMin+margin,rMax=tMax-margin;
@@ -4046,6 +4165,25 @@ function buildRoofGeometry(ring,roofBaseY,ridgeHOverride=null,overhang=0){
   if(pos.length===0&&gab.length===0)return null;
   const geom=new THREE.BufferGeometry();
   geom.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  geom.computeVertexNormals(); if(gab.length) geom.userData.gable=gab; return geom;
+}
+// Cross-gabled roof from hand-drawn parts (props.roof_parts: [{ring:[[lon,lat]…], ridge_bearing, pitch?}], Mike 2026-11-16 —
+// a main ridge plus one gable per bay/tooth). Each part is an ordinary gable over its rectangle, rising pitch × half its width
+// across the ridge, all from the same eave line: with one pitch the parts' slopes cut each other in true valleys, and a lower
+// gable's inner end is buried under the main roof. Gable-end triangles are carried over for the walls.
+function buildRoofParts(parts,roofBaseY,pitchDefault=0.75,overhang=0){
+  const pos=[], gab=[];
+  for(const P of parts||[]){
+    const ring=P.ring.map(([lon,lat])=>{const[sx,sy]=project(lon,lat);return[sx,-sy];});
+    if(ring.length>1&&Math.hypot(ring[0][0]-ring.at(-1)[0],ring[0][1]-ring.at(-1)[1])<0.01) ring.pop();
+    if(ring.length<3) continue;
+    const b=(P.ridge_bearing??0)*Math.PI/180, wx=Math.sin(b), wz=-Math.cos(b);
+    let s0=Infinity,s1=-Infinity; for(const[x,z]of ring){const s=-x*wz+z*wx; s0=Math.min(s0,s); s1=Math.max(s1,s);}
+    const g=buildRoofGeometry(ring,roofBaseY,P.rise??(s1-s0)/2*(P.pitch??pitchDefault),overhang,P.ridge_bearing??null); if(!g) continue;   // P.rise: this part's ridge height above the eave (m)
+    pos.push(...g.attributes.position.array); if(g.userData.gable) gab.push(...g.userData.gable); g.dispose();
+  }
+  if(!pos.length) return null;
+  const geom=new THREE.BufferGeometry(); geom.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geom.computeVertexNormals(); if(gab.length) geom.userData.gable=gab; return geom;
 }
 // Pyramid (roof_type 'pyramid'): every eave edge slopes up to one apex over the centre of the outline's
@@ -4098,11 +4236,30 @@ function buildBarrelRoof(ring,roofBaseY,H){
 }
 // True mansard: steep slopes from the eaves up to an inset ring, then a flat deck. Works on any outline (courtyards, wings) because it follows
 // the footprint instead of finding a ridge. Slopes and deck always face up. Used by roof_type 'mansard' on complex outlines (Fort Garry Hotel).
-function buildMansardRoof(ring,roofBaseY,H,insetM){
-  const n=ring.length; if(n<3) return null;
+// Small jogs (bay windows ~1 m deep) shallower than the inset make the inset ring cross itself and the deck's triangulation
+// drops it (Fort Garry Hotel had no top, Mike 2026-11-19): drop the flattest corners until the inset is simple, and cap the
+// full outline flat at the eaves so the bays the simplified roof misses aren't open.
+function _ringSelfCrosses(r){
+  const n=r.length, X=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  for(let i=0;i<n;i++){ const a=r[i],b=r[(i+1)%n];
+    for(let j=i+2;j<n;j++){ if(i===0&&j===n-1) continue; const c=r[j],d=r[(j+1)%n];
+      if(X(a,b,c)*X(a,b,d)<0&&X(c,d,a)*X(c,d,b)<0) return true; } }
+  return false;
+}
+function buildMansardRoof(ringIn,roofBaseY,H,insetM){
+  let ring=ringIn, n=ring.length; if(n<3) return null;
   let A=0; for(let i=0;i<n;i++){const a=ring[i],b=ring[(i+1)%n];A+=a[0]*b[1]-b[0]*a[1];}
-  const d=Math.min(insetM,0.3*Math.sqrt(Math.abs(A)/2)), top=insetRing(ring,d), y1=roofBaseY+H, pos=[];
+  const d=Math.min(insetM,0.3*Math.sqrt(Math.abs(A)/2)), y1=roofBaseY+H, pos=[];
+  let top=insetRing(ring,d);
+  if(_ringSelfCrosses(top)){ ring=ring.slice();
+    while(ring.length>4&&_ringSelfCrosses(top)){ const m=ring.length; let k=0, best=Infinity;
+      for(let i=0;i<m;i++){ const p=ring[(i+m-1)%m], q=ring[i], r=ring[(i+1)%m], s=Math.abs((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])); if(s<best){ best=s; k=i; } }
+      ring.splice(k,1); top=insetRing(ring,d); }
+    n=ring.length; }
+  for(let dd=d; _ringSelfCrosses(top)&&dd>0.15; ){ dd*=0.6; top=insetRing(ring,dd); }   // still crossing with only 4 corners left (a short jog on a small block, Caldwell Block 2026-12-14): a shallower inset keeps the flat deck
   const tri=(a,b,c)=>{ const ny=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]); if(ny<0) pos.push(...a,...c,...b); else pos.push(...a,...b,...c); };
+  if(ring!==ringIn) for(const t of THREE.ShapeUtils.triangulateShape(ringIn.map(([x,z])=>new THREE.Vector2(x,z)),[])){
+    const [a,b,c]=t.map(k=>[ringIn[k][0],roofBaseY-0.02,ringIn[k][1]]); tri(a,b,c); }
   for(let i=0;i<n;i++){ const j=(i+1)%n;
     const a=[ring[i][0],roofBaseY,ring[i][1]], b=[ring[j][0],roofBaseY,ring[j][1]], c=[top[i][0],y1,top[i][1]], e=[top[j][0],y1,top[j][1]];
     tri(a,b,e); tri(a,e,c); }
@@ -4333,9 +4490,16 @@ function roofColor(hex){
 // ── Auto-load config ───────────────────────────────────────────────
 // Place these files in ./data/ alongside the HTML on any web server.
 // Files that 404 are silently skipped — drop zone remains available.
-const AUTOLOAD = [
-  ...CONFIG.dataFiles.autoload,
-];
+// ?only=<geojson>[,<geojson>…] — display just these building files (paths relative to index.html, or full http URLs without a query).
+// Rivers, roads and rails still load; the outer-city tiles, landmarks, yard fences and obstruction masts are switched off.
+// The files go in the main 'pastforward' layer whatever they are called; they need no customisation (plain extrusions are fine).
+const _onlyFiles=(new URLSearchParams(location.search).get('only')||'').split(',').map(x=>x.trim()).filter(Boolean);
+const _onlySet=new Set(_onlyFiles);
+const _onlyMode=new URLSearchParams(location.search).has('only');   // ?only (no value): no buildings at start — drop a .geojson on the window
+if(_onlyMode){ for(const k of ['city','landmarks','fences','obstacles']) OFF.add(k); window.pfDiag?.add('info','only: '+_onlyFiles.join(', ')); }
+const AUTOLOAD = _onlyMode
+  ? [...CONFIG.dataFiles.autoload.filter(f=>/wpg_(rivers|roads|rails)|early_creeks/.test(f)), ..._onlyFiles]
+  : [...CONFIG.dataFiles.autoload];
 const layerGroups = [];   // [{year, group, label}]
 // Road draw radius — updated when building layers load.
 // 1880 layers: sparse settlement, 1km radius.
@@ -4504,6 +4668,7 @@ function buildingColour(mat,uid,floors,areaSqM){
 // past the ridge with a flat top, so from the street it reads as a taller flat-roofed block (Main St, 1878 photos). bearing =
 // compass direction the front faces (0 = N, 90 = E); without it the wall whose outward normal is nearest the street… isn't known
 // here, so the shorter side nearest the bearing-less default (east) is used. Returns non-indexed geometry (wall mesh, hover cums).
+const _ffTops=new WeakMap();   // props.false_front object → its top (m above the building base)
 function buildFalseFront(ring,F,wallH,rise){
   const n=ring.length; if(n<3) return null;
   const o=typeof F==='object'?F:{}, b=(o.bearing??90)*Math.PI/180, wx=Math.sin(b), wz=-Math.cos(b);   // world: x east, z south
@@ -4514,11 +4679,38 @@ function buildFalseFront(ring,F,wallH,rise){
     const sc=nx*wx+nz*wz; if(sc>bs){ bs=sc; best={ax,az,bx,bz,L,nx,nz}; } }
   if(!best) return null;
   const t=o.thickM??0.15, top=wallH+Math.max(rise,0.3)+(o.extraM??0.6), y0=wallH-0.3, h=top-y0;
+  if(F&&typeof F==="object") _ffTops.set(F,top);   // signs with topM measure down from here
   const g=new THREE.BoxGeometry(best.L+0.1,h,t); g.rotateY(Math.atan2(-(best.bz-best.az),best.bx-best.ax));
   g.translate((best.ax+best.bx)/2+best.nx*t/2,y0+h/2,(best.az+best.bz)/2+best.nz*t/2);
   const cap=new THREE.BoxGeometry(best.L+0.3,0.18,t+0.25); cap.rotateY(Math.atan2(-(best.bz-best.az),best.bx-best.ax));   // a plain cornice board
   cap.translate((best.ax+best.bx)/2+best.nx*(t/2+0.05),top-0.09,(best.az+best.bz)/2+best.nz*(t/2+0.05));
   return mergeGeometries([g.toNonIndexed(),cap.toNonIndexed()],false);
+}
+// A dugout canoe lying on the ground (props.canoe: {at:[lon,lat], bearing (°, along the hull), length, beam, h, color, inner}) — a pointed-both-ends
+// log with a darker hollow on top and a flat bottom, vertex-coloured. McDermot's warehouse yard (Mike, 2026-12-03, from Hime's 1858 photo).
+function buildCanoe(P,wallCol){
+  const L=P.length??4.2, B=P.beam??0.75, H=P.h??0.42, col=P.color!=null?wallColourOverride({wall_color:P.color}):wallCol, inn=wallColourOverride({wall_color:P.inner??'#4A3A2A'});
+  const sh=(l,b)=>{const s=new THREE.Shape(); s.moveTo(0,-l/2); s.quadraticCurveTo(b*1.1,0,0,l/2); s.quadraticCurveTo(-b*1.1,0,0,-l/2); return s;};
+  const hull=new THREE.ExtrudeGeometry(sh(L,B),{depth:H,bevelEnabled:true,bevelSize:0.04,bevelThickness:0.04,bevelSegments:1,curveSegments:8}); hull.rotateX(-Math.PI/2);
+  const hol=new THREE.ShapeGeometry(sh(L*0.88,B*0.62),8); hol.rotateX(-Math.PI/2); hol.translate(0,H+0.05,0);
+  for(const g of[hull,hol]){ g.deleteAttribute('uv'); }
+  applyVertexColour(hull,col); applyVertexColour(hol,inn);
+  const g=mergeGeometries([hull,hol],false); g.rotateY(-(P.bearing??0)*Math.PI/180);   // +z → bearing 0 (north is −z)
+  const [x,y]=project(P.at[0],P.at[1]); g.translate(x,0.02,-y); return g;
+}
+// Horizontal trim bands round every wall (props.trim: [{y, h, out, color}]): y = m above the base of the wall (negative = down from the
+// top), h = height, out = how far it stands proud (m), color. A string course / cornice / balustrade rail; mitred crudely (each face
+// runs out+0.1 past its ends). Empire Hotel (Mike, 2026-12-03).
+function buildTrim(ring,list,wallH,wallCol){
+  const parts=[];
+  for(const T of list){
+    const h=T.h??0.6, out=T.out??0.4, y=(T.y<0?wallH+T.y:T.y), col=T.color!=null?wallColourOverride({wall_color:T.color}):wallCol;
+    for(const f of _landmarkFaces(ring)){
+      const ex=(f.r[0]-f.l[0])/f.len, ez=(f.r[1]-f.l[1])/f.len, L=f.len+out*2, cx=(f.l[0]+f.r[0])/2+f.nx*out/2, cz=(f.l[1]+f.r[1])/2+f.nz*out/2;
+      const g=new THREE.BoxGeometry(L,h,out); g.deleteAttribute('uv'); g.rotateY(Math.atan2(-ez,ex)); g.translate(cx,y+h/2,cz); applyVertexColour(g,col); parts.push(g);
+    }
+  }
+  return parts.length?mergeGeometries(parts,false):null;
 }
 function buildPortico(ring,P,wallH,wallCol){
   let f=null, best=0;
@@ -4920,7 +5112,7 @@ const WIN_GF_H_F = CONFIG.windows.groundFloorHeightFrac;
 // How many *complete* floors of flush-wall windows a building should get.
 // Using floors directly (e.g. via Math.round) caused a half-storey (floors
 // like 1.5/2.5/3.5) to get a full extra row of windows that ran taller than
-// the actual wall (height = floors*FLOOR_H), poking past the eave line into
+// the actual wall (height = floors*floorH(props)), poking past the eave line into
 // where the peaked roof slopes away — i.e. the "floating window" look.
 // Only fully-tall floors get ordinary windows; a near-complete fraction
 // (>=0.9) is treated as a full floor, otherwise the remainder is left for
@@ -4941,6 +5133,57 @@ function doorsOnEdge(props,e){
     out.push({t0:t-(D.w??3)/2,t1:t+(D.w??3)/2,h:D.h??3.5});
   }
   return out.length?out:null;
+}
+// Street fronts (Mike, 2026-11-16: "anything fronting a non-alley street should get windows on that side"). Street centrelines from
+// the road file, indexed before any building is built (roads themselves are built after, and date themselves from the buildings).
+// CONFIG.windows.streetFront: skipTypes = st_type values that are lanes/paths; maxM = how far straight out from a wall (m) a
+// street centreline may be for the wall to front it. No dates: a wall facing where a street runs gets its windows either way.
+const _streetGrid=new Map(), STREET_CELL=40, _sfStat={edges:0,street:0};
+window._debugStreetFront=()=>({segmentsCells:_streetGrid.size,..._sfStat});
+function indexStreetFronts(gj){
+  const SF=CONFIG.windows.streetFront; if(!SF||SF.enabled===false||!gj?.features) return;
+  _streetGrid.clear(); const skip=new Set(SF.skipTypes||[]); let n=0;
+  for(const f of gj.features){
+    const P=f.properties||{}; if(skip.has(P.st_type)) continue;
+    const g=f.geometry; if(!g) continue;
+    for(const line of g.type==='MultiLineString'?g.coordinates:g.type==='LineString'?[g.coordinates]:[]){
+      const L=line.map(q=>{ const[a,b]=project(q[0],q[1]); return[a,-b]; });
+      for(let i=0;i<L.length-1;i++){ const sg={x1:L[i][0],z1:L[i][1],x2:L[i+1][0],z2:L[i+1][1]}, len=Math.hypot(sg.x2-sg.x1,sg.z2-sg.z1); if(len<0.1) continue;
+        const k=Math.max(1,Math.ceil(len/STREET_CELL)), seen=new Set();
+        for(let j=0;j<=k;j++){ const key=Math.floor((sg.x1+(sg.x2-sg.x1)*j/k)/STREET_CELL)+','+Math.floor((sg.z1+(sg.z2-sg.z1)*j/k)/STREET_CELL);
+          if(seen.has(key)) continue; seen.add(key); let c=_streetGrid.get(key); if(!c) _streetGrid.set(key,c=[]); c.push(sg); }
+        n++; }
+    }
+  }
+  console.log(`🪟 Street fronts: ${n} street segments indexed`);
+}
+// Does this wall edge (building-local XZ, outward normal) face a street? A ray straight out from a quarter, the middle or three
+// quarters of the wall crosses a street centreline within maxM.
+function edgeFrontsStreet(e){
+  if(!_streetGrid.size) return false;
+  _sfStat.edges++;
+  const SF=CONFIG.windows.streetFront, maxD=SF.maxM??32, ox=CONFIG.scene?.buildingOffsetX??0, oz=CONFIG.scene?.buildingOffsetZ??0;
+  const cand=new Set(), cx=(e.ax+e.bx)/2+ox+e.nx*maxD/2, cz=(e.az+e.bz)/2+oz+e.nz*maxD/2, r=Math.ceil((maxD/2+e.len/2)/STREET_CELL);
+  const gx=Math.floor(cx/STREET_CELL), gz=Math.floor(cz/STREET_CELL);
+  for(let i=-r;i<=r;i++) for(let j=-r;j<=r;j++) for(const sg of _streetGrid.get((gx+i)+','+(gz+j))||[]) cand.add(sg);
+  for(const u of [0.25,0.5,0.75]){
+    const px=e.ax+(e.bx-e.ax)*u+ox, pz=e.az+(e.bz-e.az)*u+oz;
+    for(const sg of cand){   // ray p + t·n (0 < t ≤ maxD) against segment
+      const sx=sg.x2-sg.x1, sz=sg.z2-sg.z1, den=e.nx*sz-e.nz*sx; if(Math.abs(den)<1e-6) continue;
+      const qx=sg.x1-px, qz=sg.z1-pz, t=(qx*sz-qz*sx)/den, v=(qx*e.nz-qz*e.nx)/den;
+      if(t>0&&t<=maxD&&v>=0&&v<=1){ _sfStat.street++; return true; }
+    }
+  }
+  return false;
+}
+// A church tower piece: props.church_tower, or a small squarish church footprint of 2+ storeys (CONFIG.windows.church.tower).
+// Gets tower windows (one lancet per storey + a belfry) and, unless roof_type says otherwise, a pyramid spire.
+function isChurchTowerPiece(props,edges,floors){
+  if(props.church_tower!=null) return !!props.church_tower;
+  const T=CONFIG.windows.church?.tower??{}, L=edges.map(e=>e.len), Lmin=Math.min(...L.filter(l=>l>1));
+  if(!L.length||floors<(T.minFloors??3)) return false;
+  const area=edges.reduce((a,e)=>a+(e.ax*e.bz-e.bx*e.az),0);   // shoelace over the wall edges (closed ring)
+  return Math.abs(area)/2<(T.maxAreaM2??120)&&Math.max(...L)<(T.maxSideM??13)&&Math.max(...L)<2.2*Lmin;
 }
 function wallEdgesOf(outer){
   const pts=[];
@@ -5133,7 +5376,7 @@ const DORMER_EMBED  = CONFIG.dormers.embed;
 // Pushes its window glass into glassVerts and returns {wallGeom, gableGeom,
 // roofGeom} (any may be null if construction failed) for the caller to merge in.
 // Hoisted from buildCity's per-feature scope
-const PEAKED_ROOF_TYPES=new Set(['gabled','hip','pyramid','mansard','shed','gambrel','jerkinhead','sawtooth','conical','dome','bell','barrel','sod','wings']);
+const PEAKED_ROOF_TYPES=new Set(['gabled','hip','hipped','pyramid','mansard','shed','gambrel','jerkinhead','sawtooth','conical','dome','bell','barrel','sod','wings']);
 
 // All glass for one building polygon: church lancets, procedural or mask windows, half-storey dormer windows.
 // Shared by buildCity and rebuildGlassMesh so the two can't drift apart. Verts are appended to glassVerts and
@@ -5143,8 +5386,8 @@ const PEAKED_ROOF_TYPES=new Set(['gabled','hip','pyramid','mansard','shed','gamb
 function placeBuildingGlass(glassVerts,props,outer,mat,baseY,partyGrid,_featIdx,_lifeBorn,bldgCol,register){
   const glassStart=glassVerts.length;
   const dormers=[];
-  const floors=props.floors??1, isPlatform=floors<=0.2;
-  const height=isPlatform?PLATFORM_H:Math.max(floors*FLOOR_H,MIN_H);
+  const floors=props.floors??1, isPlatform=floors<=0.2, fh=floorH(props);
+  const height=isPlatform?PLATFORM_H:Math.max(floors*fh,MIN_H);
   const baseFloors=Math.max(0,Math.min(props.base_floors||0,floors-0.5));
   const fullFloorsForDormers=floorsForWindows(floors);
   const halfFloorFrac=floors-Math.floor(floors+1e-6);
@@ -5163,17 +5406,31 @@ function placeBuildingGlass(glassVerts,props,outer,mat,baseY,partyGrid,_featIdx,
   const isWall=props.no_windows||nm.endsWith(' wall')||nm.endsWith('walls');
   const noWindows=isWall||isElevator||isLumberYard||isWalkway;
   const winArch=props.window_arch?new Set(props.window_arch):null, winMull=props.window_mullions?new Set(props.window_mullions):null;
-  // No windows on outbuildings (tiny footprints, one-storey industrial sheds) —
-  // hundreds of thousands of panes nobody can see
-  const isOutbuilding=ringAreaM2(outer)<30||(mat==='wood_industrial'&&floors<=1.5);
+  // No windows on outbuildings (tiny one-storey footprints, one-storey industrial sheds) —
+  // hundreds of thousands of panes nobody can see. A small footprint of two storeys or more is a narrow shop
+  // or house (Boots & Shoes on Main, 27 m², 1878), not a shed.
+  const isOutbuilding=(ringAreaM2(outer)<30&&floors<1.75)||(mat==='wood_industrial'&&floors<=1.5);
   // Churches: one row of tall narrow (lancet) windows along each free wall
   if(!isPlatform&&isChurch&&!noWindows&&!isBridge&&floors>0.5&&CONFIG.windows.church!==false){
     const CW=CONFIG.windows.church??{}, sp=CW.spacing??4, ww=CW.width??1.0, sill=CW.sill??1.6;
     const wh=Math.max(1.5,Math.min(height*(CW.heightShare??0.6),height-sill-1.0));
-    for(const e of wallEdgesOf(outer)){
-      if(e.len<sp*0.8) continue;
+    // A tower (small, squarish church piece, 2+ storeys): one short lancet per storey on each face and a wider belfry
+    // opening in the top storey — tall slots on a small block read as an office tower (Mike, Sacred Heart, 2026-11-16).
+    const _cwE=wallEdgesOf(outer), _tw=CW.tower??{}, isTowerPiece=isChurchTowerPiece(props,_cwE,floors);
+    for(const e of _cwE){
+      if(e.len<(isTowerPiece?2:sp*0.8)) continue;
       if(partyWallFraction(partyGrid,e,_featIdx,_lifeBorn)>0.6) continue;
       const n=Math.max(1,Math.floor(e.len/sp)), wins=[];
+      if(isTowerPiece){
+        const nf=Math.max(1,Math.floor(height/fh+1e-6));
+        for(let k=0;k<nf;k++){
+          const top=k===nf-1, w=top?Math.min(e.len*0.4,(_tw.belfryW??1.6)):Math.min(e.len*0.3,ww*0.8);
+          const h=top?Math.min(fh*0.7,(_tw.belfryH??3.0)):Math.min(fh*0.5,2.2), y0=k*fh+(fh-h)*(top?0.4:0.55);
+          if(!top&&(k===0&&nf>2||(nf-1-k)%2===0)) continue;   // ground storey (the door) plain; below the belfry every other storey
+          wins.push({u0:0.5-w/2/e.len,u1:0.5+w/2/e.len,v0:y0/height,v1:(y0+h)/height});
+        }
+        if(!wins.length) continue;
+      } else
       for(let k=0;k<n;k++){ const c=(k+0.5)/n; wins.push({u0:c-ww/2/e.len,u1:c+ww/2/e.len,v0:sill/height,v1:(sill+wh)/height}); }
       const p0=glassVerts.length/18;
       placeMaskWindows(glassVerts,e.ax,e.az,e.bx,e.bz,e.nx,e.nz,height,wins,e.len);
@@ -5181,7 +5438,7 @@ function placeBuildingGlass(glassVerts,props,outer,mat,baseY,partyGrid,_featIdx,
       for(let p=p0;p<glassVerts.length/18;p++) fl.set(p,PANE_LANCET);
     }
   }
-  if(!isPlatform&&!isChurch&&!noWindows&&!isOutbuilding&&floors>0.5){
+  if(!isPlatform&&!isChurch&&!noWindows&&floors>0.5){
     // Edges with outward normals (all of them, incl. the closing edge)
     const wEdges=wallEdgesOf(outer);
     // Register in spatial index for facade face selection (Up ≠ N: XZ only)
@@ -5210,7 +5467,10 @@ function placeBuildingGlass(glassVerts,props,outer,mat,baseY,partyGrid,_featIdx,
       const{ax,az,bx,bz,nx,nz,len}=wEdges[i];
       const isPrimary=(i===primaryIdx);
       // No windows on walls that actually abut a neighbour (party walls)
-      if(partyWallFraction(partyGrid,wEdges[i],_featIdx,_lifeBorn)>0.6) continue;
+      const _sd=wEdges[i].nz>0.7?'south':wEdges[i].nz<-0.7?'north':wEdges[i].nx>0.7?'east':wEdges[i].nx<-0.7?'west':null;
+      if(!props.window_sides?.[_sd]?.force&&partyWallFraction(partyGrid,wEdges[i],_featIdx,_lifeBorn)>0.6) continue;   // window_sides[side].force: windows even where it looks like a party wall
+      const street=edgeFrontsStreet(wEdges[i]);   // a street front always gets windows, even on a shed or a narrow front
+      if(isOutbuilding&&!street) continue;
 
       // Is this edge part of the facade face? (within 60° of primary normal)
       const isFacadeFace= maskEntry && (nx*primaryNx+nz*primaryNz>0.65);
@@ -5222,8 +5482,8 @@ function placeBuildingGlass(glassVerts,props,outer,mat,baseY,partyGrid,_featIdx,
         // Per-building window props (building_history.json): window_arch / window_mullions = 0-based floors; window_sides = {south:{floors,columns}}
         const side=nz>0.7?'south':nz<-0.7?'north':nx>0.7?'east':nx<-0.7?'west':null, sr=side&&props.window_sides?.[side];
         const drs=doorsOnEdge(props,wEdges[i]);
-        const wopts=(winArch||winMull||sr||props.window_grid||drs)?{arch:winArch,mull:winMull,only:sr?new Set(sr.floors||[]):null,columns:sr?.columns,grid:!!props.window_grid,doors:drs}:null;
-        placeWindowsOnEdge(glassVerts,ax,az,bx,bz,nx,nz,height,fullFloorsForDormers,mat,isPrimary&&isNarrow,baseFloors,wopts);
+        const wopts=(winArch||winMull||sr||props.window_grid||drs||street)?{arch:winArch,mull:winMull,only:sr&&(sr.floors||sr.columns)?new Set(sr.floors||[]):null,columns:sr?.columns,span:sr?.span,gap:sr?.gap,grid:!!props.window_grid,doors:drs,street}:null;
+        placeWindowsOnEdge(glassVerts,ax,az,bx,bz,nx,nz,height,fullFloorsForDormers,mat,isPrimary&&isNarrow,baseFloors,wopts,fh);
       }
     }
 
@@ -5238,16 +5498,29 @@ function placeBuildingGlass(glassVerts,props,outer,mat,baseY,partyGrid,_featIdx,
     // (perpendicular to the ridge — already a vertical triangular wall),
     // there's no slope to punch through, so no dormer is added there.
     const ridgeEdge=wEdges.reduce((a,b)=>b.len>a.len?b:a);
-    const ridgeAx=(ridgeEdge.bx-ridgeEdge.ax)/ridgeEdge.len, ridgeAz=(ridgeEdge.bz-ridgeEdge.az)/ridgeEdge.len;
+    let ridgeAx=(ridgeEdge.bx-ridgeEdge.ax)/ridgeEdge.len, ridgeAz=(ridgeEdge.bz-ridgeEdge.az)/ridgeEdge.len;
+    if(props.ridge_bearing!=null){ const b=props.ridge_bearing*Math.PI/180; ridgeAx=Math.sin(b); ridgeAz=-Math.cos(b); }   // as the roof (buildRoofGeometry)
     const pe0=wEdges[primaryIdx];
     const primaryEdgeDirX=(pe0.bx-pe0.ax)/pe0.len, primaryEdgeDirZ=(pe0.bz-pe0.az)/pe0.len;
-    const primaryIsEave=Math.abs(primaryEdgeDirX*ridgeAx+primaryEdgeDirZ*ridgeAz)>0.65;
-    if(hasHalfFloor&&primaryIsEave&&!isBridge&&!isUpperFort&&!isWall&&!isLumberYard&&!forceFlat&&(forcePeaked||PEAKED_MATS.has(mat))&&floors>CONFIG.dormers.minFloorsForDormer&&(floors<=CONFIG.dormers.maxFloorsForDormer||roofTypeOverride==='mansard')&&areaOk){
-      const pe=wEdges[primaryIdx];
-      const pex=(pe.bx-pe.ax)/pe.len, pez=(pe.bz-pe.az)/pe.len;
-      const usableP=primaryLen-1.6;  // margin from corners
+    const isEave=e=>Math.abs((e.bx-e.ax)/e.len*ridgeAx+(e.bz-e.az)/e.len*ridgeAz)>0.65;
+    // props.dormers (Mike, 2026-11-16: "gabled running ridge E-W with 6 dormers"): that many on EACH eave — the longest wall on
+    // either side of the ridge — instead of the automatic few on the front
+    // props.dormer_sides {north:5, east:3, …} (Mike, 2026-11-19, Manitoba Club: dormers on every slope of a hip roof): that many on
+    // the longest wall facing each named side ('auto' = by spacing), whatever the ridge
+    const dSides=props.dormer_sides&&typeof props.dormer_sides==='object'?props.dormer_sides:null;
+    const sideOf=e=>e.nz>0.7?'south':e.nz<-0.7?'north':e.nx>0.7?'east':e.nx<-0.7?'west':null;
+    const dEdges=dSides
+      ?Object.keys(dSides).map(sd=>{ const e=wEdges.filter(e=>sideOf(e)===sd).reduce((a,b)=>!a||b.len>a.len?b:a,null); return e&&{...e,dCount:dSides[sd]}; }).filter(Boolean)
+      :props.dormers>0
+      ?[1,-1].map(sg=>wEdges.filter(e=>isEave(e)&&sg*(-ridgeAz*e.nx+ridgeAx*e.nz)>0.5).reduce((a,b)=>!a||b.len>a.len?b:a,null)).filter(Boolean)
+      :[pe0];
+    const primaryIsEave=dSides||props.dormers>0?dEdges.length>0:isEave(pe0);
+    if(hasHalfFloor&&primaryIsEave&&!isBridge&&!isUpperFort&&!isWall&&!isLumberYard&&!forceFlat&&(forcePeaked||PEAKED_MATS.has(mat))&&floors>CONFIG.dormers.minFloorsForDormer&&(floors<=CONFIG.dormers.maxFloorsForDormer||roofTypeOverride==='mansard'||dSides)&&areaOk){
+      for(const pe of dEdges){
+      const pex=(pe.bx-pe.ax)/pe.len, pez=(pe.bz-pe.az)/pe.len, peLen=pe.len;
+      const usableP=peLen-1.6;  // margin from corners
       if(usableP>DORMER_W){
-        const dormerCount=Math.max(1,Math.min(CONFIG.dormers.maxPerBuilding,Math.round(primaryLen/CONFIG.dormers.spacingMetres)));
+        const dormerCount=pe.dCount>0?Math.min(pe.dCount,Math.floor(usableP/(DORMER_W+0.3))):pe.dCount?Math.max(1,Math.round(peLen/CONFIG.dormers.spacingMetres)):props.dormers>0?Math.min(props.dormers,Math.floor(usableP/(DORMER_W+0.3))):Math.max(1,Math.min(CONFIG.dormers.maxPerBuilding,Math.round(peLen/CONFIG.dormers.spacingMetres)));
         // With roof overhangs the roof slopes down past the wall line, straight through a dormer that stands proud of the wall — so the front
         // face goes flush with the wall (a wall dormer rising from the eave line) and the box runs back up the slope until the main roof
         // has risen past its ridge, then disappears into it.
@@ -5258,13 +5531,14 @@ function placeBuildingGlass(glassVerts,props,outer,mat,baseY,partyGrid,_featIdx,
           dDepth=Math.min((DORMER_WALL_H+DORMER_ROOF_H)/slope+0.3,halfSpan*0.95); dFront=0.02;
         }
         for(let d=0;d<dormerCount;d++){
-          const t=((d+0.5)/dormerCount)*primaryLen;
+          const t=((d+0.5)/dormerCount)*peLen;
           const dcx=pe.ax+pex*t, dcz=pe.az+pez*t;
           // Pass bare `height` so buildDormer places verts at Y≈height (Y=0 baseline).
           // The glass lift below adds baseY once — no double-offset. The caller translates the returned geoms by baseY.
           const{wallGeom:dWG,gableGeom:dGG,roofGeom:dRG}=buildDormer(glassVerts,dcx,dcz,pex,pez,pe.nx,pe.nz,height,bldgCol,dDepth,dFront);
           dormers.push({dWG,dGG,dRG});
         }
+      }
       }
     }
   }
@@ -5437,29 +5711,31 @@ function placeMaskWindows(glassVerts, ax,az,bx,bz, nx,nz, worldHeight, maskWindo
 // only = Set of floors that get the full row, with columns = edge fractions where the other floors get single windows (null: skip them).
 const PANE_LANCET=1, PANE_ARCH=2, PANE_MULL=4, PANE_GRID=8;   // GRID: small panes, CONFIG.glass.reveal.grid [across, up] (props.window_grid)   // bits in glassVerts.flags (pane index → bits), read by makeGlassMeshes → aPaneLit.w
 function _flagPane(glassVerts,bits){ if(!bits) return; (glassVerts.flags??(glassVerts.flags=new Map())).set(glassVerts.length/18,bits); }
-function placeWindowsOnEdge(glassVerts, ax,az,bx,bz, nx,nz, height, floors, mat, isStorefront=false, startFloor=0, opts=null){
+function placeWindowsOnEdge(glassVerts, ax,az,bx,bz, nx,nz, height, floors, mat, isStorefront=false, startFloor=0, opts=null, FH=FLOOR_H){
   const edgeDx=bx-ax, edgeDz=bz-az;
   const edgeLen=Math.sqrt(edgeDx*edgeDx+edgeDz*edgeDz);
-  if(edgeLen<2.5) return;
+  const street=!!opts?.street;   // a street front: one window on a front too narrow for the usual margins
+  if(edgeLen<(street?WIN_W+0.5:2.5)) return;
   const ex=edgeDx/edgeLen, ez=edgeDz/edgeLen;   // edge direction unit vector
 
   const isCommercial=(mat==='brick'||mat==='stone');
-  const usable=edgeLen-2*WIN_MARGIN;
-  if(usable<(WIN_W+WIN_GAP)) return;
+  const MARG=street?Math.min(WIN_MARGIN,Math.max(0.25,(edgeLen-WIN_W)/2)):WIN_MARGIN;
+  const usable=edgeLen-2*MARG;
+  if(usable<(street?WIN_W:WIN_W+WIN_GAP)) return;
 
   for(let f=Math.ceil(startFloor-1e-6);f<floors;f++){   // startFloor>0: upper-storey volume
     let wW, wH, sill, n, startT;
     if(isStorefront && f===0){
       // Ground floor storefront: one wide shop window spanning nearly full width
       wW = Math.max(WIN_GF_W, edgeLen - 1.0);
-      wH = FLOOR_H * WIN_GF_H_F;
+      wH = FH * WIN_GF_H_F;
       sill = 0.4;
       n = 1;
       startT = edgeLen * 0.5;  // centre of edge
     } else {
       const isGF=(f===0&&isCommercial);
       wW=isGF?WIN_GF_W:WIN_W;
-      wH=isGF?FLOOR_H*WIN_GF_H_F:WIN_H;
+      wH=isGF?FH*WIN_GF_H_F:WIN_H;
       sill=WIN_SILL;
       const cell=wW+WIN_GAP;
       n=Math.max(1,Math.floor(usable/cell));
@@ -5467,7 +5743,7 @@ function placeWindowsOnEdge(glassVerts, ax,az,bx,bz, nx,nz, height, floors, mat,
       startT=WIN_MARGIN+(usable-totalSpan)*0.5 + (n===1 ? (usable-(wW+WIN_GAP))*0.5 + wW*0.5 : 0);
       // Simpler: recompute per-window t below
     }
-    const winBaseY=f*FLOOR_H+sill;
+    const winBaseY=f*FH+sill;
     const winTopY=winBaseY+wH;
     const inx=nx*WIN_INSET, inz=nz*WIN_INSET;
 
@@ -5483,15 +5759,19 @@ function placeWindowsOnEdge(glassVerts, ax,az,bx,bz, nx,nz, height, floors, mat,
         blx,winBaseY,blz,  brx,winTopY,brz,   blx,winTopY,blz
       );
     } else {
-      const isGF=(f===0&&isCommercial);
+      // opts.span (window_sides[side].span): each window rises through that many storeys (only every span-th floor gets a row);
+      // opts.gap: metres between windows instead of WIN_GAP (window_sides[side].gap — fewer windows along the wall)
+      const _span=Math.max(1,Math.round(opts?.span??1));
+      if(_span>1&&(f-Math.ceil(startFloor-1e-6))%_span) continue;
+      const isGF=(f===0&&isCommercial&&_span===1);
       const _wW=isGF?WIN_GF_W:WIN_W;
-      const _wH=isGF?FLOOR_H*WIN_GF_H_F:WIN_H;
-      const _sill=WIN_SILL;
-      const cell=_wW+WIN_GAP;
-      const _n=Math.max(1,Math.floor(usable/cell));
-      const totalSpan=_n*cell-WIN_GAP;
-      const _startT=WIN_MARGIN+(usable-totalSpan)*0.5;
-      const _winBaseY=f*FLOOR_H+_sill;
+      const _wH=isGF?FH*WIN_GF_H_F:Math.min(WIN_H+(_span-1)*FH,(Math.min(floors,f+_span)-f)*FH-WIN_SILL-0.3);
+      const _sill=WIN_SILL, _gap=opts?.gap??WIN_GAP;
+      const cell=_wW+_gap;
+      const _n=Math.max(1,Math.floor((usable+_gap-WIN_GAP)/cell));
+      const totalSpan=_n*cell-_gap;
+      const _startT=MARG+(usable-totalSpan)*0.5;
+      const _winBaseY=f*FH+_sill;
       const _winTopY=_winBaseY+_wH;
       const bits=(opts?.arch?.has(f)?PANE_ARCH:0)|(opts?.mull?.has(f)?PANE_MULL:0)|(opts?.grid?PANE_GRID:0);
       const ts=[];
@@ -5679,7 +5959,7 @@ function maybeBuildDeferred(){
     totalBuildings+=n;
     console.log(`[defer] ${c.decade}s: ${n} buildings, wall ${Math.round(performance.now()-_t0)} ms, build-loop CPU ${Math.round(_deferCpu)} ms in ${_deferYields} slices, loop ends at ${Math.round(_deferLoopEnd-_t0)} ms, merge/tail ${Math.round(performance.now()-_deferLoopEnd)} ms (overdue ${_deferOverdue.toFixed(1)} y)`);
     buildLayerBar(true);      // visibility for the new group — NOT a road/sidewalk/ground-cover/haze rebuild (~1 s of work per chunk, and nothing in them changes: activeCents already includes unbuilt chunks)
-    for(const{mat3,summerCol,winterCol}of seasonalMats) mat3.color.copy(_sc.a.set(summerCol).lerp(_sc.b.set(winterCol),season.snow));   // new roofs pick up the season (a forced applySeason() rewrites every road colour and re-matrixes every tree)
+    for(const{mat3,summerCol,winterCol,snowU}of seasonalMats){ if(snowU){ snowU.value=season.snow; mat3.color.set(summerCol); } else mat3.color.copy(_sc.a.set(summerCol).lerp(_sc.b.set(winterCol),season.snow)); }   // new roofs pick up the season (a forced applySeason() rewrites every road colour and re-matrixes every tree)
     if(pendingAutoFacades.length) retryPendingFacades();   // facades for buildings in this chunk
   }).catch(e=>console.error('Deferred build failed',e)).finally(()=>{_deferBusy=false;});
 }
@@ -5734,8 +6014,8 @@ async function buildCity(geojson){
     if(isPlatform&&CONFIG.docks&&FLOAT_DOCK_RE.test(props.name||'')){ collectFloatingDock(feat,props,group); continue; }   // rides the river (tickDocks)
     // base_floors: this feature is a volume starting at that storey (e.g. storeys
     // added later, with their own born/died — see data/building_history.json)
-    const baseFloors=Math.max(0,Math.min(props.base_floors||0,floors-0.5)), baseH=baseFloors*FLOOR_H;
-    const height=isPlatform?PLATFORM_H:Math.max(floors*FLOOR_H,MIN_H);
+    const fh=floorH(props), baseFloors=Math.max(0,Math.min(props.base_floors||0,floors-0.5)), baseH=baseFloors*fh;
+    const height=isPlatform?PLATFORM_H:Math.max(floors*fh,MIN_H);
     // Half-storey detection (e.g. floors=1.5/2.5/3.5…) — see floorsForWindows().
     const fullFloorsForDormers=floorsForWindows(floors);
     const halfFloorFrac=floors-Math.floor(floors+1e-6);
@@ -5916,7 +6196,7 @@ async function buildCity(geojson){
       }
       if(baseH>0) wallGeom.translate(0,baseH,0);   // upper-storey volume (base_floors) sits on the storeys below
       wallGeom=dropBottomCap(wallGeom);            // the base is never seen
-      if(props.no_windows||/ walls?$/i.test(props.name||''))   // walls: the stone on top runs along them
+      if(props.no_windows||props.gate||/ walls?$/i.test(props.name||''))   // walls and gates: the stone on top runs along them
         alignTopUV(wallGeom,outer.slice(0,-1).map(c=>{ const[sx,sy]=project(c[0],c[1]); return [sx,-sy]; }));
       const tris=wallGeom.index?wallGeom.index.count/3:wallGeom.attributes.position.count/3;
       if(tris===0){wallGeom.dispose();continue;}
@@ -5925,6 +6205,15 @@ async function buildCity(geojson){
       const bldgCol=wallColourOverride(props)??(_pr!==_featIdx?wallColourOverride(_rp)??buildingColour(_rm,_rp.uid,_rp.floors??1,_rp.area_m2)
         :buildingColour(isLumberYard?'lumber':mat,props.uid,floors,props.area_m2));
       applyVertexColour(wallGeom,bldgCol);
+      if(props.front_color&&props.front_face){   // front_color + front_face (compass/bearing, as signs' face): that one wall in its own paint (Blue Store: Main St wall blue, the rest white)
+        try{ const fc=wallColourOverride({wall_color:props.front_color,uid:props.uid});
+          const e=fc!=null&&_custEdge({ring:outer.slice(0,-1).map(c=>{const[sx,sy]=project(c[0],c[1]);return[sx,-sy];}),x:mcx,z:mcz},props.front_face);
+          if(e){ const pa=wallGeom.attributes.position, na=wallGeom.attributes.normal, ca=wallGeom.attributes.color, r=((fc>>16)&255)/255, g=((fc>>8)&255)/255, bl=(fc&255)/255;
+            const tx=(e.bx-e.ax)/e.len, tz=(e.bz-e.az)/e.len;
+            for(let k=0;k<pa.count;k++){ if(Math.abs(na.getY(k))>0.3||na.getX(k)*e.nx+na.getZ(k)*e.nz<0.9) continue;
+              const px=pa.getX(k)-e.ax, pz=pa.getZ(k)-e.az, u=px*tx+pz*tz, d=Math.abs(-px*tz+pz*tx);
+              if(d<0.06&&u>-0.06&&u<e.len+0.06) ca.setXYZ(k,r,g,bl); }
+            ca.needsUpdate=true; } }catch(err){ console.warn('front_color',err); } }
       if(isLumberYard){
         wallGeom.translate(0,buildingBaseY,0);
         lumberWallGeos.push(wallGeom);
@@ -6031,16 +6320,17 @@ async function buildCity(geojson){
         const _shedBearing=roofTypeOverride==='shed'&&props.shed_down_bearing!=null?props.shed_down_bearing
           :!roofTypeOverride&&CONFIG.building.autoShed?.materials?.includes(mat)?autoShedBearing(ALL,outer,_featIdx,_lifeBorn,_lifeDied,floors):null;   // lean-to against a bigger neighbour
         // Complex outlines (> 14 points, or roof_type 'wings'): a roof per wing; simple ones: one ridge
-        const rg=roofTypeOverride==='mansard'&&outer.length>14
+        const rg=props.roof_parts?.length?buildRoofParts(props.roof_parts,height+0.05,props.roof_pitch??0.75,CONFIG.building.roofOverhangM??0)   // hand-drawn cross gables
+          :roofTypeOverride==='mansard'&&outer.length>14
           ?buildMansardRoof(ring,height+0.05,props.roof_height??FLOOR_H*2,(props.roof_height??FLOOR_H*2)*0.45)   // complex mansard (château hotel): follows the footprint
           :roofTypeOverride==='mansard'   // Mike, 2026-11-06: a mansard's top is truly flat, not a low ridge — steep sides, flat deck
           ?buildMansardRoof(ring,height+0.05,props.roof_height??FLOOR_H,(props.roof_height??FLOOR_H)*0.35)
           :roofTypeOverride==='pyramid'?buildPyramidRoof(ring,height+0.05,props.roof_height??FLOOR_H*1.2)
           :roofTypeOverride==='barrel'?buildBarrelRoof(ring,height+0.05,props.roof_height??FLOOR_H*1.5)
           :_shedBearing!=null?buildShedRoof(ring,height+0.05,props.roof_height??FLOOR_H*(CONFIG.building.autoShed?.rise??0.4),_shedBearing)
-          :(roofTypeOverride==='wings'||outer.length>14||_skeletonWanted(ring,roofTypeOverride))
+          :(roofTypeOverride==='wings'||roofTypeOverride==='hip'||roofTypeOverride==='hipped'||(props.ridge_bearing==null&&(outer.length>14||_skeletonWanted(ring,roofTypeOverride))))   // ridge_bearing: one ridge that way, whatever the outline   // hip on a plain rectangle: the skeleton roof IS a hip
           ?(CONFIG.building.wingRoof?.solver!=='wings'&&buildSkeletonRoof(ring,height+0.05,props.roof_height??null)||buildWingRoof(ring,height+0.05,props.roof_height??null))
-          :buildRoofGeometry(ring,height+0.05,props.roof_height??null,CONFIG.building.roofOverhangM??0);
+          :buildRoofGeometry(ring,height+0.05,props.roof_height??null,CONFIG.building.roofOverhangM??0,props.ridge_bearing??null);
         if(rg){ rg.translate(0,buildingBaseY,0); wallCums[mat][wallCums[mat].length-1]+=pushRoofGables(rg,wallGeos[mat],bldgCol,buildingBaseY); rg.computeBoundingBox(); _roofRise=Math.max(_roofRise,rg.boundingBox.max.y-(buildingBaseY+height));
           if(props.roof_color){ applyVertexColour(rg,wallColourOverride({wall_color:props.roof_color,uid:props.uid})??CONFIG.palettes.named.slate); towerRoofGeos.push(rg); }   // e.g. copper
           else roofGeos[mat].push(rg);
@@ -6054,7 +6344,9 @@ async function buildCity(geojson){
         const ring=[];
         for(let j=0;j<outer.length-1;j++){const[sx,sy]=project(outer[j][0],outer[j][1]);ring.push([sx,-sy]);}
         const churchRidgeH=props.roof_height??height*0.8;   // roof_height: a lower roof (aisles)
-        const rg=buildRoofGeometry(ring,height+0.05,churchRidgeH,CONFIG.building.roofOverhangM??0);
+        const spire=roofTypeOverride==='pyramid'||(!roofTypeOverride&&isChurchTowerPiece(props,wallEdgesOf(outer),floors));   // towers: a spire, roof_height or 0.6 × the tower's wall height (≤ 25 m)
+        const rg=spire?buildPyramidRoof(ring,height+0.05,props.roof_height??Math.min(height*0.6,25))
+                      :buildRoofGeometry(ring,height+0.05,churchRidgeH,CONFIG.building.roofOverhangM??0,props.ridge_bearing??null);
         if(rg&&roofGeos[mat]){rg.translate(0,buildingBaseY,0);wallCums[mat][wallCums[mat].length-1]+=pushRoofGables(rg,wallGeos[mat],bldgCol,buildingBaseY);rg.computeBoundingBox();_roofRise=Math.max(_roofRise,rg.boundingBox.max.y-(buildingBaseY+height));
           if(props.roof_color){ applyVertexColour(rg,wallColourOverride({wall_color:props.roof_color,uid:props.uid})??CONFIG.palettes.named.slate); towerRoofGeos.push(rg); }
           else roofGeos[mat].push(rg);}
@@ -6063,9 +6355,16 @@ async function buildCity(geojson){
         const ring=[]; for(let j=0;j<outer.length-1;j++){const[sx,sy]=project(outer[j][0],outer[j][1]);ring.push([sx,-sy]);}
         const rw=buildRoseWindow(ring,props.rose_window,bldgCol); if(rw){ rw.translate(0,buildingBaseY,0); towerRoofGeos.push(rw); }
       }
+      if(props.trim?.length&&areaOk){   // trim bands (props.trim)
+        const ring=[]; for(let j=0;j<outer.length-1;j++){const[sx,sy]=project(outer[j][0],outer[j][1]);ring.push([sx,-sy]);}
+        const tg=buildTrim(ring,props.trim,height,bldgCol); if(tg){ tg.translate(0,buildingBaseY,0); towerRoofGeos.push(tg); }
+      }
+      if(props.canoe&&areaOk){   // lying dugout canoe (props.canoe)
+        const cg=buildCanoe(props.canoe,bldgCol); if(cg){ cg.translate(0,buildingBaseY,0); towerRoofGeos.push(cg); }
+      }
       if(props.portico&&areaOk){   // colonnade (building_history portico)
         const ring=[]; for(let j=0;j<outer.length-1;j++){const[sx,sy]=project(outer[j][0],outer[j][1]);ring.push([sx,-sy]);}
-        const pg=buildPortico(ring,props.portico,height,bldgCol); if(pg){ pg.translate(0,buildingBaseY,0); towerRoofGeos.push(pg); }
+        const _pgs=(Array.isArray(props.portico)?props.portico:[props.portico]).map(P=>buildPortico(ring,P,height,bldgCol)).filter(Boolean), pg=_pgs.length?mergeGeometries(_pgs,false):null; if(pg){ pg.translate(0,buildingBaseY,0); towerRoofGeos.push(pg); }
       }
 
       // ── Brick flat-roof details ──────────────────────────────────
@@ -6085,7 +6384,9 @@ async function buildCity(geojson){
         }
 
         // Tar/gravel roof cap — inset inside parapet
-        const capInset=insetRing(outerPts,pW+0.25);
+        let capInset=insetRing(outerPts,pW+0.25);
+        { const sa=r=>{ let a=0; for(let j=0,n=r.length;j<n;j++){ const p=r[j],q=r[(j+1)%n]; a+=p[0]*q[1]-q[0]*p[1]; } return a/2; }, a0=sa(outerPts), a1=sa(capInset);
+          if(Math.sign(a1)!==Math.sign(a0)||Math.abs(a1)>=Math.abs(a0)||_ringSelfCrosses(capInset)) capInset=outerPts; }   // a strip thinner than twice the inset turns inside out and spills past the walls (Manitoba Club rear, Mike 2026-11-19): cap flush instead
         const capShape=new THREE.Shape();
         capShape.moveTo(capInset[0][0],capInset[0][1]);
         for(let j=1;j<capInset.length;j++)capShape.lineTo(capInset[j][0],capInset[j][1]);
@@ -6121,6 +6422,7 @@ async function buildCity(geojson){
             const pGeom=new THREE.ExtrudeGeometry(pShape,{depth:pH,bevelEnabled:false});
             pGeom.rotateX(-Math.PI/2);
             pGeom.translate(0,buildingBaseY+height,0);
+            alignTopUV(pGeom,outerPts.map(([x,y])=>[x,-y]));   // the coping's texture follows the wall under it, not world east/north (UFG gate, Mike 2026-11-20)
             applyVertexColour(pGeom,bldgCol);
             (mat==='stone'?stoneParapetGeos:parapetGeos).push(pGeom);
           }catch(e){/* skip degenerate */}
@@ -6132,6 +6434,26 @@ async function buildCity(geojson){
       // Placed on every non-platform, non-lumber, non-railway building
       // that has a chimney definition in CONFIG.chimneys.materials.
       // Up≠N: chimneys sit at world (mcx, height, mcz) + seeded offset.
+      // props.flagpoles (Mike, 2026-11-17: Easton's, "flagpoles at each corner"): a white pole with a flag at each corner of the roof
+      // (ring vertices turning more than 60°), flagpole_m tall (default 6), flag colour flag_color (default red ensign red).
+      // flagpoles:'centre' — one pole in the middle of the roof instead (Mike, 2026-11-18: the Federal Building's tower).
+      if(props.flagpoles){
+        const ring=outer.slice(0,-1).map(q=>{const[sx,sy]=project(q[0],q[1]);return[sx,-sy];}), n=ring.length, Hp=props.flagpole_m??6, top=buildingBaseY+height;
+        if(props.flagpoles==='centre'||props.flagpoles==='center'){
+          const pole=new THREE.CylinderGeometry(0.06,0.1,Hp,6,1); pole.translate(mcx,top+Hp/2,mcz); applyVertexColour(pole,0xE4E2DA); chimneyStackGeos.push(pole);
+          const flag=new THREE.BoxGeometry(1.8,0.9,0.03); flag.translate(0.93,0,0); flag.rotateY(Math.PI/4); flag.translate(mcx,top+Hp-0.5,mcz);
+          applyVertexColour(flag,new THREE.Color(props.flag_color??'#A8231E').getHex()); chimneyStackGeos.push(flag);
+        }
+        else for(let j=0;j<n;j++){
+          const[px,pz]=ring[j],[ax,az]=ring[(j+n-1)%n],[bx,bz]=ring[(j+1)%n];
+          const t=Math.abs(Math.atan2((ax-px)*(bz-pz)-(az-pz)*(bx-px),(ax-px)*(bx-px)+(az-pz)*(bz-pz)));   // interior angle
+          if(t>2.1) continue;   // nearly straight (> ~120°): not a corner
+          const dx=mcx-px, dz=mcz-pz, dl=Math.hypot(dx,dz)||1, x=px+dx/dl*0.5, z=pz+dz/dl*0.5;
+          const pole=new THREE.CylinderGeometry(0.05,0.08,Hp,6,1); pole.translate(x,top+Hp/2,z); applyVertexColour(pole,0xE4E2DA); chimneyStackGeos.push(pole);
+          const flag=new THREE.BoxGeometry(1.5,0.9,0.03); flag.translate(0.78,0,0); flag.rotateY(-Math.atan2(dz,dx)+Math.PI); flag.translate(x,top+Hp-0.5,z);
+          applyVertexColour(flag,new THREE.Color(props.flag_color??'#A8231E').getHex()); chimneyStackGeos.push(flag);
+        }
+      }
       {
         const CHIM=CONFIG.chimneys;
         const chimDef=CHIM.materials[mat];
@@ -6141,7 +6463,8 @@ async function buildCity(geojson){
           // Volume proxy drives chimney count: large/tall buildings get more stacks
           const volProxy=Math.min(10,(floors||1)*Math.sqrt(props.area_m2||100)*0.05);
           const rawCount=chimDef.count[0]+Math.round((chimDef.count[1]-chimDef.count[0])*Math.min(1,volProxy/5));
-          const count=Math.max(1,rawCount);
+          // props.chimneys_at [[lon,lat],…]: stacks placed by hand (one each); props.chimney_w / chimney_d: a rectangular stack that size (m)
+          const _chAt=props.chimneys_at?.length?props.chimneys_at:null, count=_chAt?_chAt.length:Math.max(1,rawCount);
           // Chimney height scales slightly with floors
           const floorScale=Math.min(1,0.55+floors*0.15);
           let chimH=chimDef.height[0]+(chimDef.height[1]-chimDef.height[0])*floorScale;
@@ -6165,13 +6488,18 @@ async function buildCity(geojson){
             const offX=Math.cos(ang)*r;
             const offZ=Math.sin(ang)*r;
             let cx3=mcx+offX, cz3=mcz+offZ;
+            if(_chAt){ const[sx,sy]=project(_chAt[ci][0],_chAt[ci][1]); cx3=sx; cz3=-sy; }
             for(let k=0;k<6&&!pointInPolygon(cx3,cz3,_chRing);k++){ cx3=mcx+(cx3-mcx)*0.5; cz3=mcz+(cz3-mcz)*0.5; }   // keep the stack on the roof: pull toward the centroid until inside
+            if(!pointInPolygon(cx3,cz3,_chRing)){   // L-shapes: the centroid itself can be off the roof — use the middle of the biggest triangle of the outline
+              const tr=THREE.ShapeUtils.triangulateShape(_chRing.map(q=>new THREE.Vector2(q.x,q.z)),[]); let best=-1;
+              for(const[a,b,c]of tr){ const A=_chRing[a],B=_chRing[b],C=_chRing[c], ar=Math.abs((B.x-A.x)*(C.z-A.z)-(C.x-A.x)*(B.z-A.z));
+                if(ar>best){ best=ar; cx3=(A.x+B.x+C.x)/3; cz3=(A.z+B.z+C.z)/3; } } }
 
             // Shaft geometry (CONFIG.chimneys.brick): stovepipe only on tiny huts; houses/shops get a rectangular brick stack with a cap
             // (long side along the building's longest wall); big works and large multi-storey buildings a round tapering brick tube.
             let stackH=chimH, cGeom;
             const B=CHIM.brick, bArea=_chArea;
-            const style=!B?'pipe':(mat==='log'||bArea<B.pipeMaxArea)?'pipe'
+            const style=!B?'pipe':props.chimney_w?'rect':(mat==='log'||bArea<B.pipeMaxArea)?'pipe'
               :((sType==='dark'&&bArea>=B.tubeMinAreaDark)||(floors>=B.tubeMinFloors&&bArea>=B.tubeMinArea))?'tube':'rect';
             if(style==='pipe'){
               cGeom=new THREE.CylinderGeometry(chimRT,chimRB,chimH,8,1);
@@ -6193,7 +6521,7 @@ async function buildCity(geojson){
                   _chimAng=0; let bestL=0;
                   for(let q=0;q<outer.length-1;q++){ const[ax,ay]=project(outer[q][0],outer[q][1]),[bx,by]=project(outer[q+1][0],outer[q+1][1]); const L=Math.hypot(bx-ax,by-ay); if(L>bestL){bestL=L;_chimAng=Math.atan2(-(by-ay),bx-ax);} }
                 }
-                const w=Math.min(B.rectMaxW,B.rectW0+Math.sqrt(bArea)*B.rectWPerSqrtArea), d=w*B.rectAspect;
+                const w=props.chimney_w??Math.min(B.rectMaxW,B.rectW0+Math.sqrt(bArea)*B.rectWPerSqrtArea), d=props.chimney_d??w*B.rectAspect;
                 stackH=chimH+B.rectExtraH;
                 const shaft=new THREE.BoxGeometry(w,stackH,d); shaft.translate(0,stackH/2,0);
                 const cap=new THREE.BoxGeometry(w+0.16,0.14,d+0.16); cap.translate(0,stackH-0.07,0);
@@ -6239,6 +6567,7 @@ async function buildCity(geojson){
       ?computeBuildInfo(props,mat,floors,_fArea,_minY,_maxY,height)
       :{born:parseDateFrac(props.born,NO_BORN),died:parseDateFrac(props.died,NO_DIED),build:NO_BUILD};
     _bi.idx=addBuildingRow(_bi.born,_bi.died,_bi.build,glassVerts.length>_glassOuterStart0?1:0,stripesOf(props),roofOf(ALL,paintRoot(ALL,_featIdx)));
+    { const _lk=props.pf_uid??props.uid??props.id; if(_lk!=null){ const _k=String(_lk); let _a=_uidRows.get(_k); if(!_a) _uidRows.set(_k,_a=[]); _a.push(_bi.idx); } }
     // Tile key for everything this feature added (see mergeByTile)
     {
       let _tx=0,_tz=0,_tn=0;
@@ -6261,7 +6590,7 @@ async function buildCity(geojson){
     for(let _gp=_glassOuterStart0/18;_gp<glassVerts.length/18;_gp++) glassIdx.push(_bi.idx);   // one per pane
     // Scaffolding/framing + fire records (see updateConstructionMeshes / tickFires)
     if(_fOuter&&_bi.build[2]!==0) constructionRecords.push({group,born:_bi.born,dur:Math.abs(_bi.build[2]),framed:_bi.build[2]<0,
-      baseY:_minY,wallTop:_minY+height,topY:_maxY,outer:_fOuter,floors,mat});   // edges computed only if it's ever under construction
+      baseY:_minY,wallTop:_minY+height,topY:_maxY,outer:_fOuter,floors,mat,fh:floorH(props)});   // edges computed only if it's ever under construction
     if(_fOuter&&_bi.build[3]<0){
       const _e=wallEdgesOf(_fOuter); let _cx=0,_cz=0; for(const e of _e){_cx+=e.ax;_cz+=e.az;}
       fireRecords.push({group,died:_bi.died,dur:-_bi.build[3],x:_cx/_e.length,z:_cz/_e.length,baseY:_minY,topY:_maxY,radius:Math.sqrt(_fArea)/2,name:props.name});
@@ -6338,6 +6667,29 @@ async function buildCity(geojson){
     for(let k=0;k<n*18;k++){cols[k*3]=r;cols[k*3+1]=g;cols[k*3+2]=b;}
     geom.setAttribute('color',new THREE.BufferAttribute(cols,3));
     return geom;
+  }
+
+  // A picket fence as one vertical card (texture: pickets, rails and gaps — picketCardTexture), cut every stepM along the
+  // ground; uv u in metres ÷ the texture's repeatM, so the pickets keep their size. Shadows: none (it would need its own depth
+  // material for the gaps; these are 1 m fences).
+  function buildPicketCard(x1,z1,x2,z2,col){
+    const C=CONFIG.fences.card, dx=x2-x1, dz=z2-z1, len=Math.hypot(dx,dz); if(len<0.3) return null;
+    const n=Math.max(1,Math.ceil(len/C.stepM)), nx=-dz/len, nz=dx/len;
+    const pos=[], nor=[], uv=[], c=new THREE.Color(col);
+    for(let i=0;i<n;i++){
+      const a=i/n, b=(i+1)/n, xa=x1+dx*a, za=z1+dz*a, xb=x1+dx*b, zb=z1+dz*b, ya=sampleTerrainY(xa,za)-0.05, yb=sampleTerrainY(xb,zb)-0.05;
+      const ua=len*a/C.repeatM, ub=len*b/C.repeatM, H=C.height+0.05;
+      pos.push(xa,ya,za, xb,yb,zb, xb,yb+H,zb,  xa,ya,za, xb,yb+H,zb, xa,ya+H,za);
+      uv.push(ua,0, ub,0, ub,1,  ua,0, ub,1, ua,1);
+      for(let k=0;k<6;k++) nor.push(nx,0,nz);
+    }
+    const g=new THREE.BufferGeometry(), cols=new Float32Array(pos.length);
+    for(let k=0;k<cols.length;k+=3){ cols[k]=c.r; cols[k+1]=c.g; cols[k+2]=c.b; }
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+    g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    g.setAttribute('color',new THREE.BufferAttribute(cols,3));
+    return g;
   }
 
   function buildFenceSegmentGeos(x1,z1,x2,z2,fMat,fMatRaw,fHeight,fCol,fo=null){
@@ -6432,6 +6784,7 @@ async function buildCity(geojson){
   }
 
   const fenceGeos=[], fenceKeys=[];   // fenceKeys: tile key per geo (mergeByTile)
+  const cardFenceGeos=[], cardFenceKeys=[];   // fence_style 'card' (lot-line fences: CONFIG.fences.card)
   const creekRibbonVerts=[];  // Brown's Creek layer-tied ribbon (flat, terrain-sampled)
   const creekRibbonLife=[];   // [born, died, startIndex] per creek feature — its lifespan
   for(const feat of features){
@@ -6466,6 +6819,18 @@ async function buildCity(geojson){
         }
       }
       continue;  // skip fence geometry
+    }
+    if(feat.properties.fence_style==='card'){   // lot-line picket fences (tools/lot_fences_1880.py): one cut-out card per stretch
+      const _cb=parseYearOrSentinel(feat.properties.born,NO_BORN), _cd=parseYearOrSentinel(feat.properties.died,NO_DIED);
+      const col=picketColour(feat.properties.uid);
+      for(const line of (feat.geometry.type==='MultiLineString'?feat.geometry.coordinates:[feat.geometry.coordinates])){
+        const pts=line.map(c=>{const[sx,sy]=project(c[0],c[1]);return[sx,-sy];});
+        for(let i=0;i<pts.length-1;i++){
+          const g=buildPicketCard(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],col); if(!g) continue;
+          tagLifespan(g,_cb,_cd); cardFenceGeos.push(g); cardFenceKeys.push(tileKeyOf((pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2));
+        }
+      }
+      continue;
     }
     const fMatRaw=feat.properties.material||'';
     const fMat=MATS[fMatRaw]?fMatRaw:'unknown';
@@ -6512,6 +6877,16 @@ async function buildCity(geojson){
       detailTiles.push({mesh:fMesh,x:x+group.position.x,z:z+group.position.z});
     }
     console.log(`Fences: ${nFence} geos`);
+  }
+  if(cardFenceGeos.length>0&&!OFF.has('fences')){
+    const cMat=tagMaterialForLifespan(new THREE.MeshLambertMaterial({map:picketCardTexture(),vertexColors:true,alphaTest:0.5,side:THREE.DoubleSide}));
+    const n=cardFenceGeos.length;
+    for(const{geom,x,z}of mergeByTile(cardFenceGeos,cardFenceKeys)){
+      releaseAfterUpload(geom);
+      const m=new THREE.Mesh(geom,cMat); m.name='fences';
+      group.add(m); detailTiles.push({mesh:m,x:x+group.position.x,z:z+group.position.z});
+    }
+    console.log(`Lot-line fences: ${n} cards`);
   }
   // ── Brown's Creek ribbon (layer-tied) ────────────────────────────────────
   if(creekRibbonVerts.length>0){
@@ -6582,9 +6957,9 @@ async function buildCity(geojson){
       setProgress(74,`Merging roofs: ${MATS[mat].label}…`);await tick();
       const summerCol=roofColor(MATS[mat].color);
       const rMat=new THREE.MeshPhongMaterial({color:summerCol,shininess:5,specular:CONFIG.building.roofSpecular,side:THREE.DoubleSide});
-      tagMaterialForLifespan(rMat,0,true); roofPeakShader(rMat,(mat==='iron'||mat==='wood_industrial')?2:-1);
+      tagMaterialForLifespan(rMat,0,true); roofPeakShader(rMat,(mat==='iron'||mat==='wood_industrial')?2:-1); roofSunContrast(rMat);
       (wallMatsAll.roofpeak??=[]).push(rMat); if(_wallBumpTex.roofpeak) _putBump(rMat,'roofpeak',_wallBumpTex.roofpeak);
-      if(!SNOW_SKIP.has(mat)) seasonalMats.push({mat3:rMat,summerCol,winterCol:CONFIG.building.roofCap.tarPaperWinterColor});
+      if(!SNOW_SKIP.has(mat)) seasonalMats.push({mat3:rMat,summerCol,winterCol:CONFIG.building.roofCap.tarPaperWinterColor,snowU:withRoofSnow(rMat,CONFIG.building.roofCap.tarPaperWinterColor)});
       const rDepth=makeLifespanDepthMaterial(true);
       for(const{geom}of mergeByTile(roofGeos[mat],roofKeys[mat])){
         releaseAfterUpload(geom);
@@ -6754,10 +7129,10 @@ function makeGlassMeshes(group, glassVerts, glassIdx){
       idx.fill(glassIdx[p],k*4,k*4+4);
       {   // per-pane night state: hashed on the pane centre's cell + storey; ground floor always lit
         const mx=(glassVerts[o]+glassVerts[o+6])/2, mz=(glassVerts[o+2]+glassVerts[o+8])/2, rel=glassVerts[o+1]-lowY.get(glassIdx[p]);
-        const fl=Math.floor(rel/FLOOR_H), cx0=Math.floor(mx/cellM), cz0=Math.floor(mz/cellM);
+        const fl=Math.floor(rel/FLOOR_H_MIN), cx0=Math.floor(mx/cellM), cz0=Math.floor(mz/cellM);
         const fr=v=>v-Math.floor(v);
         const h1=fr(Math.sin(cx0*12.9898+cz0*78.233+fl*37.719)*43758.5453), h2=fr(Math.sin(cx0*39.346+cz0*11.135+fl*83.155)*24634.6345);
-        const gnd=rel<FLOOR_H*0.8?255:0;
+        const gnd=rel<FLOOR_H_MIN*0.8?255:0;
         for(let c=0;c<4;c++) lit.set([Math.round(h1*255),Math.round(h2*255),gnd,glassVerts.flags?.get(p)??0],k*16+c*4);
       }
       const q=k*4; ind.set([q,q+1,q+2,q,q+2,q+3],k*6);
@@ -8613,7 +8988,7 @@ async function autoPlaceFacade(tex,match,filename,imgAspect=null,sharedMatIn=nul
   const{feat,props}=match;
   const floors=props.floors??1;
   const isPlatform=floors<=0.2;
-  const wallH=isPlatform?PLATFORM_H:Math.max(floors*FLOOR_H,MIN_H);
+  const wallH=isPlatform?PLATFORM_H:Math.max(floors*floorH(props),MIN_H);
   const hasPara=(props.material==='brick'||props.material==='stone')&&!isPlatform&&wallH>MIN_H+0.5?props.material:false;
   const hasPeak=PEAKED_MATS.has(props.material??'unknown')&&!isPlatform&&floors>0.2&&floors<=2.5;
   const polygons=feat.geometry.type==='MultiPolygon'?feat.geometry.coordinates:[feat.geometry.coordinates];
@@ -8738,7 +9113,7 @@ async function placeFacadeOnBuilding(info,worldNormal){
   const feat=info.feat;
   const floors=info.floors??1;
   const isPlatform=floors<=0.2;
-  const wallH=isPlatform?PLATFORM_H:Math.max(floors*FLOOR_H,MIN_H);
+  const wallH=isPlatform?PLATFORM_H:Math.max(floors*floorH(info.feat?.properties??info),MIN_H);
   const hasPara=(info.material==='brick'||info.material==='stone')&&!isPlatform&&wallH>MIN_H+0.5?info.material:false;
   const hasPeak=PEAKED_MATS.has(info.material??'unknown')&&!isPlatform&&floors>0.2&&floors<=2.5;
   const polygons=feat.geometry.type==='MultiPolygon'?feat.geometry.coordinates:[feat.geometry.coordinates];
@@ -8868,7 +9243,12 @@ const ISSUE_ROOFS=['flat','gabled','hipped','mansard','gambrel','shed','dome','o
 const pfIssueLog=(()=>{ try{ return JSON.parse(localStorage.getItem('pfIssues')||'[]'); }catch(e){ return []; } })();
 const _saveIssues=()=>{ try{ localStorage.setItem('pfIssues',JSON.stringify(pfIssueLog)); }catch(e){} };
 window.pfIssueLog=pfIssueLog;
-window.pfIssues=()=>{ const s=JSON.stringify(pfIssueLog,null,1); navigator.clipboard?.writeText(s).then(()=>console.log(`📋 ${pfIssueLog.length} issue(s) copied`),()=>{}); console.log(s); return pfIssueLog.length; };
+window.pfIssues=()=>{
+  const s=JSON.stringify(pfIssueLog,null,1), ok=()=>console.log(`📋 ${pfIssueLog.length} issue(s) copied`);
+  const legacy=()=>{ try{ const t=document.createElement('textarea'); t.value=s; t.style.cssText='position:fixed;opacity:0'; document.body.appendChild(t); t.select(); const r=document.execCommand('copy'); t.remove(); r?ok():console.log('(could not copy — select the JSON below)'); }catch(e){ console.log('(could not copy — select the JSON below)'); } };   // plain-http pages have no navigator.clipboard
+  if(navigator.clipboard?.writeText) navigator.clipboard.writeText(s).then(ok,legacy); else legacy();
+  console.log(s); return pfIssueLog;   // the array itself: the console shows it expandable (each record: building + issue + note)
+};
 window.pfIssuesClear=()=>{ pfIssueLog.length=0; _saveIssues(); console.log('Issue list cleared'); };
 function _issueBuilding(info){
   const p=info.feat?.properties||{}, [lon,lat]=info.cx!=null?unproject(info.cx,info.cz):[null,null], r6=v=>v==null?null:+v.toFixed(6);
@@ -8898,18 +9278,25 @@ function openIssueMenu(info,px,py){
   el.style.left=Math.max(8,Math.min(px+12,innerWidth-el.offsetWidth-8))+'px'; el.style.top=Math.max(8,Math.min(py-20,innerHeight-el.offsetHeight-8))+'px';
   const col=el.querySelector('#issue-colour'), note=el.querySelector('#issue-note'), fl=el.querySelector('#issue-floors'), roof=el.querySelector('#issue-roof');
   for(const k of ['keydown','keyup']) el.addEventListener(k,e=>{ if(e.code!=='Escape') e.stopPropagation(); });   // typing a note doesn't fly the camera
-  const flash=(btn,msg)=>{ const t=btn.textContent; btn.textContent=msg; btn.style.borderColor='#d04040'; setTimeout(()=>{ if(btn.isConnected){ btn.textContent=t; btn.style.borderColor=''; } },1600); };
+  // The hint stays on the armed button until the next click (Mike, 2026-11-18: it used to revert after 1.6 s)
+  const flash=(btn,msg)=>{ btn.dataset.label??=btn.textContent; btn.textContent=msg; };
   // Mike's first batch (2026-11-02): colour picks left at the default and bare height / roof / geometry reports can't be
   // acted on — so the picker starts at the building's own colour and must change, height asks for floors, roof for a
   // type, and geometry / hero / other need a note. The first click on those opens the field, the second logs it.
   const field={colour:col, height:fl, roof};
+  // The option waiting for its second click stays lit (Mike, 2026-11-16: after typing a note / floors / picking a colour,
+  // which button was it?) — one at a time.
+  // Armed = a solid orange button with dark text (Mike, 2026-11-18: the dark-brown fill with an orange edge was too subtle)
+  const arm=btn=>{ for(const o of el.querySelectorAll('button[data-k]')){ const on=o===btn; o.style.background=on?'#E8901C':'#2a1e0e';
+    o.style.color=on?'#1a1008':'#E8D8B0'; o.style.borderColor=on?'#FFC060':'#6a4a20'; o.style.fontWeight=on?'700':'';
+    if(!on&&o.dataset.label!=null){ o.textContent=o.dataset.label; delete o.dataset.label; } } };
   el.addEventListener('click',e=>{
     const k=e.target.dataset?.k; if(!k) return;
     const f=field[k];
-    if(f&&f.style.display==='none'){ f.style.display='block'; f.focus(); e.target.textContent+=' — set it, then click again'; return; }
-    if(k==='colour'&&col.value.toLowerCase()===cur.toLowerCase()){ flash(e.target,'Pick a different colour first'); return; }
-    if(k==='height'&&!(+fl.value>0)){ flash(e.target,'Enter the floors first'); return; }
-    if(['geometry','hero','other'].includes(k)&&!note.value.trim()){ note.focus(); flash(e.target,'Add a note saying what\'s wrong'); return; }
+    if(f&&f.style.display==='none'){ f.style.display='block'; f.focus(); arm(e.target); flash(e.target,e.target.textContent+' — set it, then click again'); return; }
+    if(k==='colour'&&col.value.toLowerCase()===cur.toLowerCase()){ arm(e.target); flash(e.target,'Pick a different colour first'); return; }
+    if(k==='height'&&!(+fl.value>0)){ arm(e.target); flash(e.target,'Enter the floors first'); return; }
+    if(['geometry','hero','other'].includes(k)&&!note.value.trim()){ arm(e.target); note.focus(); flash(e.target,'Add a note saying what\'s wrong'); return; }
     const rec={issue:k, date:d.toISOString().slice(0,10), year:+yearFrac(d).toFixed(2), building:b};
     if(k==='colour'){ rec.colour=col.value; rec.was=cur; }
     if(k==='height') rec.floors=+fl.value;
@@ -8926,8 +9313,54 @@ window.addEventListener('pointermove',e=>{ _lastPointer={x:e.clientX,y:e.clientY
 window.addEventListener('pointerdown',e=>{ if(_issueMenu&&!_issueMenu.contains(e.target)) closeIssueMenu(); },{capture:true});
 function issueMenuAtPointer(){
   if(fpsMode) return;
-  const info=firstVisibleHitInfo(); if(!info){ showToast('No building under the pointer'); setTimeout(()=>showToast(null),1200); return; }
+  const info=firstVisibleHitInfo();
+  if(!info){   // empty ground (Mike, 2026-11-16): "there should be something here by now"
+    const g=_groundUnderPointer(); if(g){ openGroundIssueMenu(g,_lastPointer.x,_lastPointer.y); return; }
+    showToast('No building or ground under the pointer'); setTimeout(()=>showToast(null),1200); return;
+  }
   openIssueMenu(info,_lastPointer.x,_lastPointer.y);
+}
+// The terrain point under the pointer: march the hover ray until it drops below the ground, then bisect. null if it never does.
+function _groundUnderPointer(){
+  raycaster.setFromCamera(mouseNDC,camera);
+  const o=raycaster.ray.origin, dv=raycaster.ray.direction, below=t=>o.y+dv.y*t<sampleTerrainY(o.x+dv.x*t,o.z+dv.z*t);
+  if(below(0)) return null;
+  let a=0, b=1;
+  for(;b<30000&&!below(b);b=b*1.06+1) a=b;
+  if(b>=30000) return null;
+  for(let i=0;i<24;i++){ const m=(a+b)/2; if(below(m)) b=m; else a=m; }
+  return {x:o.x+dv.x*b, z:o.z+dv.z*b};
+}
+const GROUND_ISSUES=[
+  ['missing_building','Something should be here by now'],
+  ['should_be_empty','Something here shouldn\'t be (yard, lot, street)'],
+];
+function openGroundIssueMenu(g,px,py){
+  closeIssueMenu();
+  const d=currentViewDate, el=document.createElement('div'); _issueMenu=el;
+  const [lon,lat]=unproject(g.x-(CONFIG.scene?.buildingOffsetX??0),g.z-(CONFIG.scene?.buildingOffsetZ??0)), r6=v=>+v.toFixed(6);
+  el.style.cssText='position:fixed;z-index:60;background:rgba(20,18,16,.95);color:#eee;font:13px/1.4 system-ui,sans-serif;padding:8px;border-radius:6px;'
+    +'border:1px solid #6a4a20;max-width:300px;box-shadow:0 4px 16px rgba(0,0,0,.5)';
+  const inp='width:100%;box-sizing:border-box;margin-top:4px;background:#111;color:#eee;border:1px solid #6a4a20;border-radius:4px;padding:3px 6px';
+  el.innerHTML=`<div style="font-weight:600;margin-bottom:2px">Empty ground</div>`
+    +`<div style="opacity:.7;font-size:11px;margin-bottom:6px">${r6(lat)}, ${r6(lon)} · seen ${d.getFullYear()}</div>`
+    +GROUND_ISSUES.map(([k,l])=>`<button data-k="${k}" style="display:block;width:100%;text-align:left;margin:2px 0;background:#2a1e0e;color:#E8D8B0;border:1px solid #6a4a20;border-radius:4px;padding:3px 8px;cursor:pointer">${l}</button>`).join('')
+    +`<input id="issue-floors" type="number" min="0.5" step="0.5" placeholder="floors (optional)" style="${inp}">`
+    +`<input id="issue-note" placeholder="what / since when (optional)" style="${inp}">`
+    +`<div style="opacity:.6;font-size:11px;margin-top:4px">${pfIssueLog.length} logged · pfIssues() in the console · Esc closes</div>`;
+  document.body.appendChild(el);
+  el.style.left=Math.max(8,Math.min(px+12,innerWidth-el.offsetWidth-8))+'px'; el.style.top=Math.max(8,Math.min(py-20,innerHeight-el.offsetHeight-8))+'px';
+  const note=el.querySelector('#issue-note'), fl=el.querySelector('#issue-floors');
+  for(const k of ['keydown','keyup']) el.addEventListener(k,e=>{ if(e.code!=='Escape') e.stopPropagation(); });
+  el.addEventListener('click',e=>{
+    const k=e.target.dataset?.k; if(!k) return;
+    const rec={issue:k, date:d.toISOString().slice(0,10), year:+yearFrac(d).toFixed(2), building:{layer:'ground', lon:r6(lon), lat:r6(lat)}};
+    if(+fl.value>0) rec.floors=+fl.value;
+    if(note.value.trim()) rec.note=note.value.trim();
+    pfIssueLog.push(rec); _saveIssues(); console.log('🏚 Issue logged:',rec);
+    showToast(`Logged: ${GROUND_ISSUES.find(x=>x[0]===k)[1]} (${pfIssueLog.length})`); setTimeout(()=>showToast(null),1600);
+    closeIssueMenu();
+  });
 }
 renderer.domElement.addEventListener('click',e=>{ if(e.altKey) issueMenuAtPointer(); });
 
@@ -8943,6 +9376,7 @@ function queryBuilding(faceIndex,mesh){
 // one — would answer the hover query.
 function buildingAliveNow(props){
   if(!props) return true;
+  if(_liveHidden.size&&_liveHidden.has(String(props.pf_uid??props.uid??props.id))) return false;   // being edited live in Planimetro
   const y=buildingYearUniform.value;
   const b=parseYearOrSentinel(props.born,NO_BORN), d=parseYearOrSentinel(props.died,NO_DIED);
   return y>=b && y<d;
@@ -8951,10 +9385,23 @@ function buildingAliveNow(props){
 // T: jump to the building under the cursor. The camera lands on the line from the building to where it is now (so you arrive from
 // the side you were looking from), set back and up in proportion to the building's size, and looks at its 3D centre.
 function flyToHoveredBuilding(){
-  const info=firstVisibleHitInfo(); if(!info||info.cx==null) return;
+  const info=firstVisibleHitInfo();
+  if(!info||info.cx==null){   // empty ground: fly to the point under the cursor (low oblique view)
+    raycaster.setFromCamera(mouseNDC,camera);
+    const rd=raycaster.ray.direction, ro=raycaster.ray.origin; if(rd.y>=-1e-4) return;
+    let gy=0, t=0, px=0, pz=0;
+    for(let k=0;k<3;k++){ t=(gy-ro.y)/rd.y; px=ro.x+rd.x*t; pz=ro.z+rd.z*t; gy=sampleTerrainY(px,pz)||0; }
+    const centre=new THREE.Vector3(px,gy,pz);
+    let dx=camera.position.x-px, dz=camera.position.z-pz; const dl=Math.hypot(dx,dz);
+    if(dl<1){ dx=0; dz=1; } else { dx/=dl; dz/=dl; }
+    const back=60, up=30;
+    camera.position.set(px+dx*back, gy+up, pz+dz*back);
+    orbit.target.copy(centre); camera.up.set(0,1,0); orbit.update(); clampOrbitAltitude();
+    return;
+  }
   const offX=CONFIG.scene?.buildingOffsetX??0, offZ=CONFIG.scene?.buildingOffsetZ??0;
   const cx=info.cx+offX, cz=info.cz+offZ, base=sampleTerrainY(cx,cz);
-  const h=Math.max(MIN_H,(info.floors??1)*FLOOR_H), r=Math.sqrt(Math.max(info.area_m2??100,25))/2;
+  const h=Math.max(MIN_H,(info.floors??1)*floorH(info.feat?.properties??info)), r=Math.sqrt(Math.max(info.area_m2??100,25))/2;
   const centre=new THREE.Vector3(cx,base+h/2,cz);
   let dx=camera.position.x-cx, dz=camera.position.z-cz; const dl=Math.hypot(dx,dz);
   if(dl<1){ dx=0; dz=1; } else { dx/=dl; dz/=dl; }
@@ -9028,9 +9475,15 @@ function stepDiedReview(d){
 // ?review=mcp1880 (tools/review_mcp1880.py; Mike, 2026-11-09): the same stepper over McPhillips 1880 buildings missing from the
 // drawn data, drawn buildings that took an 1880 building's date, and drawn buildings never really seen — each item carries its
 // own meaning for Y / N (it.yes / it.no); marks in localStorage 'pfMcpReview'.
+// ?review=1880 (tools/review_1880_all.py; Mike, 2026-11-12): every building standing on 15 Aug 1880, one by one — Y dates ok,
+// N needs fixing, which asks for a note (it.ask_note: the right dates, an addition, a source); marks in 'pf1880Review'.
+// Nearby (button or \, every mode; Mike, 2026-11-13): ] goes to the unmarked item nearest the middle of the view (where the
+// screen centre meets the ground; looking at the sky, the orbit target or the walker) instead of the next in the list, so flying somewhere and pressing ] reviews that spot; [ retraces. The panel has a
+// fixed size so the buttons stay put whatever the text.
 const REVIEW_MODES={lots:{file:'review_lots_streets.json',key:'pfLotReview',title:'Lot / street review'},
-                    mcp1880:{file:'review_mcp1880.json',key:'pfMcpReview',title:'McPhillips 1880 review'}};
-const lotReview={items:null,i:-1,lines:[],el:null,mode:null,key:'pfLotReview',marks:{}};
+                    mcp1880:{file:'review_mcp1880.json',key:'pfMcpReview',title:'McPhillips 1880 review'},
+                    '1880':{file:'review_1880_all.json',key:'pf1880Review',title:'1880 review'}};
+const lotReview={items:null,i:-1,lines:[],el:null,mode:null,key:'pfLotReview',marks:{},near:false,hist:[]};
 window.pfLotReview=()=>{ const out=Object.entries(lotReview.marks).map(([uid,m])=>({uid,...m})), s=JSON.stringify(out,null,1);
   navigator.clipboard?.writeText(s).then(()=>console.log(`📋 ${out.length} mark(s) copied`),()=>{}); console.log(s); return out.length; };
 window.pfLotReviewClear=()=>{ for(const k in lotReview.marks) delete lotReview.marks[k]; try{ localStorage.setItem(lotReview.key,'{}'); }catch(e){} };
@@ -9038,27 +9491,52 @@ window.pfMcpReview=()=>window.pfLotReview();
 async function initLotReview(){
   const mode=new URLSearchParams(location.search).get('review'), M=REVIEW_MODES[mode]; if(!M) return;
   lotReview.mode=mode; lotReview.key=M.key;
+  try{ lotReview.near=localStorage.getItem(M.key+'Near')==='1'; }catch(e){}
   try{ lotReview.marks=JSON.parse(localStorage.getItem(M.key)||'{}'); }catch(e){ lotReview.marks={}; }
   try{
     const r=await fetch('./data/'+M.file+DATA_V); if(!r.ok) return;
     lotReview.items=(await r.json()).items;
   }catch(e){ console.warn('Lot/street review list:',e); return; }
   const el=document.createElement('div'); el.id='review-panel';
-  el.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:40;max-width:min(600px,calc(100vw - 32px));'
+  el.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:40;width:min(600px,calc(100vw - 32px));box-sizing:border-box;'
     +'background:rgba(20,18,16,.88);color:#eee;font:13px/1.45 system-ui,sans-serif;padding:8px 12px;border-radius:6px;white-space:pre-line';
   const done=lotReview.items.filter(it=>lotReview.marks[it.uid]).length, bs='margin:6px 4px 0 0;background:#2a1e0e;color:#E8D8B0;border:1px solid #6a4a20;border-radius:4px;padding:4px 10px;cursor:pointer';
-  el.innerHTML=`<div></div><div>${[['prev','◀'],['yes','Died'],['no','Keep'],['next','▶'],['copy','Copy marks']].map(([k,l])=>`<button data-k="${k}" style="${bs}">${l}</button>`).join('')}</div>`;
-  lotReview.el=el.firstChild; lotReview.btns=el.querySelectorAll('button');
+  el.innerHTML=`<div style="height:10.2em;overflow-y:auto"></div><div style="white-space:nowrap;overflow-x:auto">${[['prev','◀'],['yes','Died'],['no','Keep'],['next','▶'],['near','Nearby'],['copy','Copy marks']].map(([k,l])=>`<button data-k="${k}" style="${bs};min-width:${k==='yes'||k==='no'?'9.5em':k==='near'?'7.5em':'0'}">${l}</button>`).join('')}</div>`;
+  lotReview.el=el.firstChild; lotReview.btns=el.querySelectorAll('button'); _lotNearBtn();
   lotReview.el.textContent=`${M.title}: ${lotReview.items.length} items (${done} marked) — ] next, [ previous (Shift: ×10) · Y / N as the buttons say · Copy marks (or pfLotReview()) copies`;
   el.addEventListener('click',e=>{ const k=e.target.dataset?.k; if(!k) return;   // touch: the same as ] [ Y N
-    if(k==='prev') stepLotReview(-1); else if(k==='next') stepLotReview(1);
+    if(k==='prev') stepLotReview(-1); else if(k==='next') stepLotReview(1); else if(k==='near') toggleLotNear();
     else if(k==='copy'){ showToast(`${window.pfLotReview()} mark(s) copied`); setTimeout(()=>showToast(null),1400); } else markLotReview(k); });
   document.body.appendChild(el);
 }
+function _lotNearBtn(){ const b=lotReview.btns?.[4]; if(!b) return; b.textContent=lotReview.near?'Nearby: on':'Nearby: off'; b.style.background=lotReview.near?'#5a3e14':'#2a1e0e'; }
+function toggleLotNear(){
+  const R=lotReview; R.near=!R.near; R.hist=[];
+  try{ localStorage.setItem(R.key+'Near',R.near?'1':'0'); }catch(e){}
+  _lotNearBtn(); showToast(R.near?'Nearby on: ] goes to the nearest unmarked item':'Nearby off: ] follows the list'); setTimeout(()=>showToast(null),1400);
+}
+function _viewCentreGround(){   // where the middle of the screen meets the ground (marching the view ray over the terrain); null at the sky
+  const o=camera.position, d=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
+  for(let t=1,step=2;t<4000;t+=step,step=Math.min(20,step*1.05)){
+    const x=o.x+d.x*t, z=o.z+d.z*t; if(o.y+d.y*t<=sampleTerrainY(x,z)) return {x,z};
+  }
+  return null;
+}
+function _lotNearest(){   // the unmarked item nearest the middle of the view (not the one showing)
+  const R=lotReview, f=_viewCentreGround()??(fpsMode?camera.position:orbit.target), fx=f.x-(CONFIG.scene?.buildingOffsetX??0), fz=f.z-(CONFIG.scene?.buildingOffsetZ??0);
+  let best=-1, bd=Infinity;
+  R.items.forEach((it,j)=>{ if(j===R.i||R.marks[it.uid]) return; const d=(it.cx-fx)**2+(it.cz-fz)**2; if(d<bd){ bd=d; best=j; } });
+  return best;
+}
 function stepLotReview(d){
   const R=lotReview, n=R.items?.length; if(!n) return;
-  let i=R.i<0?(d>0?0:n-1):((R.i+d)%n+n)%n;
-  if(d===1) for(let k=0;k<n&&R.marks[R.items[i].uid];k++) i=(i+1)%n;   // ] skips ones already marked
+  let i;
+  if(R.near&&d===1){ i=_lotNearest(); if(i<0) return; if(R.i>=0) R.hist.push(R.i); }
+  else if(R.near&&d===-1&&R.hist.length) i=R.hist.pop();
+  else {
+    i=R.i<0?(d>0?0:n-1):((R.i+d)%n+n)%n;
+    if(d===1) for(let k=0;k<n&&R.marks[R.items[i].uid];k++) i=(i+1)%n;   // ] skips ones already marked
+  }
   R.i=i; const it=R.items[i];
   for(const l of R.lines){ scene.remove(l); l.geometry.dispose(); l.material.dispose(); }
   R.lines=[_reviewOutline(it.geo,0xffee44),...(it.by_geo?[_reviewOutline(it.by_geo,0xff3030)]:[])];
@@ -9066,7 +9544,7 @@ function stepLotReview(d){
   const born=parseInt(it.born)||TIMELINE_MIN_YEAR, died=it.died?parseInt(it.died):null;
   let y=it.view_year??(it.kind==='lot'?TIMELINE_MAX_YEAR:Math.max(born+1,it.by_year||born+1));
   if(it.view_year==null&&died&&y>=died) y=died-1;
-  setCurrentViewDate(new Date(Math.max(TIMELINE_MIN_YEAR,Math.min(TIMELINE_MAX_YEAR,y)),6,1),'day');
+  setCurrentViewDate(it.view_date?new Date(it.view_date+'T12:00'):new Date(Math.max(TIMELINE_MIN_YEAR,Math.min(TIMELINE_MAX_YEAR,y)),6,1),'day');
   if(!fpsMode){
     const offX=CONFIG.scene?.buildingOffsetX??0, offZ=CONFIG.scene?.buildingOffsetZ??0, cx=it.cx+offX, cz=it.cz+offZ, base=sampleTerrainY(cx,cz);
     let dx=camera.position.x-cx, dz=camera.position.z-cz; const dl=Math.hypot(dx,dz);
@@ -9080,18 +9558,21 @@ function stepLotReview(d){
 function showLotReviewItem(){
   const R=lotReview, it=R.items[R.i], m=R.marks[it.uid], done=R.items.filter(x=>R.marks[x.uid]).length;
   const yes=it.yes??'died', no=it.no??'keep', what={lot:'on a parking lot',street:'in a street',missing:'1880 building not drawn (yellow)',
-    match:'drawn building (yellow) dated from an 1880 one (red)',never:'drawn building never really seen'}[it.kind]??it.kind;
+    match:'drawn building (yellow) dated from an 1880 one (red)',never:'drawn building never really seen',
+    y1880:`standing in 1880 (yellow${it.by_geo?'; red: 1880 pieces drawn through it':''})${it.hand?'':' · placeholder dates'}`}[it.kind]??it.kind;
   if(R.btns){ R.btns[1].textContent=yes[0].toUpperCase()+yes.slice(1); R.btns[2].textContent=no[0].toUpperCase()+no.slice(1); }
   R.el.textContent=`${R.i+1}/${R.items.length} · ${what} · ${done} marked${m?` · THIS ONE: ${m.verdict.toUpperCase()}`:''}\n`
     +`${it.name||it.uid.slice(0,8)} — born ${it.born}${it.died?`, died ${it.died}`:''} · ${it.floors??'?'} fl ${it.material||''} (${String(it.file).replace('pastforward_2026_','').replace('.geojson','')})\n`
     +`${it.by}${it.kind==='street'?(it.by_year?`, from ${it.by_year}`:', from the start'):''}${it.cover!=null?` · covers ${Math.round(it.cover*100)}% of it`:''}\n`
-    +`Y ${yes} · N ${no} · ] next unmarked · [ back`;
+    +`Y ${yes} · N ${no} · ] ${R.near?'nearest unmarked':'next unmarked'} · [ back · \\ nearby`;
 }
 function markLotReview(verdict){
   const R=lotReview; if(!R.items||R.i<0) return;
   const it=R.items[R.i];
   const word=verdict==='yes'?(it.yes??'died'):(it.no??'keep');   // lots: died / keep; mcp1880: per item
-  R.marks[it.uid]={verdict:word,kind:it.kind,by:it.by,...(it.uids?{uids:it.uids,ids:it.ids}:{}),...(it.mcp_uid?{mcp_uid:it.mcp_uid}:{}),seen:currentViewDate.toISOString().slice(0,10)};
+  let note=null;
+  if(it.ask_note===verdict){ note=prompt(`${it.name||it.uid.slice(0,8)} — what's right? (dates, additions, source)`,R.marks[it.uid]?.note||''); if(note===null) return; }
+  R.marks[it.uid]={verdict:word,kind:it.kind,by:it.by,...(note?{note}:{}),...(it.uids?{uids:it.uids,ids:it.ids}:{}),...(it.mcp_uid?{mcp_uid:it.mcp_uid}:{}),seen:currentViewDate.toISOString().slice(0,10)};
   try{ localStorage.setItem(R.key,JSON.stringify(R.marks)); }catch(e){}
   showToast(`${word}: ${it.name||it.uid.slice(0,8)}`); setTimeout(()=>showToast(null),900);
   stepLotReview(1);
@@ -9105,6 +9586,20 @@ function firstVisibleHitInfo(){
   }
   return _nearerCity(Infinity);
 }
+window._debugHoverCost=(lon,lat,alt=120,back=250,nx=0,ny=-0.2)=>{   // time the per-frame hover pick from a camera south of (lon,lat)
+  const[sx,sy]=project(lon,lat), tx=sx, tz=-sy, ty=sampleTerrainY(tx,tz);
+  camera.position.set(tx,ty+alt,tz+back); camera.lookAt(tx,ty,tz); camera.updateMatrixWorld(); mouseNDC.set(nx,ny);
+  raycaster.setFromCamera(mouseNDC,camera);
+  let t=performance.now(); const hits=raycaster.intersectObjects(buildingMeshes); const tRay=performance.now()-t;
+  t=performance.now(); let q=0; for(const h of hits){ q++; const info=queryBuilding(h.faceIndex,h.object); if(info&&buildingAliveNow(info.feat?.properties)) break; } const tQ=performance.now()-t;
+  t=performance.now(); const lm=landmarkPickAt(raycaster.ray,Infinity); const tLm=performance.now()-t;
+  t=performance.now(); const ci=cityTiles.index?cityPickAt(raycaster.ray,Infinity):null; const tCity=performance.now()-t;
+  let tris=0, hitMeshes=0; const sph=new THREE.Sphere();
+  for(const m of buildingMeshes){ if(!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); sph.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld);
+    if(raycaster.ray.intersectsSphere(sph)){ hitMeshes++; tris+=(m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count)/3; } }
+  const big=buildingMeshes.map(m=>[m.name,(m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count)/3|0]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  return {meshes:buildingMeshes.length,sphereHit:hitMeshes,trisTested:tris|0,hits:hits.length,queried:q,ms:{ray:+tRay.toFixed(1),query:+tQ.toFixed(1),landmark:+tLm.toFixed(1),city:+tCity.toFixed(1)},big};
+};
 function _nearerCity(maxD){   // a city-tile or landmark building nearer than maxD along the hover ray
   const lm=landmarkPickAt(raycaster.ray,maxD);
   return (cityTiles.index&&cityPickAt(raycaster.ray,lm?lm.dist:maxD))||lm;
@@ -9112,13 +9607,13 @@ function _nearerCity(maxD){   // a city-tile or landmark building nearer than ma
 // Yellow footprint outline of the building being reported, so it's unambiguous
 // which one the hover info belongs to. Cached by uid — only rebuilt when the
 // reported building changes, not every frame.
-let _hoverHL=null, _hoverHLKey=null;
+let _hoverHL=null, _hoverHLKey=null, _hoverHLMat=null;
 function bldgKey(feat){ const p=feat&&feat.properties; return p?(p.uid||p.pf_uid||p.id||null):null; }
 function setHoverHighlight(feat){
   const key=bldgKey(feat);
   if(key===_hoverHLKey) return;
   _hoverHLKey=key;
-  if(_hoverHL){scene.remove(_hoverHL);_hoverHL.geometry.dispose();_hoverHL.material.dispose();_hoverHL=null;}
+  if(_hoverHL){scene.remove(_hoverHL);_hoverHL.geometry.dispose();_hoverHL=null;}   // (material shared: disposing it dropped the shader program, and every new outline recompiled it — a 1–2 s freeze per building hovered)
   if(!feat||!(feat.geometry||feat.ringXZ)) return;
   const seg=[];
   if(feat.ringXZ){   // city-tile building: world x, z already
@@ -9134,9 +9629,23 @@ function setHoverHighlight(feat){
   }
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(seg,3));
-  _hoverHL=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0xffee44,depthTest:false,transparent:true}));
+  _hoverHL=new THREE.LineSegments(geo,_hoverHLMat||(_hoverHLMat=new THREE.LineBasicMaterial({color:0xffee44,depthTest:false,transparent:true})));
   _hoverHL.renderOrder=999;
   scene.add(_hoverHL);
+}
+// Hover pick: a raycast through every building mesh the ray's sphere test lets in (~150k triangles downtown, 40–110 ms on the
+// laptop) — every frame it made drags over buildings stutter (Mike, 2026-11-18). Not while a mouse button is held (orbit/pan),
+// at most every hoverMinMs, and only when the pointer or the camera has moved.
+let _hoverBtn=0, _hoverT=0, _hoverSig='';
+window.addEventListener('pointerdown',e=>{ _hoverBtn=e.buttons; },{capture:true,passive:true});
+window.addEventListener('pointerup',e=>{ _hoverBtn=e.buttons; _hoverT=0; },{capture:true,passive:true});
+window.addEventListener('blur',()=>{ _hoverBtn=0; });
+function _throttledHover(){
+  if(_hoverBtn) return;
+  const now=performance.now(); if(now-_hoverT<(CONFIG.hoverMinMs??120)) return;
+  const c=camera.position, sig=`${mouseNDC.x.toFixed(4)},${mouseNDC.y.toFixed(4)},${c.x.toFixed(1)},${c.y.toFixed(1)},${c.z.toFixed(1)}`;
+  if(sig===_hoverSig) return;
+  _hoverSig=sig; _hoverT=now; updateHover();
 }
 function updateHover(){
   const info=firstVisibleHitInfo();
@@ -9309,6 +9818,18 @@ function applyCameraFromURL(){
     document.getElementById('pointer-lock-hint').style.display='block';
   }
   return true;
+}
+
+// ?review=… starts with the timeline paused; ?review=1880 (Mike, 2026-11-13) opens on 15 Aug 1880 over Portage & Main, unless the
+// URL sets the camera or date
+function reviewStartView(camURL,dateURL){
+  const mode=new URLSearchParams(location.search).get('review'); if(!mode) return;
+  timelineMode='paused'; updateTimelineButtons();   // any review: the date holds still (each item sets its own)
+  if(mode!=='1880') return;
+  if(!dateURL) setCurrentViewDate(new Date(1880,7,15),'day');
+  if(camURL) return;
+  const[sx,sy]=project(_slon,_slat), x=sx+(CONFIG.scene?.buildingOffsetX??0), z=-sy+(CONFIG.scene?.buildingOffsetZ??0), base=sampleTerrainY(x,z);
+  camera.position.set(x+90,base+110,z+130); orbit.target.set(x,base+4,z); camera.up.set(0,1,0); orbit.update();
 }
 
 // ── Date/time via URL query params ───────────────────────────────────
@@ -9734,6 +10255,9 @@ window.addEventListener('keydown',e=>{
     camera.up.set(0,1,0);
     orbit.update();
   }
+  if((e.code==='Slash'&&e.shiftKey||e.key==='?')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('input,textarea,[contenteditable]')){
+    const ch=document.getElementById('controls-hint'); if(ch) ch.style.display=(ch.style.display==='none')?'':'none';
+  }
   if(e.code==='KeyT'&&!fpsMode&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('input,textarea,[contenteditable]'))flyToHoveredBuilding();
   if(e.code==='KeyL'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('input,textarea,[contenteditable]'))setStreetLabels(!streetLabels.on);
   if((e.code==='BracketRight'||e.code==='BracketLeft')&&diedReview.items&&!e.target.closest?.('input,textarea,[contenteditable]'))
@@ -9742,6 +10266,7 @@ window.addEventListener('keydown',e=>{
     if(e.code==='BracketRight'||e.code==='BracketLeft') stepLotReview((e.code==='BracketRight'?1:-1)*(e.shiftKey?10:1));
     if(e.code==='KeyY'&&!e.ctrlKey&&!e.metaKey) markLotReview('yes');
     if(e.code==='KeyN'&&!e.ctrlKey&&!e.metaKey) markLotReview('no');
+    if(e.code==='Backslash') toggleLotNear();
   }
   if(e.code==='KeyR'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('input,textarea,[contenteditable]'))issueMenuAtPointer();
   if(e.code==='Escape')closeIssueMenu();
@@ -12473,8 +12998,8 @@ function collectSignSite(props,outer,mcx,mcz,baseY,height,floors){
   _signSeen.add(uid);
   const ox=CONFIG.scene?.buildingOffsetX??0, oz=CONFIG.scene?.buildingOffsetZ??0, ring=[];
   for(let j=0;j<outer.length-1&&j<48;j++){ const[sx,sy]=project(outer[j][0],outer[j][1]); ring.push([sx+ox,-sy+oz]); }
-  const rec={uid,x:mcx+ox,z:mcz+oz,ring,baseY,h:height,floors,area,ground,win,named,hash:simpleHash(uid),edge:undefined,
-    born:parseYearOrSentinel(props.born,NO_BORN),died:parseYearOrSentinel(props.died,NO_DIED)};
+  const rec={uid,x:mcx+ox,z:mcz+oz,ring,baseY,h:height,floors,fh:floorH(props),area,ground,win,named,hash:simpleHash(uid),edge:undefined,
+    born:parseDateFrac(props.born,NO_BORN),died:parseDateFrac(props.died,NO_DIED)};
   _signRecs.push(rec);
   const k=Math.floor(rec.x/SIGN_CELL)+','+Math.floor(rec.z/SIGN_CELL); let c=_signGrid.get(k); if(!c) _signGrid.set(k,c=[]); c.push(rec);
 }
@@ -12569,7 +13094,7 @@ function tickSigns(){
     if(rec.ground){ const def=_signPick(rec,yf,false,'g'); if(def) put(rec,e,0.5,rec.baseY+Math.min(S.doorHeightM,rec.h*0.75),def,S.wallHeightM*(def.s==='wall'?1:1.15),'g'); }
     const F=Math.floor(rec.floors);
     if(rec.win&&F>=2){ const k=1+rec.hash%S.windowMax;
-      for(let w=0;w<k;w++){ const def=_signPick(rec,yf,true,'w'+w); if(!def) continue; const f=1+((rec.hash>>(3+w*2))&0xff)%(F-1), y=rec.baseY+f*FLOOR_H+1.25;
+      for(let w=0;w<k;w++){ const def=_signPick(rec,yf,true,'w'+w); if(!def) continue; const f=1+((rec.hash>>(3+w*2))&0xff)%(F-1), y=rec.baseY+f*rec.fh+1.25;
         if(y+S.windowHeightM<rec.baseY+rec.h) put(rec,e,0.2+0.6*(w+0.5)/k,y,def,S.windowHeightM,'w'+w); } }
     if(n>=S.max) break;
   }
@@ -12578,7 +13103,7 @@ function tickSigns(){
 }
 // ── Hand-placed signs (props.signs, from building_history). Every kind takes face:'N'|'E'|'S'|'W'|bearing|'street', from, to, and
 // end:'N'|'E'|'S'|'W' (x is measured from the end of the wall nearest that side; default the wall's first vertex).
-//   wall_ad: t, y:[lo,hi] (fraction of wall height), x:[lo,hi] (fraction along the wall), bg (css or null = letters straight on the wall), ink, font
+//   wall_ad: t, y:[lo,hi] (fraction of wall height) or topM:[lo,hi] (m down from the false front's top, or the wall top), x:[lo,hi] (fraction along the wall), bg (css or null = letters straight on the wall), ink, font
 //   awning:  x:[lo,hi], z (m above the base where it meets the wall, default 3.1), depth (m out, 1.8), drop (m, 0.7), valance (m, 0.3),
 //            color (canvas, '#EFEBDF'), stripe (css or null), stripes (count across, 0 = from the width); only in CONFIG.signs.awningMonths
 //   cutout:  shape ('boot'|'horse'|'hand'|'watch'; w defaults to h × the shape's proportions), mount 'out' (sticks out from the wall on an iron bracket) | 'roof' (stands on the roof,
@@ -12591,12 +13116,17 @@ function _collectCustomSigns(props,outer,mcx,mcz,baseY,height){
   const uid=String(props.uid||props.pf_uid||props.id||''); if(_custSeen.has(uid)) return; _custSeen.add(uid);
   const ox=CONFIG.scene?.buildingOffsetX??0, oz=CONFIG.scene?.buildingOffsetZ??0, ring=[];
   for(let j=0;j<outer.length-1;j++){ const[sx,sy]=project(outer[j][0],outer[j][1]); ring.push([sx+ox,-sy+oz]); }
-  const rec={uid,x:mcx+ox,z:mcz+oz,ring,baseY,h:height,born:parseYearOrSentinel(props.born,NO_BORN),died:parseYearOrSentinel(props.died,NO_DIED)};
+  const rec={uid,x:mcx+ox,z:mcz+oz,ring,baseY,h:height,fh:floorH(props),ff:props.false_front?(props.false_front.thickM??0.15):0,ffObj:props.false_front||null,born:parseDateFrac(props.born,NO_BORN),died:parseDateFrac(props.died,NO_DIED)};   // exact dates: a whole-year born showed signs and awnings up to a year before the building was finished
   for(const d of props.signs) if(d&&(d.kind==='wall_ad'&&d.t||d.kind==='awning'||d.kind==='cutout'&&_CUT_SHAPES[d.shape])) _custSigns.push({rec,d,from:_isoYearFrac(d.from,NO_BORN),to:_isoYearFrac(d.to,NO_DIED),mesh:null});
 }
 function _custEdge(rec,face){
   if(face==='street'||!face) return rec.edge!==undefined?rec.edge:_signEdge(rec);
-  const b={N:0,E:90,S:180,W:270}[face]??+face, wx=Math.sin(b*Math.PI/180), wz=-Math.cos(b*Math.PI/180), R=rec.ring; let best=null, bs=-2;
+  const b={N:0,E:90,S:180,W:270}[face]??+face, wx=Math.sin(b*Math.PI/180), wz=-Math.cos(b*Math.PI/180), R0=rec.ring; let best=null, bs=-2;
+  // merge runs of consecutive edges heading the same way (within 3°) into one wall: a stair-stepped OSM outline is still one long wall (Lindsay Building: a 26 m wall of 3 m edges)
+  const R=[]; { const n=R0.length, dir=i=>{ const a=R0[i], c=R0[(i+1)%n]; return Math.atan2(c[0]-a[0],c[1]-a[1]); };
+    const same=(i,j)=>{ let d=Math.abs(dir(i)-dir(j))%(2*Math.PI); return Math.min(d,2*Math.PI-d)<0.052; };
+    let st=0; for(let i=0;i<n;i++) if(!same((i+n-1)%n,i)){ st=i; break; }
+    for(let k=0;k<n;){ let j=k; while(k+1<n&&same((st+k)%n,(st+k+1)%n)) k++; R.push(R0[(st+j)%n]); k++; } }
   for(let i=0;i<R.length;i++){ const a=R[i], c=R[(i+1)%R.length], L=Math.hypot(c[0]-a[0],c[1]-a[1]); if(L<2.5) continue;
     let nx=-(c[1]-a[1])/L, nz=(c[0]-a[0])/L; if(nx*(a[0]-rec.x)+nz*(a[1]-rec.z)<0){ nx=-nx; nz=-nz; }
     const sc=nx*wx+nz*wz+Math.min(L,30)*0.002; if(sc>bs){ bs=sc; best={ax:a[0],az:a[1],bx:c[0],bz:c[1],nx,nz,len:L}; } }
@@ -12610,15 +13140,21 @@ function _custMake(cs){
   const {rec,d}=cs, e0=_custEdge(rec,d.face); if(!e0) return null; const e=_custEnd(e0,d);
   if(d.kind==='awning') return _custAwning(rec,d,e);
   if(d.kind==='cutout') return _custCutout(rec,d,e);
-  const x0=d.x?.[0]??0.04, x1=d.x?.[1]??0.96, y0=d.y?.[0]??0.72, y1=d.y?.[1]??0.88, Wm=e.len*(x1-x0), Hm=rec.h*(y1-y0);
+  const x0=d.x?.[0]??0.04, x1=d.x?.[1]??0.96;
+  let y0=d.y?.[0]??0.72, y1=d.y?.[1]??0.88;
+  if(d.topM){ const top=(rec.ffObj&&_ffTops.get(rec.ffObj))||rec.h; y0=(top-d.topM[0])/rec.h; y1=(top-d.topM[1])/rec.h; }   // metres down from the false front's top (or the wall top)
+  const Wm=e.len*(x1-x0), Hm=rec.h*(y1-y0);
   const W=2048, H=Math.max(48,Math.min(1024,Math.round(W*Hm/Wm))), cv=document.createElement('canvas'); cv.width=W; cv.height=H; const ctx=cv.getContext('2d');
   if(d.bg){ ctx.fillStyle=d.bg; ctx.fillRect(0,0,W,H); }
-  ctx.textAlign='center'; ctx.textBaseline='middle'; let px=Math.round(H*0.78);
-  for(;px>10;px-=2){ ctx.font=`bold ${px}px ${d.font||'Georgia, serif'}`; if(ctx.measureText(d.t).width<=W*0.94) break; }
-  ctx.fillStyle=d.ink||'#1E1A16'; if('letterSpacing' in ctx) ctx.letterSpacing=Math.round(px*0.06)+'px'; ctx.fillText(d.t,W/2,H/2+px*0.04);
+  const L=String(d.t).split('\n'), nl=L.length;   // several lines: t with \n between them
+  ctx.textAlign='center'; ctx.textBaseline='middle'; let px=Math.round(H*0.78/nl);
+  for(;px>10;px-=2){ ctx.font=`bold ${px}px ${d.font||'Georgia, serif'}`; if(Math.max(...L.map(l=>ctx.measureText(l).width))<=W*0.94) break; }
+  ctx.fillStyle=d.ink||'#1E1A16'; if('letterSpacing' in ctx) ctx.letterSpacing=Math.round(px*0.06)+'px';
+  L.forEach((l,k)=>ctx.fillText(l,W/2,H/2+(k-(nl-1)/2)*px*1.15+px*0.04));
   const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
   const m=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshLambertMaterial({map:tex,transparent:!d.bg,alphaTest:d.bg?0:0.3,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
-  const u=(x0+x1)/2; m.position.set(e.ax+(e.bx-e.ax)*u+e.nx*0.06,rec.baseY+rec.h*(y0+y1)/2,e.az+(e.bz-e.az)*u+e.nz*0.06);
+  const OH=(CONFIG.building?.roofOverhangM??0)+0.08, u=(x0+x1)/2, out=0.06+(rec.ff&&y1*rec.h>rec.h-0.3?rec.ff:(!rec.ff&&y0*rec.h>=rec.h-0.6?OH:0));   // a board standing on the roof clears the eave overhang   // up on a false front: on its face, not inside it
+  m.position.set(e.ax+(e.bx-e.ax)*u+e.nx*out,rec.baseY+rec.h*(y0+y1)/2,e.az+(e.bz-e.az)*u+e.nz*out);
   m.rotation.y=Math.atan2(e.nx,e.nz); m.receiveShadow=true; m.name='sign:'+d.t; scene.add(m); return m;
 }
 // Awning: a sloped canvas from the wall out to `depth`, falling `drop`, with a scalloped valance hanging from the front edge and two cheeks.
@@ -12665,10 +13201,10 @@ function _custCutout(rec,d,e){
   const mat=new THREE.MeshLambertMaterial({map:tex,side:THREE.DoubleSide,alphaTest:0.5}), m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
   m.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:tex,alphaTest:0.5});
   const mount=d.mount||'out', tx=(e.bx-e.ax)/e.len, tz=(e.bz-e.az)/e.len, u=d.xm!=null?d.xm/e.len:(d.x??0.5);
-  const wx=e.ax+tx*e.len*u, wz=e.az+tz*e.len*u, yb=rec.baseY+(d.z==='roof'||(d.z==null&&mount==='roof')?rec.h:(d.z??FLOOR_H*1.15));
+  const wx=e.ax+tx*e.len*u, wz=e.az+tz*e.len*u, yb=rec.baseY+(d.z==='roof'||(d.z==null&&mount==='roof')?rec.h:(d.z??rec.fh*1.15));
   let fx, fz;   // world direction of the shape's front (canvas +x)
   if(mount==='out'){ m.position.set(wx+e.nx*(0.35+w/2),yb+h/2,wz+e.nz*(0.35+w/2)); fx=e.nx; fz=e.nz; }
-  else { const o=mount==='roof'?-(d.back??0.4):0.07; m.position.set(wx+e.nx*o,yb+h/2,wz+e.nz*o); fx=tx; fz=tz; }
+  else { const o=mount==='roof'?(d.back!=null?-d.back:(rec.ff?-0.4:(CONFIG.building?.roofOverhangM??0)+0.08)):0.07; m.position.set(wx+e.nx*o,yb+h/2,wz+e.nz*o); fx=tx; fz=tz; }
   if(d.facing&&d.facing!=='out'){ const b={N:0,E:90,S:180,W:270}[d.facing]??+d.facing, gx=Math.sin(b*Math.PI/180), gz=-Math.cos(b*Math.PI/180);
     if(fx*gx+fz*gz<0){ fx=-fx; fz=-fz; } }
   m.rotation.y=Math.atan2(-fz,fx);   // plane +x → (fx, fz)
@@ -12682,9 +13218,11 @@ function _custCutout(rec,d,e){
 function _tickCustomSigns(yf){
   if(!_custSigns.length) return; const cam=camera.position, R=CONFIG.signs.customRadiusM??600, AM=CONFIG.signs.awningMonths||[1,12];
   const mo=Math.floor((yf-Math.floor(yf))*12)+1, awn=mo>=AM[0]&&mo<=AM[1];
+  const t0=performance.now();   // build new ones within a ~10 ms budget per frame (all at once froze 1–4 s when many came into range)
   for(const cs of _custSigns){ const on=yf>=cs.from&&yf<cs.to&&yf>=cs.rec.born&&yf<cs.rec.died&&(cs.d.kind!=='awning'||awn)&&Math.hypot(cs.rec.x-cam.x,cs.rec.z-cam.z)<R;
-    if(on&&!cs.mesh) cs.mesh=_custMake(cs); if(cs.mesh) cs.mesh.visible=on; }
+    if(on&&!cs.mesh&&performance.now()-t0<10) cs.mesh=_custMake(cs); if(cs.mesh) cs.mesh.visible=on; }
 }
+window._debugCust=(force)=>_custSigns.map(c=>{ let err=null; if(force&&!c.mesh){ try{ c.mesh=_custMake(c); }catch(e){ err=String(e&&e.stack||e).slice(0,200); } } return ({err,uid:c.rec.uid.slice(0,8),k:c.d.kind,t:c.d.t||c.d.shape,h:+c.rec.h.toFixed(1),ff:!!c.rec.ffObj,top:c.rec.ffObj?_ffTops.get(c.rec.ffObj):null,made:!!c.mesh,vis:c.mesh?c.mesh.visible:null,pos:c.mesh?[c.mesh.position.x|0,+c.mesh.position.y.toFixed(1),c.mesh.position.z|0]:null,from:c.from,to:c.to,born:c.rec.born,died:c.rec.died}); });
 window._debugSigns=()=>({records:_signRecs.length,shown:_sigS.shown,slotsUsed:_sigA.slots.length,slotsTotal:_sigA.n,sample:_signRecs.slice(0,3).map(r=>({uid:r.uid,x:r.x|0,z:r.z|0,ground:r.ground,win:r.win,floors:r.floors}))});
 
 function collectSoundSite(props,x,z){
@@ -13340,23 +13878,35 @@ function tickMosquitoes(dt){
 // sagging wires between consecutive poles. Era: telegraph on Main St from
 // 1871, poles on the major streets from 1882 (telephone exchange 1881,
 // electric light 1882–83), every street from 1900.
-let poleSet=null;   // {poles:InstancedMesh, wires:LineSegments, cx, cz, key}
+let poleSet=null, _poleMat=null, _wireMat=null;   // {poles:InstancedMesh, wires:LineSegments, cx, cz, key}
 function _inOtherRoad(x,z,name,pad){   // is (x,z) on the roadway of a street other than `name`?
   const gx=Math.floor(x/RSEG_CELL), gz=Math.floor(z/RSEG_CELL);
   for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++) for(const q of _roadSegGrid.get((gx+i)+','+(gz+j))||[]){
     if(q.name===name) continue; const dx=q.x2-q.x1, dz=q.z2-q.z1, L2=dx*dx+dz*dz||1, t=Math.max(0,Math.min(1,((x-q.x1)*dx+(z-q.z1)*dz)/L2));
     if(Math.hypot(x-q.x1-dx*t,z-q.z1-dz*t)<q.w/2+pad) return true; }
   return false; }
-function _poleGeo(arms){
-  const U=CONFIG.utilityPoles, parts=[];
-  const pole=new THREE.CylinderGeometry(0.1,0.14,U.height,6); pole.translate(0,U.height/2,0); parts.push(pole);
-  for(let a=0;a<arms;a++){ const arm=new THREE.BoxGeometry(0.1,0.1,U.armLength); arm.translate(0,U.height-0.4-a*0.7,0); parts.push(arm); }
+let _poleBGrid=null, _poleBN=-1;
+function _inBuildingAt(x,z,yr){   // is (x,z) inside a building standing at year yr? (rings for big footprints, a footprint-sized circle for small ones)
+  let n=0; for(const cs of buildingCentroids.values()) n+=cs.length;
+  if(!_poleBGrid||n!==_poleBN){ _poleBN=n; _poleBGrid=new Map();
+    for(const cs of buildingCentroids.values()) for(const c of cs){ const k=Math.floor(c.cx/40)+','+Math.floor(c.cz/40); let l=_poleBGrid.get(k); if(!l) _poleBGrid.set(k,l=[]); l.push(c); } }
+  const gx=Math.floor(x/40), gz=Math.floor(z/40);
+  for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++) for(const c of _poleBGrid.get((gx+i)+','+(gz+j))||[]){
+    if(yr<c.born||yr>=c.died) continue;
+    if(c.ring){ if(pointInPolygon(x,z,c.ring)) return true; }
+    else if(Math.hypot(x-c.cx,z-c.cz)<Math.sqrt((c.area||60)/Math.PI)*1.1+0.3) return true; }
+  return false; }
+function _poleGeo(arms,tall){   // tall = CONFIG.utilityPoles.mainStreet: a high pole carrying many cross-bars from armFromM up to the top
+  const U=CONFIG.utilityPoles, parts=[], H=tall?tall.height:U.height;
+  const pole=new THREE.CylinderGeometry(0.1,tall?0.17:0.14,H,6); pole.translate(0,H/2,0); parts.push(pole);
+  for(let a=0;a<arms;a++){ const arm=new THREE.BoxGeometry(U.armLength,0.1,0.1); arm.translate(0,tall?H-0.4-a*_poleStep(tall):U.height-0.4-a*0.7,0); parts.push(arm); }
   return mergeGeometries(parts,false);
 }
+const _poleStep=T=>(T.height-0.4-T.armFromM)/Math.max(1,T.arms-1);
 window._debugPoles=()=>poleSet?{poles:poleSet.poles?.count??0,wireSegs:(poleSet.wires?.geometry.attributes.position.count??0)/2,fps:fpsMode}:{fps:fpsMode};
 function _clearPoles(){
   if(!poleSet) return;
-  for(const m of[poleSet.poles,poleSet.wires]) if(m){ scene.remove(m); m.geometry.dispose(); m.material.dispose(); }
+  for(const m of[poleSet.poles,poleSet.poles2,poleSet.wires]) if(m){ scene.remove(m); m.geometry.dispose(); }   // materials are shared (_poleMat/_wireMat): disposing them forced a shader recompile on every rebuild
   poleSet=null;
 }
 function tickUtilityPoles(){
@@ -13376,6 +13926,7 @@ function tickUtilityPoles(){
     if(yr<s.span[0]||yr>=s.span[1]) continue;
     if(UG?.newFrom&&s.span[0]>=UG.newFrom) continue;   // a street first built after newFrom: its neighbourhood was wired underground from the start
     const nm=(s.name||'').toLowerCase();
+    const MS=U.mainStreet, tall=!!(MS&&nm==='main'&&yr>=(MS.from??U.allFrom));   // Main St: tall poles with many cross-bars
     if(UG&&yr>=UG.from&&pointInPolygon((s.x1+s.x2)/2,(s.z1+s.z2)/2,UG._ring)){   // downtown: wires buried street by street
       const r=mulberry('underground '+nm); if(yr>=UG.from+r()*(UG.to-UG.from)) continue; }
     if(era==='telegraph'&&nm!=='main') continue;
@@ -13383,27 +13934,29 @@ function tickUtilityPoles(){
     const mx=(s.x1+s.x2)/2, mz=(s.z1+s.z2)/2;
     if((mx-cam.x)**2+(mz-cam.z)**2>(R+80)**2) continue;
     const dx=s.x2-s.x1, dz=s.z2-s.z1, len=Math.hypot(dx,dz); if(len<U.spacing*0.5) continue;
-    const px=-dz/len, pz=dx/len, off=s.w/2+U.kerbOffset;
+    const px=-dz/len, pz=dx/len, off=s.w/2+U.kerbOffset-(U.streetInset??0);
     const n=Math.max(1,Math.round(len/U.spacing)), list=[];
     for(let i=0;i<=n;i++){
       let x=s.x1+dx*i/n+px*off, z=s.z1+dz*i/n+pz*off;
-      // a pole at a junction would stand in the cross street: slide it along its own street until it's clear of every other road
-      if(_inOtherRoad(x,z,s.name,0.6)){
+      // a pole at a junction would stand in the cross street (or one in a building): slide it along its own street until it's clear of every other road
+      if(_inOtherRoad(x,z,s.name,0.6)||_inBuildingAt(x,z,yr)){   // (or inside a standing building: slide to clear ground)
         let ok=false;
-        for(const d of [3,-3,6,-6,9,-9,12,-12]){ const sx=x+dx/len*d, sz=z+dz/len*d; if(!_inOtherRoad(sx,sz,s.name,0.6)){ x=sx; z=sz; ok=true; break; } }
+        for(const d of [3,-3,6,-6,9,-9,12,-12]){ const sx=x+dx/len*d, sz=z+dz/len*d; if(!_inOtherRoad(sx,sz,s.name,0.6)&&!_inBuildingAt(sx,sz,yr)){ x=sx; z=sz; ok=true; break; } }
         if(!ok) continue;
       }
+      if(riverRings.some(r=>pointInPolygon(x,z,r))){ list.push(null); continue; }   // no pole in a river (a bridge's street): the wires break there too
       const k=`${Math.round(x/4)},${Math.round(z/4)}`;   // shared corner poles once
       const y=sampleTerrainY(x,z);
       list.push({x,y,z});
-      if(!seen.has(k)&&(x-cam.x)**2+(z-cam.z)**2<R*R){ seen.add(k); poles.push({x,y,z,yaw:Math.atan2(dx,dz)}); }
+      if(!seen.has(k)&&(x-cam.x)**2+(z-cam.z)**2<R*R){ seen.add(k); poles.push({x,y,z,yaw:Math.atan2(dx,dz),tall}); }
     }
     for(let i=0;i<list.length-1;i++){
       const a=list[i], b=list[i+1];
+      if(!a||!b) continue;
       if((a.x-cam.x)**2+(a.z-cam.z)**2>R*R) continue;
-      for(let w=0;w<wiresN;w++){
+      for(let w=0;w<(tall?MS.arms:wiresN);w++){
         const arm=Math.floor(w/(wiresN/arms)), slot=(w%(wiresN/arms))/(Math.max(1,wiresN/arms-1))-0.5;
-        const lat=slot*(U.armLength-0.2), h=U.height-0.35-arm*0.7;
+        const lat=tall?(w%2?-1:1)*0.4*U.armLength:slot*(U.armLength-0.2), h=tall?MS.height-0.35-w*_poleStep(MS):U.height-0.35-arm*0.7;
         const ox=px*lat, oz=pz*lat;
         let prev=null;
         for(let k=0;k<=U.sagSegments;k++){
@@ -13416,15 +13969,17 @@ function tickUtilityPoles(){
     }
   }
   const set={cx:cam.x,cz:cam.z,key,poles:null,wires:null};
-  if(poles.length){
-    const im=new THREE.InstancedMesh(_poleGeo(arms),new THREE.MeshLambertMaterial({color:U.color}),poles.length);
+  const _mkPoles=(list,geo)=>{
+    const im=new THREE.InstancedMesh(geo,_poleMat||(_poleMat=new THREE.MeshLambertMaterial({color:U.color})),list.length);
     const m4=new THREE.Matrix4(), q=new THREE.Quaternion(), up=new THREE.Vector3(0,1,0), one=new THREE.Vector3(1,1,1);
-    poles.forEach((p,i)=>{ m4.compose(new THREE.Vector3(p.x,p.y,p.z),q.setFromAxisAngle(up,p.yaw),one); im.setMatrixAt(i,m4); });
-    im.castShadow=true; scene.add(im); set.poles=im;
-  }
+    list.forEach((p,i)=>{ m4.compose(new THREE.Vector3(p.x,p.y,p.z),q.setFromAxisAngle(up,p.yaw),one); im.setMatrixAt(i,m4); });
+    im.castShadow=true; scene.add(im); return im; };
+  { const normal=poles.filter(p=>!p.tall), big=poles.filter(p=>p.tall);
+    if(normal.length) set.poles=_mkPoles(normal,_poleGeo(arms));
+    if(big.length) set.poles2=_mkPoles(big,_poleGeo(U.mainStreet.arms,U.mainStreet)); }
   if(wires.length){
     const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(wires,3));
-    const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:U.wireColor})); l.frustumCulled=false; scene.add(l); set.wires=l;
+    const l=new THREE.LineSegments(g,_wireMat||(_wireMat=new THREE.LineBasicMaterial({color:U.wireColor}))); l.frustumCulled=false; scene.add(l); set.wires=l;
   }
   poleSet=set;
 }
@@ -13887,6 +14442,12 @@ window._debugSnowCrew=()=>({stuck:stuckCars.meshes?.[0].count??0,roads:roadSegs.
 // and only when the camera has moved or turned.
 const PC={hzMode:'shift',shift:0,views:[],xs:null,zs:null,azs:null,els:null,ms:null,ylo:null,yhi:null,myr:null,el:null,open:false,tab:'here',anyEra:false,last:{x:0,z:0,az:-999,el:0,t:0,yr:0},matches:[],savedFov:null};
 const _pcYear=y=>(typeof y==='number'&&y>=1800&&y<=2030)?y:NaN;   // years outside this are bad data
+// Artifacts (Mike, 2026-11-17): FastForward exports photos, drawings, maps … as well as postcards, all in the same record shape.
+// kind (default 'postcard') picks the icon; date_type 'taken' makes `date` the day the photo was taken (its year is the photo
+// year when there are no year_low/high) instead of the day a card was mailed. A record with no az has no heading: it matches
+// whenever the camera is close, whichever way it looks.
+const PC_KIND={postcard:'📮',photo:'📷',drawing:'✏️',painting:'🖼️',map:'🗺️',document:'📄',object:'🏺'};
+const _pcIcon=k=>PC_KIND[k]??'🖼️';
 function pcLoad(list){
   const C=CONFIG.postcards; PC.views=[]; let far=0, badYr=0;
   for(const v of list){ if(v.lon==null||v.lat==null) continue; const[sx,sy]=project(v.lon,v.lat);
@@ -13894,22 +14455,26 @@ function pcLoad(list){
     const d=v.date?Date.parse(String(v.date).slice(0,10)):NaN;
     // photo era: year_low..year_high (either may be missing → that one year); `date` is when it was MAILED
     let lo=_pcYear(v.year_low), hi=_pcYear(v.year_high); if((v.year_low!=null&&lo!==lo)||(v.year_high!=null&&hi!==hi)) badYr++;
+    if(v.date_type==='taken'&&lo!==lo&&hi!==hi&&Number.isFinite(d)){ lo=hi=new Date(d).getFullYear(); }   // a photo's own date
     if(lo!==lo&&hi===hi) lo=hi; if(hi!==hi&&lo===lo) hi=lo; if(lo===lo&&hi===hi&&lo>hi){const t=lo;lo=hi;hi=t;}
-    PC.views.push({...v,x:sx,z:-sy,az:((v.az??0)%360+360)%360,el:v.el??0,h:v.h??C.defaultHeightM,fov:v.fov??null,ms:Number.isFinite(d)?d:null,yLo:lo,yHi:hi}); }
+    PC.views.push({...v,kind:v.kind||'postcard',noAz:v.az==null,x:sx,z:-sy,az:((v.az??0)%360+360)%360,el:v.el??0,h:v.h??C.defaultHeightM,fov:v.fov??null,ms:Number.isFinite(d)?d:null,yLo:lo,yHi:hi}); }
   const n=PC.views.length;
   PC.xs=new Float64Array(n); PC.zs=new Float64Array(n); PC.azs=new Float32Array(n); PC.els=new Float32Array(n); PC.ms=new Float64Array(n); PC.ylo=new Float32Array(n); PC.yhi=new Float32Array(n); PC.myr=new Float32Array(n);
+  PC.noaz=new Uint8Array(n); PC.kinds=[...new Set(PC.views.map(v=>v.kind))]; PC.icon=PC.kinds.length===1?_pcIcon(PC.kinds[0]):'🗂️'; PC.hideKinds??=new Set();
   PC.views.forEach((v,i)=>{PC.xs[i]=v.x;PC.zs[i]=v.z;PC.azs[i]=v.az;PC.els[i]=v.el;PC.ms[i]=v.ms??NaN;PC.ylo[i]=v.yLo;PC.yhi[i]=v.yHi;PC.myr[i]=v.ms!=null?new Date(v.ms).getFullYear():NaN;});
-  if(far||badYr) console.warn(`📮 Postcard views: skipped ${far} far-away record(s); ${badYr} had an out-of-range photo year (ignored)`);
+  if(far||badYr) console.warn(`📮 Artifact views: skipped ${far} far-away record(s); ${badYr} had an out-of-range photo year (ignored)`);
   const fits=pcFits(); let nFit=0;   // apply saved alignments over the data file
-  for(const v of PC.views){ const f=fits[v.id]; if(!f) continue; v.az0=v.az;v.el0=v.el;v.fov0=v.fov; v.az=f.az;v.el=f.el;v.fov=f.fov;v.h=f.h;v.shift=f.shift||0; if(f.lon!=null){ const[sx,sy]=project(f.lon,f.lat); v.x=sx;v.z=-sy; } v.corrected=true; nFit++; }
-  PC.views.forEach((v,i)=>{PC.xs[i]=v.x;PC.zs[i]=v.z;PC.azs[i]=v.az;PC.els[i]=v.el;});
+  for(const v of PC.views){ const f=fits[v.id]; if(!f) continue; v.az0=v.az;v.el0=v.el;v.fov0=v.fov; v.az=f.az;v.el=f.el;v.fov=f.fov;v.h=f.h;v.noAz=false;v.shift=f.shift||0; if(f.lon!=null){ const[sx,sy]=project(f.lon,f.lat); v.x=sx;v.z=-sy; } v.corrected=true; nFit++; }
+  PC.views.forEach((v,i)=>{PC.xs[i]=v.x;PC.zs[i]=v.z;PC.azs[i]=v.az;PC.els[i]=v.el;PC.noaz[i]=v.noAz?1:0;});
   if(nFit) console.log(`📮 ${nFit} saved alignment(s) applied`);
   PC.last.az=-999;   // force a check
-  if(n) _pcUI(); console.log(`📮 Postcard views: ${n}`);
+  if(n) _pcUI(); console.log(`📮 Artifact views: ${n} (${PC.kinds.join(', ')})`);
 }
 async function pcLoadFile(){
-  const f=CONFIG.postcards?.file; if(!f) return;
-  try{ const r=await fetch(f+DATA_V); if(!r.ok) return; const j=await r.json(); pcLoad(Array.isArray(j)?j:(j.views||[])); pcRestoreFromURL(); }catch(e){ /* optional */ }
+  const C=CONFIG.postcards; if(!C?.file&&!C?.artifactFile) return;
+  for(const f of [C.artifactFile,C.file].filter(Boolean)){   // artifact_views.json (FastForward's newer export) if present, else postcard_views.json
+    try{ const r=await fetch(f+DATA_V); if(!r.ok) continue; const j=await r.json(); pcLoad(Array.isArray(j)?j:(j.views||[])); pcRestoreFromURL(); return; }catch(e){ /* optional */ }
+  }
 }
 function _pcCamera(){   // world x,z, azimuth (° clockwise from north), pitch (°)
   const f=_pcF.set(0,0,-1).applyQuaternion(camera.quaternion);
@@ -13922,7 +14487,8 @@ function pcQuery(cam,yv=yearFrac(currentViewDate)){
   const C=CONFIG.postcards, R=C.matchRadiusM, N=C.nearbyRadiusM, R2=N*N, match=[], near=[], otherEra=[], slack=C.dateSlackYears, anyEra=PC.anyEra||!C.eraFilter;
   for(let i=0;i<PC.xs.length;i++){
     const dx=PC.xs[i]-cam.x, dz=PC.zs[i]-cam.z, d2=dx*dx+dz*dz; if(d2>R2) continue;
-    const d=Math.sqrt(d2), dAz=_dAz(PC.azs[i],cam.az), dEl=Math.abs(PC.els[i]-cam.el);
+    if(PC.hideKinds?.size&&PC.hideKinds.has(PC.views[i].kind)) continue;
+    const d=Math.sqrt(d2), na=PC.noaz?.[i], dAz=na?0:_dAz(PC.azs[i],cam.az), dEl=na?0:Math.abs(PC.els[i]-cam.el);
     const bearing=((Math.atan2(dx,-dz)*180/Math.PI)%360+360)%360;
     const e={i,d,dAz,dEl,bearing,score:d/R+dAz/C.matchAzDeg+dEl/C.matchElDeg};
     if(d<=R&&dAz<=C.matchAzDeg&&dEl<=C.matchElDeg){
@@ -13974,8 +14540,9 @@ function _pcUI(){
   const mk=(tag,id,parent=document.body)=>{const e=document.createElement(tag); if(id) e.id=id; parent.appendChild(e); return e;};
   const badge=mk('div','pc-badge'), panel=mk('div','pc-panel'), ov=mk('div','pc-ov'), bar=mk('div','pc-ovbar');
   ov.appendChild(document.createElement('img'));
-  bar.innerHTML='<span>📮 card overlay</span><input id="pc-op" type="range" min="0" max="1" step="0.02" style="width:110px;accent-color:#C8A05A" title="overlay opacity"><span class="btn" id="pc-flip">flip</span>'
-    +'<span class="fix">FoV <b id="pc-fovv">60</b>°</span><input id="pc-fov" type="range" min="15" max="130" step="0.5" style="width:130px;accent-color:#C8A05A" title="rendering field of view (vertical)"><span class="btn" id="pc-fovreset" title="back to the card\'s own field of view">card</span>'
+  bar.innerHTML='<span>overlay</span><input id="pc-op" type="range" min="0" max="1" step="0.02" style="width:110px;accent-color:#C8A05A" title="overlay opacity"><span class="btn" id="pc-flip">flip</span>'
+    +'<span class="fix">FoV <b id="pc-fovv">60</b>°</span><input id="pc-fov" type="range" min="15" max="130" step="0.5" style="width:130px;accent-color:#C8A05A" title="rendering field of view (vertical)"><span class="btn" id="pc-fovreset" title="back to the record\'s own field of view">own</span>'
+    +'<span title="zoom into the photo and the 3D together: Ctrl+wheel (or pinch) at the pointer; middle-drag or Ctrl+drag to pan"><span class="btn" id="pc-zout">−</span> 🔍<b id="pc-zv">1×</b> <span class="btn" id="pc-zin">+</span></span><span class="btn" id="pc-zreset" title="back to the whole photo">1×</span>'
     +'<span class="btn" id="pc-hzmode" title="shift: keep the camera level and slide the picture so the horizon lands on the line (verticals stay vertical). pitch: tilt the camera instead.">shift</span>'
     +'<span class="btn" id="pc-hzbtn" title="drag the red line to the photo\'s horizon: the camera pitch is set so the 3D horizon lands there">⟷ horizon</span>'
     +'<span class="btn" id="pc-save" title="remember this camera (position, heading, pitch, FoV) for this card">💾 save fit</span>'
@@ -13991,6 +14558,9 @@ function _pcUI(){
   document.getElementById('pc-fovreset').addEventListener('click',()=>setFov(PC.cardFov??PC.savedFov??camera.fov));
   document.getElementById('pc-flip').addEventListener('click',()=>{const o=document.getElementById('pc-op'); o.value=+o.value>0.5?0.15:0.95; ov.style.opacity=o.value;});
   document.getElementById('pc-close').addEventListener('click',pcOverlayClose);
+  document.getElementById('pc-zin').addEventListener('click',()=>pcZoomAt(innerWidth/2,innerHeight/2,1.5));
+  document.getElementById('pc-zout').addEventListener('click',()=>pcZoomAt(innerWidth/2,innerHeight/2,1/1.5));
+  document.getElementById('pc-zreset').addEventListener('click',pcZoomReset);
   const hz=mk('div','pc-hz'); hz.innerHTML='<span>photo horizon</span>'; PC.el.hz=hz; mk('div','pc-toast');
   document.getElementById('pc-hzbtn').addEventListener('click',()=>pcHorizon(hz.style.display!=='block'));
   document.getElementById('pc-hzmode').addEventListener('click',e=>{ PC.hzMode=PC.hzMode==='shift'?'pitch':'shift'; e.target.textContent=PC.hzMode; if(hz.style.display==='block') pcHorizon(true); });
@@ -14003,7 +14573,7 @@ function _pcUI(){
   hz.addEventListener('pointermove',e=>{if(dragging) dragY(e.clientY);});
   hz.addEventListener('pointerup',e=>{ if(!dragging) return; dragging=false; pcApplyHorizon(parseFloat(hz.style.top)); });
   window.addEventListener('keydown',e=>{ if(e.target.matches?.('input,textarea')) return; if(e.code==='KeyP'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ pcPanel(!PC.open); e.preventDefault(); } if(e.code==='Escape'){ if(PC.open) pcPanel(false); else pcOverlayClose(); } });
-  badge.style.display='block'; badge.textContent='📮 '+PC.views.length;
+  badge.style.display='block'; badge.textContent=PC.icon+' '+PC.views.length;
 }
 function pcPhotoYears(v){ return v.yLo!==v.yLo?'':(v.yLo===v.yHi?`photo ${v.yLo}`:`photo ${v.yLo}–${v.yHi}`); }
 function pcPanel(open){ PC.open=open; if(!PC.el) return; PC.el.panel.style.display=open?'flex':'none'; if(open) pcRender(); }
@@ -14011,7 +14581,8 @@ function pcRender(){
   const P=PC.el.panel, C=CONFIG.postcards, cam=_pcCamera(); P.textContent='';
   const hd=document.createElement('div'); hd.className='hd'; P.appendChild(hd);
   for(const[k,l]of[['here','Here'],['date','On this date']]){ const t=document.createElement('span'); t.className='tab'+(PC.tab===k?' on':''); t.textContent=l; t.onclick=()=>{PC.tab=k;pcRender();}; hd.appendChild(t); }
-  if(C.eraFilter){ const e=document.createElement('span'); e.className='tab'+(PC.anyEra?'':' on'); e.textContent=PC.anyEra?'all eras':'era filter'; e.title='Match only cards whose photo years include the viewer date (±'+C.dateSlackYears+' y)'; e.onclick=()=>{PC.anyEra=!PC.anyEra;PC.last.az=-999;pcRender();}; hd.appendChild(e); }
+  if(PC.kinds?.length>1) for(const k of PC.kinds){ const t=document.createElement('span'); t.className='tab'+(PC.hideKinds.has(k)?'':' on'); t.textContent=_pcIcon(k); t.title=(PC.hideKinds.has(k)?'show ':'hide ')+k+'s'; t.onclick=()=>{ PC.hideKinds.has(k)?PC.hideKinds.delete(k):PC.hideKinds.add(k); PC.last.az=-999; pcRender(); }; hd.appendChild(t); }
+  if(C.eraFilter){ const e=document.createElement('span'); e.className='tab'+(PC.anyEra?'':' on'); e.textContent=PC.anyEra?'all eras':'era filter'; e.title='Match only records whose photo years include the viewer date (±'+C.dateSlackYears+' y)'; e.onclick=()=>{PC.anyEra=!PC.anyEra;PC.last.az=-999;pcRender();}; hd.appendChild(e); }
   const x=document.createElement('span'); x.className='x'; x.textContent='✕'; x.onclick=()=>pcPanel(false); hd.appendChild(x);
   const list=document.createElement('div'); list.className='list'; P.appendChild(list);
   const addSec=t=>{const s=document.createElement('div'); s.className='sec'; s.textContent=t; list.appendChild(s);};
@@ -14019,11 +14590,11 @@ function pcRender(){
     const r=document.createElement('div'); r.className='row';
     if(v.thumb||v.img){ const im=document.createElement('img'); im.loading='lazy'; im.src=v.thumb||v.img; r.appendChild(im); }
     const t=document.createElement('div'); t.className='t'; r.appendChild(t);
-    const h=document.createElement('div'); h.textContent=v.title||v.id||'(postcard)'; t.appendChild(h);
-    const m=document.createElement('div'); m.className='m'; m.textContent=[v.corrected?'✓ aligned':'',pcPhotoYears(v),v.date?('mailed '+v.date):'',meta].filter(Boolean).join(' · '); t.appendChild(m);
+    const h=document.createElement('div'); h.textContent=(PC.kinds?.length>1?_pcIcon(v.kind)+' ':'')+(v.title||v.id||'(untitled)'); t.appendChild(h);
+    const m=document.createElement('div'); m.className='m'; m.textContent=[v.corrected?'✓ aligned':'',pcPhotoYears(v),v.date?((v.date_type==='taken'?'taken ':'mailed ')+v.date):'',v.noAz?'no heading':'',meta].filter(Boolean).join(' · '); t.appendChild(m);
     const go=document.createElement('span'); go.className='btn'; go.textContent='go to view'; go.onclick=()=>pcGo(v); t.appendChild(go);
     if(v.img){ const o=document.createElement('span'); o.className='btn'; o.textContent='overlay'; o.onclick=()=>{pcGo(v,true);}; t.appendChild(o); }
-    if(v.url){ const a=document.createElement('a'); a.className='btn'; a.textContent='card ↗'; a.href=v.url; a.target='_blank'; a.rel='noopener'; t.appendChild(a); }
+    if(v.url){ const a=document.createElement('a'); a.className='btn'; a.textContent=(v.kind==='postcard'?'card':'record')+' ↗'; a.href=v.url; a.target='_blank'; a.rel='noopener'; t.appendChild(a); }
     return r; };
   if(PC.tab==='here'){
     const q=pcQuery(cam);
@@ -14031,12 +14602,12 @@ function pcRender(){
     if(q.otherEra.length){ addSec(`SAME VIEW, OTHER ERA (${isoLocal(currentViewDate).slice(0,4)} not in their photo years)`); for(const e of q.otherEra.slice(0,6)) list.appendChild(row(PC.views[e.i],`${e.d.toFixed(0)} m`)); }
     addSec(q.match.length?'NEARBY':'NEARBY VIEWS'); const dir=b=>{const d=((b-cam.az+540)%360)-180; return Math.abs(d)<20?'ahead':d>0?`${Math.abs(d).toFixed(0)}° right`:`${Math.abs(d).toFixed(0)}° left`;};
     for(const e of q.near.slice(0,C.listMax)) list.appendChild(row(PC.views[e.i],`${e.d.toFixed(0)} m, ${dir(e.bearing)}`));
-    if(!q.match.length&&!q.near.length){ const n=document.createElement('div'); n.className='m'; n.textContent=`No postcard views within ${C.nearbyRadiusM} m.`; list.appendChild(n); }
+    if(!q.match.length&&!q.near.length){ const n=document.createElement('div'); n.className='m'; n.textContent=`Nothing within ${C.nearbyRadiusM} m.`; list.appendChild(n); }
   }else{
     const vd=currentViewDate.getTime(), days=C.sameDateDays;
-    addSec(`SENT WITHIN ${days} DAYS OF ${isoLocal(currentViewDate)}`); const hits=pcOnDate(vd,days);
+    addSec(`DATED WITHIN ${days} DAYS OF ${isoLocal(currentViewDate)}`); const hits=pcOnDate(vd,days);
     for(const e of hits.slice(0,C.listMax*2)) list.appendChild(row(PC.views[e.i],e.dDays===0?'same day':`${e.dDays>0?'+':''}${e.dDays} d`));
-    if(!hits.length){ const n=document.createElement('div'); n.className='m'; n.textContent='No postcards with a date near this day.'; list.appendChild(n); }
+    if(!hits.length){ const n=document.createElement('div'); n.className='m'; n.textContent='Nothing dated near this day.'; list.appendChild(n); }
   }
 }
 // The card image comes from PastForward's IIIF server. If a size fails (a broken-image
@@ -14085,9 +14656,32 @@ function pcHorizon(on){
 // view camera with a rising front does; the horizon lands at H/2 + s·H.
 function pcSetShift(s){ PC.shift=s; pcApplyShift(); }
 function pcApplyShift(){
-  if(!PC.shift){ if(camera.view?.enabled) camera.clearViewOffset(); return; }
-  const W=innerWidth, H=innerHeight; camera.setViewOffset(W,H,0,-PC.shift*H,W,H);
+  const W=innerWidth, H=innerHeight, Z=PC.zoom, z=Z?Z.z:1, ov=PC.el&&PC.el.ov;
+  if(!PC.shift&&z<=1){ if(camera.view?.enabled) camera.clearViewOffset(); if(ov) ov.style.transform=''; return; }
+  // zoom: render only a W/z × H/z window of the full frame (same camera, same projection) and scale the photo layer identically
+  const w=W/z, h=H/z, x0=z>1?Z.cx-w/2:0, y0=z>1?Z.cy-h/2:0;
+  camera.setViewOffset(W,H,x0,y0-PC.shift*H,w,h);
+  if(ov){ ov.style.transformOrigin='0 0'; ov.style.transform=z>1?`scale(${z}) translate(${-x0}px,${-y0}px)`:''; }
 }
+// Zoom into part of the photo while keeping the projection: Ctrl+wheel (or trackpad pinch) zooms at the pointer; middle-drag or Ctrl+drag pans.
+function pcZoomAt(px,py,factor){
+  const W=innerWidth, H=innerHeight, Z=PC.zoom||(PC.zoom={z:1,cx:W/2,cy:H/2});
+  const z0=Z.z, x0=Z.cx-W/z0/2, y0=Z.cy-H/z0/2, p=x0+px/z0, q=y0+py/z0;   // point under the pointer, in full-frame px
+  const z1=Math.max(1,Math.min(16,z0*factor)); Z.z=z1; Z.cx=p-px/z1+W/z1/2; Z.cy=q-py/z1+H/z1/2; pcClampZoom(); pcApplyShift(); pcZoomLabel();
+}
+function pcClampZoom(){ const W=innerWidth,H=innerHeight,Z=PC.zoom; if(Z.z<=1){ Z.z=1; Z.cx=W/2; Z.cy=H/2; return; }
+  Z.cx=Math.max(W/Z.z/2,Math.min(W-W/Z.z/2,Z.cx)); Z.cy=Math.max(H/Z.z/2,Math.min(H-H/Z.z/2,Z.cy)); }
+function pcZoomReset(){ PC.zoom=null; pcApplyShift(); pcZoomLabel(); }
+function pcZoomLabel(){ const e=document.getElementById('pc-zv'); if(e) e.textContent=(PC.zoom?PC.zoom.z:1).toFixed(1).replace(/\.0$/,'')+'×'; }
+(function(){
+  const open=()=>PC.el&&PC.el.ov.style.display==='flex'; let pan=null;
+  addEventListener('wheel',e=>{ if(!e.ctrlKey||!open()) return; e.preventDefault(); e.stopPropagation(); pcZoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0025))); },{passive:false,capture:true});
+  addEventListener('pointerdown',e=>{ if(!open()||!PC.zoom||PC.zoom.z<=1||!(e.button===1||(e.button===0&&e.ctrlKey))) return;
+    e.preventDefault(); e.stopPropagation(); pan={x:e.clientX,y:e.clientY}; },true);
+  addEventListener('pointermove',e=>{ if(!pan) return; e.preventDefault(); e.stopPropagation(); const Z=PC.zoom; if(!Z){ pan=null; return; }
+    Z.cx-=(e.clientX-pan.x)/Z.z; Z.cy-=(e.clientY-pan.y)/Z.z; pan={x:e.clientX,y:e.clientY}; pcClampZoom(); pcApplyShift(); },true);
+  addEventListener('pointerup',e=>{ if(pan){ pan=null; e.stopPropagation(); } },true);
+})();
 window._pcApplyShift=pcApplyShift;
 function pcApplyHorizon(yPx){
   if(PC.hzMode==='shift'){   // level the camera (keep heading), then slide the picture so the horizon is at yPx
@@ -14138,8 +14732,20 @@ function pcRestoreFromURL(){
   if(v.img){ pcLoadOverlayImg(PC.el.ov.querySelector('img'),v); PC.el.ov.style.display='flex'; PC.el.bar.style.display='flex'; document.getElementById('pc-op').value=op; PC.el.ov.style.opacity=op; }
   PC.setFov(camera.fov); pcPanel(false);
 }
+// Live link / any image: open the photo overlay on an arbitrary image (object URL, data URL or http URL) without moving the camera.
+function pcOpenImage(src,title){
+  _pcUI(); if(!PC.el) return false;
+  const v={id:'local:'+(title||'image'),title:title||'image',img:src,kind:'photo',az:0,el:0};
+  if(PC.savedFov==null) PC.savedFov=camera.fov;
+  PC.current=v; PC.cardFov=camera.fov; pcSetShift(0);
+  const im=PC.el.ov.querySelector('img'); im.referrerPolicy='no-referrer';
+  im.onerror=()=>_pcToast('could not load image: '+(title||src.slice(0,60)));
+  im.src=src; PC.el.ov.style.display='flex'; PC.el.bar.style.display='flex';
+  const op=CONFIG.postcards?.defaultOpacity??0.5; document.getElementById('pc-op').value=op; PC.el.ov.style.opacity=op; PC.setFov(camera.fov);
+  _pcToast('overlay: '+(title||'image')); return true;
+}
 function pcOverlayClose(){
-  if(!PC.el) return; PC.el.ov.style.display='none'; PC.el.bar.style.display='none'; pcHorizon(false); pcSetShift(0);
+  if(!PC.el) return; PC.el.ov.style.display='none'; PC.el.bar.style.display='none'; pcHorizon(false); PC.zoom=null; pcSetShift(0); pcZoomLabel();
   if(PC.savedFov!=null){ camera.fov=PC.savedFov; camera.updateProjectionMatrix(); PC.savedFov=null; }
 }
 function tickPostcards(){
@@ -14151,7 +14757,7 @@ function tickPostcards(){
   L.t=now; L.x=cam.x; L.z=cam.z; L.az=cam.az; L.el=cam.el; L.yr=yr;
   const q=pcQuery(cam), b=PC.el.badge;
   b.classList.toggle('hit',q.match.length>0);
-  b.textContent=q.match.length?`📮 ${q.match.length} match${q.match.length>1?'es':''} here`:(q.otherEra.length?`📮 ${q.otherEra.length} here, other era`:(q.near.length?`📮 ${q.near.length} nearby`:'📮 '+PC.views.length));
+  const ic=PC.icon||'📮'; b.textContent=q.match.length?`${ic} ${q.match.length} match${q.match.length>1?'es':''} here`:(q.otherEra.length?`${ic} ${q.otherEra.length} here, other era`:(q.near.length?`${ic} ${q.near.length} nearby`:ic+' '+PC.views.length));
   if(PC.open&&PC.tab==='here') pcRender();
 }
 // Test hooks: inject views / time the matcher on n random views
@@ -14552,7 +15158,7 @@ function _dfCollect(){
     if(p.type==='walkway'||p.type==='fence'||p.type==='bridge'||p.type==='lumber'||(p.floors!=null&&p.floors<0.5)) continue;
     const born=_isoYearFrac(p.born,NO_BORN); if(born>maxYr) continue;
     const uid=p.uid??p.pf_uid; if(uid){ if(seen.has(uid)) continue; seen.add(uid); }
-    const died=_isoYearFrac(p.died,NO_DIED), bh=Math.max(p.floors??1.5,1)*FLOOR_H;
+    const died=_isoYearFrac(p.died,NO_DIED), bh=Math.max(p.floors??1.5,1)*floorH(p);
     for(const rings of gt==='MultiPolygon'?f.geometry.coordinates:[f.geometry.coordinates]){
       if(!rings[0]||rings[0].length<4) continue;
       const ringW=rings[0].slice(0,-1).map(q=>{const[sx,sy]=project(q[0],q[1]);return{x:sx,z:-sy};});
@@ -14977,21 +15583,22 @@ const patchWaterUniform={value:-1e9}, patchSnowUniform={value:0};
 function _patchShader(mat,lift,mottle){
   const prev=mat.onBeforeCompile, k0=mat.customProgramCacheKey?.bind(mat), pull=(CONFIG.terrain?.patchPull??0.0015)*(1+10*lift);
   mat.onBeforeCompile=(sh,r)=>{ if(prev) prev(sh,r);
+    sh.uniforms.uPull={value:pull}; sh.uniforms.uMottle={value:mottle||0};   // uniforms, not literals: one program for every patch kind
     sh.uniforms.uPatchWater=patchWaterUniform; Object.assign(sh.uniforms,protWaterUniforms); const snowy=!!mat.userData.snowy; sh.uniforms.uPatchSnow=patchSnowUniform;
     sh.fragmentShader='uniform float uPatchWater;\nuniform float uPatchSnow;\nuniform sampler2D uPrTex;\nuniform vec4 uPrBox;\nuniform float uPrOn[32];\n'+sh.fragmentShader.replace('void main() {',`void main() {
   if(vPW.y<uPatchWater){ float pon=0.0; vec2 puv=(vPW.xz-uPrBox.xy)/(uPrBox.zw-uPrBox.xy);   // behind a dike that holds: stays dry
     if(puv.x>0.0&&puv.y>0.0&&puv.x<1.0&&puv.y<1.0){ int pk=int(texture2D(uPrTex,puv).r*255.0+0.5); for(int i=0;i<32;i++) if(i==pk-1) pon=uPrOn[i]; }
     if(pon<0.5) discard; }${snowy?'\n  if(uPatchSnow>.97) discard;':''}`);
-    sh.vertexShader='varying vec3 vPW;\n'+sh.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+    sh.vertexShader='varying vec3 vPW;\nuniform float uPull;\n'+sh.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
   vPW=(modelMatrix*vec4(transformed,1.)).xyz;
-  mvPosition.xyz*=1.-${pull.toFixed(6)}; gl_Position=projectionMatrix*mvPosition;`);
-    if(mottle) sh.fragmentShader='varying vec3 vPW;\nfloat pmH(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}\nfloat pmN(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(pmH(i),pmH(i+vec2(1,0)),u.x),mix(pmH(i+vec2(0,1)),pmH(i+vec2(1,1)),u.x),u.y);}\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  mvPosition.xyz*=1.-uPull; gl_Position=projectionMatrix*mvPosition;`);
+    if(mottle) sh.fragmentShader='varying vec3 vPW;\nuniform float uMottle;\nfloat pmH(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}\nfloat pmN(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(pmH(i),pmH(i+vec2(1,0)),u.x),mix(pmH(i+vec2(0,1)),pmH(i+vec2(1,1)),u.x),u.y);}\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
   { float nMid=pmN(vPW.xz/60.+3.1), nSm=pmN(vPW.xz/15.+11.7), nBig=pmN(vPW.xz/240.+1.7);
-    diffuseColor.rgb*=1.+${mottle.toFixed(3)}*(.6*(nSm-.5)+.45*(nMid-.5)+.4*(nBig-.5));
-    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.18,1.08,.8),smoothstep(.45,.75,nMid*.6+nSm*.4)*${(mottle*1.6).toFixed(3)}); }`);
+    diffuseColor.rgb*=1.+uMottle*(.6*(nSm-.5)+.45*(nMid-.5)+.4*(nBig-.5));
+    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.18,1.08,.8),smoothstep(.45,.75,nMid*.6+nSm*.4)*(uMottle*1.6)); }`);
     else sh.fragmentShader='varying vec3 vPW;\n'+sh.fragmentShader;
     if(snowy) sh.fragmentShader=sh.fragmentShader.replace('#include <alphamap_fragment>','diffuseColor.rgb=mix(diffuseColor.rgb,diffuse,uPatchSnow);\n#include <alphamap_fragment>'); };
-  mat.customProgramCacheKey=()=>(k0?k0():'')+'|pull'+pull.toFixed(6)+'m'+mottle+(mat.userData.snowy?'s':'');
+  mat.customProgramCacheKey=()=>(k0?k0():'')+'|patch'+(mottle?'m':'')+(mat.userData.snowy?'s':'');
   return mat;
 }
 function _groundPatch(polys,color,born,died,lift,st,skip,jitter=0.2,mottle=0){   // born: one year, or one per poly (parking lots)
@@ -15326,7 +15933,7 @@ function tickGrounds(){
   if(!groundMeshes){ groundMeshes=[]; _groundQ=0; }
   if(_groundQ<earlyYards.length){   // built a few per frame (~10 ms), not all on the first frame after loading
     const t0=performance.now();
-    while(_groundQ<earlyYards.length&&performance.now()-t0<10){ const Y=earlyYards[_groundQ++];   // lawn / pond (modern park ground) are small: 1 m cells, tinted by season below
+    while(_groundQ<earlyYards.length&&performance.now()-t0<(window._bootFrames?150:10)){ const Y=earlyYards[_groundQ++];   // lawn / pond (modern park ground) are small: 1 m cells, tinted by season below
       const fine=Y.kind==='lawn'||Y.kind==='pond'||Y.kind==='bed', m=Y.kind==='airfield'&&CONFIG.airport?.grassPatch!==true?null   // the airport's grass is the prairie's own (Mike, 2026-10-26): no flat green over it
         :_groundPatch(Y.polys,_YARD_COL[Y.kind]??0x6E6556,Y.born,Y.died,_YARD_LIFT[Y.kind]??0.06,_YARD_ST[Y.kind]??(fine||_TINTED.has(Y.kind)||_SAND.has(Y.kind)?(fine?1:3):3),null,_YARD_JIT[Y.kind],_YARD_MOTTLE[Y.kind]??0);
       if(m){ m.userData.kind=Y.kind; if(_SNOWY.has(Y.kind)) m.material.userData.snowy=true; groundMeshes.push(m); } }
@@ -15539,10 +16146,62 @@ function gpuCensus(label){
   for(const [k,e] of rows.slice(0,14)) window.pfDiag.add('gpu',`  ${MB(e.b).padStart(9)}  ${e.v.toLocaleString()} verts  ${e.n} meshes (${e.vis} visible)  ${k}`);
 }
 window.gpuCensus=gpuCensus;
+// Which objects the given (just compiled) programs belong to — for the slow-render log, so a compile hitch names its cause.
+// Only runs when a new shader was slow, so the scene walk doesn't matter.
+function _shaderOwners(progs){
+  const want=new Set(progs), out=[];
+  const path=o=>{ const n=[]; for(let q=o;q&&q!==scene&&n.length<3;q=q.parent) if(q.name) n.unshift(q.name); return n.join('/')||o.type; };
+  scene.traverse(o=>{
+    if(!want.size) return;
+    for(const [m,how] of [...[].concat(o.material||[]).map(m=>[m,'']),[o.customDepthMaterial,' shadow'],[o.customDistanceMaterial,' shadow']]){
+      if(!m) continue;
+      const p=renderer.properties.get(m).currentProgram;
+      if(p&&want.has(p)){ want.delete(p); out.push(`${m.type}${how}${Object.hasOwn(m,'customProgramCacheKey')?' '+String(m.customProgramCacheKey()).slice(0,30):''} on ${path(o)}${o.isInstancedMesh?' (instanced)':''}`); }
+    }
+  });
+  for(const p of want) out.push(`${p.name||'program'} (no owner found: a built-in shadow/depth shader?)`);
+  return out.join('; ');
+}
+// Objects added after the warm-up (roof decals, landmarks, streamed tiles, things built on demand) used to compile their shader
+// on the frame they first came into view — 3–6 s each on Mike's PC (2026-11-19). Every few frames, anything whose material has
+// no program yet is moved to an unrendered layer while renderer.compileAsync builds it (in parallel where the driver supports
+// KHR_parallel_shader_compile), then put back. Layers, not .visible, so other code's show/hide isn't disturbed.
+const _PC_LAYER=31; let _pcFrame=0, _pcBusy=0, _pcErr=false;
+function _precompileNew(){
+  if(!renderer.compileAsync||CONFIG.precompileNew===false||_pcBusy||(++_pcFrame%10)) return;   // one batch at a time
+  const hasProg=m=>!!renderer.properties.get(m).currentProgram, batch=[], seen=new Set();
+  const cap=CONFIG.precompileBatch??40;   // materials per batch: preparing them is main-thread work too (1371 street-name sprites took ages)
+  scene.traverseVisible(o=>{   // hidden things aren't drawn, so they can't hitch yet
+    if(o.userData._pcOK||seen.size>=cap) return;
+    const mats=[].concat(o.material||[]); if(!mats.length) return;
+    const need=mats.filter(m=>!hasProg(m)&&!seen.has(m));
+    if(!need.length){ o.userData._pcOK=true; return; }
+    need.forEach(m=>seen.add(m)); batch.push(o);
+  });
+  if(!batch.length) return;
+  // one compile for the whole batch: a stand-in parent whose children are the batch (their own .parent is untouched), so the
+  // scene's lights are gathered once — compileAsync per object re-walked the whole scene each time and 1000+ piled up (walls
+  // stayed hidden behind their windows, Mike 2026-11-19)
+  const holder=new THREE.Object3D(); holder.children=batch;
+  const masks=batch.map(o=>o.layers.mask); for(const o of batch){ o.layers.set(_PC_LAYER); o.userData._pcWait=true; }
+  _pcBusy=batch.length; const t0=performance.now(); let done=false;
+  const finish=()=>{ if(done) return; done=true;
+    batch.forEach((o,k)=>{ if(o.layers.mask===1<<_PC_LAYER) o.layers.mask=masks[k]; o.userData._pcWait=false; o.userData._pcOK=true; });
+    _pcBusy=0; const d=performance.now()-t0;
+    if(d>200) console.log(`⏱ precompiled ${seen.size} material(s) on ${batch.length} object(s) in the background: ${d.toFixed(0)} ms`); };
+  try{ renderer.compileAsync(holder,camera,scene).catch(e=>console.warn('precompile:',e)).finally(finish); }
+  catch(e){ finish(); if(!_pcErr){ _pcErr=true; console.warn('precompile failed:',e.stack||e,batch.slice(0,5).map(o=>o.name||o.type)); } }
+  setTimeout(finish,CONFIG.precompileMaxMs??3000);   // whatever happens, put them back
+}
+window._debugPrecompile=()=>{ const st=[]; scene.traverse(o=>{ if(o.userData._pcWait) st.push((o.name||o.type)+':'+[].concat(o.material||[]).map(m=>m.type).join('+')); });
+  return {busy:_pcBusy, waiting:st.length, sample:st.slice(0,12)}; };
 function startLoop(){
   // One failing update must not starve the ones after it (a thrown tick used to skip everything later in the frame — e.g. the
   // oxbow, weather, season — leaving things stale until it happened to work again). Each is isolated; errors still log once.
-  const _t=(f,...a)=>{ try{ f(...a); }catch(e){ _loopError(e); } };
+  // Any update over slowTickMs is logged by name (console: "⏱ slow"), so a stutter can be pinned on what caused it.
+  const _slowMs=CONFIG.slowTickMs??25;
+  const _slow=(what,t0)=>{ const d=performance.now()-t0; if(d>_slowMs) console.log(`⏱ slow ${what}: ${d.toFixed(0)} ms (frame ${_frameN}, ${(performance.now()/1000).toFixed(1)} s)`); };
+  const _t=(f,...a)=>{ const t0=performance.now(); try{ f(...a); }catch(e){ _loopError(e); } _slow(f.name||'update',t0); };
   function loop(now){
     requestAnimationFrame(loop);
     // Diagnostics: first frames' spacing, and any long gap (a GPU stall shows up as a late frame)
@@ -15629,7 +16288,7 @@ function startLoop(){
       // (zoomed in from altitude, or a look-up view) — scale it up to match the zoom rule: max(ZOOM_FLOOR, 0.6 × height above ground).
       { const dist=camera.position.distanceTo(orbit.target)||1, agl=camera.position.y-sampleTerrainY(camera.position.x,camera.position.z);
         orbit.panSpeed=Math.min(50,Math.max(1,Math.max(ZOOM_FLOOR,agl*0.6)/dist)); }
-      orbit.update();clampOrbitAltitude();updateHover();}
+      orbit.update();clampOrbitAltitude();_t(_throttledHover);}
     _t(tickStreetcars,dt);
     _t(tickCarts,dt);
     _t(tickAutos,dt);
@@ -15647,7 +16306,7 @@ function startLoop(){
     _t(tickStreetLabels);
     _t(tickOuterTerrain);
     _t(tickCityTiles); _t(tickCityFences);
-    _t(tickObstructionLights); _t(tickLandmarks);
+    _t(tickObstructionLights); _t(tickLandmarks); _t(tickRoofDecals);
     _t(tickDetailLOD);
     _t(tickFires,dt);
     _t(tickFireEngines,dt);
@@ -15681,8 +16340,11 @@ function startLoop(){
       if(!_glLost){   // after a context loss, rendering only throws
         const fd=scene.fog?.density, fk=CONFIG.altitude?.fogToo===false?1:hazeAltK();   // distance fog fades out with the haze
         if(fd!==undefined&&fk<1) scene.fog.density=fd*fk;
-        tickSunShadow();
-        renderer.render(scene,camera);
+        tickSunShadow(); _t(_precompileNew);
+        const _r0=performance.now(), _p0=renderer.info.programs?.length??0;
+        if(_DOF&&!_DOF.off) _dofRender(); else renderer.render(scene,camera);
+        { const nNew=(renderer.info.programs?.length??0)-_p0, d=performance.now()-_r0;   // a plain ~30 ms GPU-bound render isn't news
+          if(nNew>0||d>(CONFIG.slowRenderMs??60)) _slow(`render (${nNew} new shaders${nNew&&d>_slowMs?': '+_shaderOwners(renderer.info.programs.slice(-nNew)):''})`,_r0); }
         if(fd!==undefined) scene.fog.density=fd;
       }
       drawMinimap();
@@ -15843,7 +16505,7 @@ function applySeason(force){
     const gr=CONFIG.scene.grid;
     grid.material.color.copy(_sc.a.set(gr.summerTint).lerp(_sc.b.set(gr.winterTint),S.snow));
     grid.material.opacity=gr.summerOpacity+(gr.winterOpacity-gr.summerOpacity)*S.snow;
-    for(const{mat3,summerCol,winterCol}of seasonalMats) mat3.color.copy(_sc.a.set(summerCol).lerp(_sc.b.set(winterCol),S.snow));
+    for(const{mat3,summerCol,winterCol,snowU}of seasonalMats){ if(snowU){ snowU.value=S.snow; mat3.color.set(summerCol); } else mat3.color.copy(_sc.a.set(summerCol).lerp(_sc.b.set(winterCol),S.snow)); }
     if(cartTrackMesh) cartTrackMesh.visible=S.snow>0.5;
   }
   // Roads: rewrite vertex colours (heavy — only on a visible snow change). A blizzard's fresh snow (S.fresh) whitens them
@@ -16494,7 +17156,7 @@ async function applyWallBump(imageFile, matKey){
       for(const m of mats) _putBump(m,matKey,tex);
       console.log(`🧱 Wall bump applied: ${imageFile.name} → ${matKey} on ${mats.length} material(s) (repeat ${ru}×${rv}/m, ${tex.image.width}×${tex.image.height}px)`);
     }else{
-      console.warn(`🧱 Wall bump loaded but wallMaterials['${matKey}'] not found yet (it will be applied when one is built). Known keys:`, Object.keys(wallMaterials));
+      console.log(`🧱 Wall bump ${matKey} ready (applied as its materials are built)`);   // the usual case now: bumps load before the build
     }
   }catch(e){ console.warn(`🧱 Wall bump load failed for ${imageFile.name}:`,e); }
 }
@@ -16708,7 +17370,7 @@ async function liveLoad(fileList){
     try{gj=JSON.parse(await f.text());}
     catch(err){showToast(`Parse error: ${f.name}`);await sleep(1800);continue;}
     if(!gj.features?.length)continue;
-    gj._filename=f.name;  // lets detectYear identify combined.geojson by name
+    gj._filename=_onlyMode?'pastforward:'+f.name:f.name;  // lets detectYear identify combined.geojson by name; ?only: dropped files join the main layer
     const kind=sniffGeoJSON(gj);
     if(kind==='water'){await buildWater(gj);}
     else if(kind==='building'){await prepareBuildings(gj);const n=await buildCity(gj);totalBuildings+=n;buildLayerBar();}
@@ -16794,8 +17456,7 @@ async function loadFiles(fileList){
   // Store FPS yaw/pitch for when F is pressed — faces azimuth 255° (WSW)
   yaw   = -START_AZ;
   pitch = 0;
-  applyCameraFromURL();  // overrides the above if ?lon=/lat=/az=/elev=/alt= are present
-  applyDateFromURL();    // overrides the date/time of day if ?year=/month=/day=/hours=/minutes= are present
+  reviewStartView(applyCameraFromURL(),applyDateFromURL());   // the URL's camera / date override the above
 }
 
 function setProgress(pct,msg){
@@ -16831,10 +17492,21 @@ renderer.render(scene,camera);
 
   window._demPrefetch=prefetchDEM(); window._demPrefetch.catch(()=>{});
   window._outerPrefetch=prefetchOuterDEM(); window._outerPrefetch.catch(()=>{});   // DEM downloads alongside the GeoJSON
+  // Bump maps download alongside too (applied before the build, below). ?off=bump: none (to find out whether they cost frame time)
+  window._bumpPrefetch=Promise.all((OFF.has('bump')?[]:CONFIG.dataFiles.bumpMapStems).map(async stem=>{
+    const fb=CONFIG.dataFiles.bumpFallbackDir;   // wall bumps live in ./images/ (brick, wood, lumber, + generated stone/iron/concrete/log); ./data/ second
+    let burl=fb?`${fb}/bump_${stem}.png`:`./data/bump_${stem}.png`;
+    try{
+      let bres=await fetch(burl+DATA_V);
+      if(!bres.ok&&fb){ burl=`./data/bump_${stem}.png`; bres=await fetch(burl+DATA_V); }
+      if(!bres.ok){ console.log(`🧱 Bump autoload: ${burl} → ${bres.status} (skipped)`); return null; }
+      return {stem,blob:await bres.blob()};
+    }catch(e){ console.warn(`🧱 Bump autoload error for ${burl}:`,e); return null; }
+  })).then(a=>a.filter(Boolean),()=>[]);
   let _fetched=0;
   const results=await Promise.all(AUTOLOAD.map(async url=>{
     try{
-      const res=await fetch(url+DATA_V);
+      const res=await fetch(_onlySet.has(url)?url+(url.includes('?')?'&':'?')+'v='+Date.now():url+DATA_V);
       if(!res.ok) return null;
       const gj=await res.json();
       setProgress(Math.round(++_fetched/AUTOLOAD.length*35),`Fetched ${url.split('/').pop()}…`);
@@ -16855,8 +17527,21 @@ renderer.render(scene,camera);
   setProgress(35,'Loading terrain…');await tick();
   await applyDEM();
   await initOuterTerrain();   // after the DEM: its seam follows the inner terrain
+  // Wall/roof bump maps BEFORE anything is built: each material then compiles once with its bump. They used to arrive after
+  // the first frame and set needsUpdate on every wall and roof material — dozens of shader recompiles on the main thread
+  // just as the view became usable (Mike, 2026-11-19: seconds of stutter after load that eventually went away).
+  setProgress(37,'Wall textures…');await tick();
+  for(const b of await window._bumpPrefetch){
+    const file=new File([b.blob],`bump_${b.stem}.png`,{type:'image/png'});
+    await applyWallBump(file,b.stem);
+    if(b.stem==='brick') await applyWallBump(file,'brick_veneer');   // veneer shares the brick relief
+  }
+  // the URL's camera / date (and ?review=1880's start) as soon as the ground heights are known, so the view opens there instead of
+  // over Upper Fort Garry and jumping once everything has loaded (Mike, 2026-11-13); if that fails, again at the end
+  let urlViewDone=false;
+  try{ reviewStartView(applyCameraFromURL(),applyDateFromURL()); urlViewDone=true; }catch(e){ console.warn('URL view, early:',e); }
   initDiedReview();           // ?review=died only
-  initLotReview();            // ?review=lots or ?review=mcp1880 only
+  initLotReview();            // ?review=lots, mcp1880 or 1880 only
   initGreen();               // OSM parks and mown grass, painted on the terrain (CONFIG.green)
   initFloodProtection();     // dikes / sandbagged areas the flood plane leaves dry (CONFIG.water.protection)
   initCityTiles();            // the city beyond the hand-built buildings (loads by distance, in tickCityTiles)
@@ -16872,11 +17557,12 @@ renderer.render(scene,camera);
   loadStorms();
   await loadEarlyVegetation();
   pcLoadFile();
+  { const rd=found.find(f=>sniffGeoJSON(f.gj)==='road'); if(rd) indexStreetFronts(rd.gj); }   // before the buildings: street-front windows
 
   for(let i=0;i<found.length;i++){
     const{url,gj}=found[i];
     setProgress(40+Math.round(i/found.length*60),`Loading ${url.split('/').pop()}…`);await tick();
-    gj._filename=url;  // lets detectYear identify combined.geojson by name
+    gj._filename=_onlySet.has(url)?'pastforward:'+url:url;  // ?only= files join the main layer; lets detectYear identify combined.geojson by name
     const kind=sniffGeoJSON(gj);
     if(kind==='water')        await buildWater(gj);
     else if(kind==='building'){
@@ -16893,8 +17579,16 @@ renderer.render(scene,camera);
   initFloes();
   if(cityHazeGroup) buildHazeSources();   // now rails (yards) are loaded too
   applySeason(true);
-  setProgress(100,'Done.');await tick();
-  document.getElementById('loading').style.display='none';
+  // Compile every visible material's shader now, behind the loading screen, rather than one by one in the first frames
+  // (each first compile blocks the main thread; KHR_parallel_shader_compile lets compileAsync overlap them where supported).
+  setProgress(99,'Preparing shaders…');await tick();
+  try{
+    const t0=performance.now(), p0=renderer.info.programs?.length??0;
+    const job=renderer.compileAsync?renderer.compileAsync(scene,camera):Promise.resolve(renderer.compile(scene,camera));
+    await Promise.race([job,sleep(CONFIG.shaderWarmupMaxMs??20000)]);
+    console.log(`Shader warm-up: ${(renderer.info.programs?.length??0)-p0} programs in ${(performance.now()-t0).toFixed(0)} ms`);
+  }catch(e){ console.warn('Shader warm-up failed:',e); }
+  setProgress(100,'Preparing the scene…');await tick();
   document.getElementById('hud').style.display='block';
   document.getElementById('tod-control').style.display='flex';
   document.getElementById('winter-btn').style.display='block';
@@ -16909,6 +17603,32 @@ renderer.render(scene,camera);
   buildCityHaze();
   setTimeOfDay(parseFloat(document.getElementById('tod-slider').value||CONFIG.start.timeOfDay));
   window._layerGroups=layerGroups;  // debug: inspect in console
+  // The first frames do one-off work: lazy builds (shanties, oxbow, park features, animals), shaders the warm-up can't reach
+  // (shadow depth, objects made in those frames). Let them run behind the loading screen until frames come quickly, so the
+  // view doesn't open frozen (Mike, 2026-11-19). Gives up after CONFIG.firstFramesMaxMs.
+  // Stand-ins for things that only appear later (streamed in as the view moves), drawn in these first frames so their shaders,
+  // shadow-depth ones included, compile now: one degenerate triangle each, never culled, removed afterwards.
+  const _warm=[];
+  { const add=(mat,attrs,depth)=>{ const g=new THREE.BufferGeometry();
+      for(const [k,[A,n,norm]] of Object.entries(attrs)) g.setAttribute(k,new A(n*3,n,norm));   // 3 vertices of zeros
+      g.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(9),3)); g.setIndex([0,1,2]);
+      const m=new THREE.Mesh(g,mat); m.frustumCulled=false; m.receiveShadow=true; if(depth){ m.castShadow=true; m.customDepthMaterial=depth; }
+      m.position.copy(orbit.target); m.updateMatrixWorld(); scene.add(m); _warm.push(m); };
+    try{
+      if(cityTiles?.mat) add(cityTiles.mat,{color:[THREE.Uint8BufferAttribute,4,true],aLife:[THREE.Uint16BufferAttribute,2],aW:[THREE.Float32BufferAttribute,4]},
+        CONFIG.cityTiles.castShadow!==false?collapseDepthMaterial():null);   // city tiles (cityTiles4: the biggest shader, compiled ~1 s late on Mike's PC)
+    }catch(e){ console.warn('warm-up stand-ins:',e); }
+  }
+  // Also until the yards, parks, cemeteries, airport and headstones are built (tickGrounds; Mike's log 2026-11-19: 25–60 ms a
+  // frame for ~8 s after the view opened, then a 1 s block) — they finish here with a bigger per-frame budget (_bootFrames).
+  window._bootFrames=true;
+  const groundsPending=()=>_demLoaded&&(earlyYards.length||cemetery)&&!_groundDone;
+  { const t0=performance.now(), max=CONFIG.firstFramesMaxMs??30000; let quick=0, prev=t0, n=0;
+    while((quick<3||groundsPending())&&performance.now()-t0<max){ const now=await new Promise(r=>requestAnimationFrame(r)); quick=now-prev<100?quick+1:0; prev=now; n++; }
+    window._bootFrames=false;
+    console.log(`First frames behind the loading screen: ${n} in ${(performance.now()-t0).toFixed(0)} ms${groundsPending()?' (grounds still building)':''}`); }
+  for(const m of _warm){ scene.remove(m); m.geometry.dispose(); }
+  document.getElementById('loading').style.display='none';
 
   // ── Facade manifest ───────────────────────────────────────────────
   // ./data/facades.json: array of filenames, images loaded from ./images/
@@ -16939,26 +17659,23 @@ renderer.render(scene,camera);
     }
   }catch(e){/* no manifest — silent */}
 
-  // ── Auto-load bump maps from ./data/ ─────────────────────────────
-  // Silently skips any that are absent.  Keyed by material name stem.
-  const AUTOLOAD_BUMPS = OFF.has('bump')?[]:CONFIG.dataFiles.bumpMapStems;   // ?off=bump: no wall/roof relief (to find out whether it costs frame time)
-  for(const stem of AUTOLOAD_BUMPS){
-    let burl=`./data/bump_${stem}.png`;
-    try{
-      let bres=await fetch(burl+DATA_V);
-      const fb=CONFIG.dataFiles.bumpFallbackDir;   // wall bumps also live in ./images/ (brick, wood, lumber, + generated stone/iron/concrete/log)
-      if(!bres.ok&&fb){ burl=`${fb}/bump_${stem}.png`; bres=await fetch(burl+DATA_V); }
-      if(!bres.ok){ console.log(`🧱 Bump autoload: ${burl} → ${bres.status} (skipped)`); continue; }
-      const blob=await bres.blob();
-      const file=new File([blob],`bump_${stem}.png`,{type:'image/png'});
-      console.log(`🧱 Bump autoload: ${burl} → fetched (${(blob.size/1024).toFixed(1)}KB), applying…`);
-      await applyWallBump(file, stem);
-      if(stem==='brick') await applyWallBump(file,'brick_veneer');   // veneer shares the brick relief
-    }catch(e){ console.warn(`🧱 Bump autoload error for ${burl}:`,e); }
-  }
-  applyCameraFromURL();  // ?lon=/lat=/az=/elev=/alt= — no-op if none are present
-  applyDateFromURL();    // ?year=/month=/day=/hours=/minutes= — no-op if none are present
+  // (bump maps: fetched with the GeoJSON and applied before the build — see _bumpPrefetch above)
+  if(!urlViewDone) reviewStartView(applyCameraFromURL(),applyDateFromURL());   // ?lon=/lat=/az=/elev=/alt=, ?year=/month=/day=/hours=/minutes= — no-op if none
 })();
+
+// ── Live link with Planimetro (?live) — see live.js ─────────────────────
+if(new URLSearchParams(location.search).has('live')){
+  window.__pfEnv={THREE,scene,camera,renderer,CONFIG,project,unproject,sampleTerrainY,buildingYearUniform,floorH,yearFrac,parseDateFrac,NO_BORN,NO_DIED,
+    getDate:()=>currentViewDate, setDate:d=>setCurrentViewDate(d), firstVisibleHitInfo, pcOpenImage, showToast:m=>{ try{ showToast(m); setTimeout(()=>showToast(null),1800); }catch(e){} },
+    unproject, getMeshes:()=>buildingMeshes,
+    // put the camera at a solved pose: world position, heading (° clockwise from north), pitch (°), window vertical FoV (°)
+    setPose:(x,y,z,az,el,fov)=>{ const a=az*Math.PI/180, e=el*Math.PI/180, dir=new THREE.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),-Math.cos(a)*Math.cos(e));
+      camera.fov=fov; camera.updateProjectionMatrix(); if(PC.el){ PC.cardFov=fov; PC.setFov(fov); pcSetShift(0); }
+      camera.position.set(x,y,z); if(fpsMode){ yaw=-a; pitch=e; } else { orbit.target.copy(camera.position).addScaledVector(dir,Math.max(30,(orbit.minDistance||0)+1)); orbit.update(); } },
+    hiddenUids:_liveHidden, rowsOf:k=>_uidRows.get(String(k)),
+    getRow:i=>bldRows.slice(i*BLD_STRIDE,i*BLD_STRIDE+2), setRowLife:(i,b,d)=>{ bldRows[i*BLD_STRIDE]=b; bldRows[i*BLD_STRIDE+1]=d; }, refreshTable:refreshBuildingTable};
+  import('./live.js?'+Date.now()).then(m=>m.init(window.__pfEnv)).catch(e=>console.error('[live] could not start',e));
+}
 </script>
 
 <!-- Mobile touch controls -->

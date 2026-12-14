@@ -1,0 +1,334 @@
+[
+ {
+  "issue": "other",
+  "date": "1900-07-01",
+  "year": 1900.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "28ff3f00-221d-4b73-ba03-8e258c140932",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1890-02-19",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.144071,
+   "lat": 49.900311
+  },
+  "note": "each tooth of the building should have a  2ndary ridge along it."
+ },
+ {
+  "issue": "other",
+  "date": "1901-04-15",
+  "year": 1901.29,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a821131b-76aa-4330-913b-e6ed7724cac9",
+   "name": "Holt Block: market hotel",
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1882-09-14",
+   "died": null,
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.141533,
+   "lat": 49.900007
+  },
+  "note": "In 1900 this was the globe hotel as per photo"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1901-04-15",
+  "year": 1901.29,
+  "building": {
+   "layer": "ground",
+   "lon": -97.141508,
+   "lat": 49.899883
+  }
+ },
+ {
+  "issue": "missing_building",
+  "date": "1901-05-15",
+  "year": 1901.37,
+  "building": {
+   "layer": "ground",
+   "lon": -97.144006,
+   "lat": 49.900649
+  }
+ },
+ {
+  "issue": "missing_building",
+  "date": "1901-05-15",
+  "year": 1901.37,
+  "building": {
+   "layer": "ground",
+   "lon": -97.144012,
+   "lat": 49.90064
+  },
+  "note": "there is a building (church? fire hall?) with tower on the SE corner about here in 1900. Ask about it and I will provide screenshoot."
+ },
+ {
+  "issue": "roof",
+  "date": "1901-05-15",
+  "year": 1901.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "f7852d29-a23a-4510-8fb1-0c431b91e467",
+   "name": "market",
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1885-08-15",
+   "died": "1964-07-01",
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.140542,
+   "lat": 49.899629
+  },
+  "roof": "gabled",
+  "note": "with three short round towers evenly spaced along it"
+ },
+ {
+  "issue": "other",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "2ebfe808-8f5e-4236-b6c3-d7d17d930823",
+   "name": "Drugs AND Hardware",
+   "address": null,
+   "source": "sheet6_buildings.geojson",
+   "born": "1885-11-20",
+   "died": null,
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.140511,
+   "lat": 49.900176
+  },
+  "note": "this should be a three storry brick building with a twin to its immediatesouth."
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "c675cfeb-6329-4744-8cd5-671e196b6414",
+   "name": "DWG",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1880-08-01",
+   "died": "1904-07-06",
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.140282,
+   "lat": 49.900105
+  }
+ },
+ {
+  "issue": "other",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "c675cfeb-6329-4744-8cd5-671e196b6414",
+   "name": "DWG",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1880-08-01",
+   "died": "1904-07-06",
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.140282,
+   "lat": 49.900105
+  },
+  "note": "should be a 2 story flat top building here and the open space immediately south"
+ },
+ {
+  "issue": "height",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "171e91a0-3368-4b37-9c37-5a4506d11d79",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1899-11-09",
+   "died": null,
+   "floors": 4,
+   "material": "brick",
+   "lon": -97.141715,
+   "lat": 49.899465
+  },
+  "floors": 3.5,
+  "note": "half floor has a flat top mansard roof"
+ },
+ {
+  "issue": "other",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "d6ce2cd5-9bf3-4388-a881-759f5aaea320",
+   "name": "extremes block: Implements and bank of Hamilton and harvesters implements and frosten wood machinery and warehouse",
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1898-08-12",
+   "died": null,
+   "floors": 4,
+   "material": "brick",
+   "lon": -97.141273,
+   "lat": 49.900346
+  },
+  "note": "this should be 2 distinct buildings the north side being 3 floors and the south 4. Divide roughly equally N-S"
+ },
+ {
+  "issue": "colour",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "22e8cd2a-d224-44d9-a8e8-9bb6e35c2ee3",
+   "name": "Wesley Church",
+   "address": null,
+   "source": "Goads_1906_Everything_wip_StMarys_H_Trinity_details_2026-06-05_0406.geojson",
+   "born": "1899-12-27",
+   "died": null,
+   "floors": 5,
+   "material": "brick",
+   "lon": -97.150508,
+   "lat": 49.902364
+  },
+  "colour": "#976051",
+  "was": "#b7b0a3"
+ },
+ {
+  "issue": "roof",
+  "date": "1900-05-15",
+  "year": 1900.37,
+  "building": {
+   "layer": "pfviewer",
+   "id": "466e0fc0-3734-4af7-865b-bedc2a90eaed",
+   "name": "Collegiate Institute",
+   "address": null,
+   "source": "goad_1906_sheet_65.geojson",
+   "born": "1892-01-01",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.153,
+   "lat": 49.902714
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "roof",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "ad330ccf-a103-49e8-992b-5b460d4a6aa6",
+   "name": "Central school number one",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1892-09-20",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.146372,
+   "lat": 49.900586
+  },
+  "roof": "other (see note)",
+  "note": "cross gables"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "ground",
+   "lon": -97.14783,
+   "lat": 49.901336
+  },
+  "note": "in 1900 there is a row of townhouse style homes/appartments running NS here . NS gables with two dormers on EW sides, three identical buildings . possibly attacked on 1st floor, or maybe detached.Like three houses same style."
+ },
+ {
+  "issue": "missing_building",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "ground",
+   "lon": -97.150747,
+   "lat": 49.903427
+  },
+  "note": "large building e-w 1.5 stories with many dormers along EW sides. Looks like it runs from NS centre of block to N side. Has about 12 dormers on the EW sides."
+ },
+ {
+  "issue": "geometry",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "4be498da-9698-4f92-963b-76b68f74c05c",
+   "name": null,
+   "address": "401 ELGIN AVENUE",
+   "source": "1.geojson",
+   "born": "1891-03-01",
+   "died": null,
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.144646,
+   "lat": 49.901917
+  },
+  "note": "by 1900 there should be  alarger house here, covering this footprint and the space to the west. 2.5 stories with dormers and mansarrd roof."
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "3e077063-5d05-424c-b4ef-b34acfd5b213",
+   "name": "Carriage workshop and blacksmith",
+   "address": null,
+   "source": "1.geojson",
+   "born": "1886-01-03",
+   "died": null,
+   "floors": 2,
+   "material": "wood_industrial",
+   "lon": -97.141634,
+   "lat": 49.900984
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "pfviewer",
+   "id": "3e077063-5d05-424c-b4ef-b34acfd5b213",
+   "name": "Carriage workshop and blacksmith",
+   "address": null,
+   "source": "1.geojson",
+   "born": "1886-01-03",
+   "died": null,
+   "floors": 2,
+   "material": "wood_industrial",
+   "lon": -97.141634,
+   "lat": 49.900984
+  },
+  "note": "by 1900 this and the space to the E and the next building to the E should al be 3 store flat tops."
+ },
+ {
+  "issue": "missing_building",
+  "date": "1901-07-15",
+  "year": 1901.54,
+  "building": {
+   "layer": "ground",
+   "lon": -97.140442,
+   "lat": 49.89987
+  },
+  "note": "thre should be a road running east-west in this lot north of market"
+ }
+]

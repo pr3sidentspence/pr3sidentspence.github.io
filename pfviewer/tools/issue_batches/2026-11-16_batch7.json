@@ -1,0 +1,163 @@
+[
+ {
+  "issue": "roof",
+  "date": "1900-12-19",
+  "year": 1900.97,
+  "building": {
+   "layer": "pfviewer",
+   "id": "28ff3f00-221d-4b73-ba03-8e258c140932",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1890-02-19",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.144071,
+   "lat": 49.900311
+  },
+  "roof": "other (see note)",
+  "note": "THE NORTH SIDE DORMERS SHOULD HAVE PEAKS AS HIGH AS THE CURRENT SOUTH SIDE ONES."
+ },
+ {
+  "issue": "missing_building",
+  "date": "1880-08-02",
+  "year": 1880.58,
+  "building": {
+   "layer": "ground",
+   "lon": -97.134102,
+   "lat": 49.888362
+  },
+  "note": "IN 1881 THERE WAS a small square footprint building 1 floor with a pyramidal roof"
+ },
+ {
+  "issue": "geometry",
+  "date": "1880-08-02",
+  "year": 1880.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "d5aca68e-7f17-479d-a6a6-1143561a6af6",
+   "name": "HBC Offices",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1880-08-01",
+   "died": "1901-08-03",
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.135044,
+   "lat": 49.888324
+  },
+  "note": "East wall has 5 columns of windows the center column is offset slightly more to the easy and has an extra floor and an arched doorway with steps in place of lower window."
+ },
+ {
+  "issue": "other",
+  "date": "1880-08-02",
+  "year": 1880.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "ec0da9be-a369-42ff-aa59-989d3c27e96c",
+   "name": "Upper Fort Garry Original SEW Wall",
+   "address": null,
+   "source": "UFG_George_Bryce.geojson",
+   "born": "1837-06-01",
+   "died": "1881-06-01",
+   "floors": 2,
+   "material": "stone",
+   "lon": -97.133868,
+   "lat": 49.887382
+  },
+  "note": "By 1880 it looks like the entire East wall was replaced with fence running from NE corner of that building (where fence already terminates) al the way to the NW bastion"
+ },
+ {
+  "issue": "roof",
+  "date": "1883-08-02",
+  "year": 1883.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "76d56643-e99d-4363-942f-ab15641c8f68",
+   "name": "Dominion Lands Office",
+   "address": null,
+   "source": "Goad_1906_Sheet_2_Finished.geojson",
+   "born": "1874-06-01",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.136338,
+   "lat": 49.890806
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "roof",
+  "date": "1883-08-02",
+  "year": 1883.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "e22a4b83-db39-41fe-b4b3-fdc9d334baa3",
+   "name": "Customs Wharehouse Express Department",
+   "address": null,
+   "source": "Goad_1906_Sheet_2_Finished.geojson",
+   "born": "1876-04-01",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.136211,
+   "lat": 49.890482
+  },
+  "roof": "mansard",
+  "note": "with dormers and 4 square substantial chimneys"
+ },
+ {
+  "issue": "height",
+  "date": "1883-08-02",
+  "year": 1883.58,
+  "building": {
+   "layer": "pfviewer",
+   "id": "bd2f1560-20a7-4a2c-8235-0f91ed6540c6",
+   "name": "Post Office AND Savings Bank ANDGovernment offices",
+   "address": null,
+   "source": "blks_6_10.geojson",
+   "born": "1876-08-01",
+   "died": "1927-08-17",
+   "floors": 4,
+   "material": "brick",
+   "lon": -97.138278,
+   "lat": 49.897243
+  },
+  "floors": 2,
+  "note": "looks like 2 double tall floors, and a mansard roof with a larke front \"dormer\" like structure. Also two large rectangular brick chimneys near S wall"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1912-08-02",
+  "year": 1912.58,
+  "building": {
+   "layer": "ground",
+   "lon": -97.147374,
+   "lat": 49.886264
+  },
+  "note": "an 1889 illustration shows the courthouse here by now. Not sure if accurate"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1890-01-01",
+  "year": 1890,
+  "building": {
+   "layer": "ground",
+   "lon": -97.144838,
+   "lat": 49.896949
+  },
+  "note": "winnipeg opera house photoed here in 1890 (died by fire in 1926)"
+ },
+ {
+  "issue": "missing_building",
+  "date": "1875-10-01",
+  "year": 1875.75,
+  "building": {
+   "layer": "ground",
+   "lon": -97.127879,
+   "lat": 49.906499
+  },
+  "note": "Barber House born 1862, still standing"
+ }
+]

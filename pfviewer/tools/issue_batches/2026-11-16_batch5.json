@@ -1,0 +1,805 @@
+[
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "38546c2a-ff5b-4391-a467-73156d7ed951",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38B.geojson",
+   "born": "1905-12-28",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142943,
+   "lat": 49.882957
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "98c7a0e0-df5c-4565-99dc-5468b516ec3d",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38B.geojson",
+   "born": "1889-11-08",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.14208,
+   "lat": 49.883572
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "3e9d9f0e-4484-4d8d-a487-0ecee4a554bb",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38B.geojson",
+   "born": "1903-12-23",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.141869,
+   "lat": 49.883704
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "df3c6d31-8fe0-4146-ba86-b95754448a04",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38B.geojson",
+   "born": "1900-09-23",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.141659,
+   "lat": 49.883781
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "0d9a7720-595e-43f6-b5da-b5e383ad1195",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38B.geojson",
+   "born": "1905-04-18",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.141529,
+   "lat": 49.883863
+  }
+ },
+ {
+  "issue": "other",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "city",
+   "id": "city:-1_1:5",
+   "osm": "way/32554343",
+   "name": "Colonial House",
+   "kind": "apartments",
+   "basis": "neighbours",
+   "born": 1946,
+   "died": null,
+   "height": 9.6,
+   "lon": -97.141802,
+   "lat": 49.884334
+  },
+  "note": "The connecting portion between the two wings should only be 1 floor"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "64ef5b7a-2514-45bf-bfdf-d013b4bd58ee",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_38B.geojson",
+   "born": "1905-12-28",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142283,
+   "lat": 49.883969
+  }
+ },
+ {
+  "issue": "roof",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a54979bf-0616-4095-9c5d-78fc2333f122",
+   "name": "Henry M. Belcher House",
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1900-06-14",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142696,
+   "lat": 49.884752
+  },
+  "roof": "hipped"
+ },
+ {
+  "issue": "roof",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "0a80b65d-0a9e-595e-9c51-67d2ad9f1755",
+   "name": "Michael Kelly House",
+   "address": "45 Edmonton Street",
+   "source": null,
+   "born": "1908-09-01",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.142838,
+   "lat": 49.885055
+  },
+  "roof": "hipped"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "e1bf4b7b-3713-46f7-9d6d-119c12c13e3e",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1905-08-02",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.142912,
+   "lat": 49.885172
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "f10560b6-265a-4072-9683-aa3438561ee1",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1904-10-15",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142973,
+   "lat": 49.8853
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "bf5e1e25-aad2-4a37-ae0f-c0ddfff0fa6d",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1905-04-07",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.143057,
+   "lat": 49.885445
+  }
+ },
+ {
+  "issue": "other",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "city",
+   "id": "city:-1_0:82",
+   "osm": "way/33193707",
+   "name": "Shawano Wapunong Building",
+   "kind": "commercial",
+   "basis": "manual",
+   "born": 1962,
+   "died": null,
+   "height": 24.6,
+   "lon": -97.143009,
+   "lat": 49.886636
+  },
+  "note": "south-eastern section about 50% of footprint should only be 1 floor"
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "364a9e53-2259-4306-abbf-c11fa6a940ef",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1888-10-28",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142016,
+   "lat": 49.886211
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "94f07b12-7c48-40f6-bcb4-83744d7b877e",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1904-01-08",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142021,
+   "lat": 49.886358
+  }
+ },
+ {
+  "issue": "should_be_dead",
+  "date": "2026-10-01",
+  "year": 2026.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "8d8321d3-ef9f-481d-a50c-3016afb4165b",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_39.geojson",
+   "born": "1905-12-28",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.142138,
+   "lat": 49.886491
+  }
+ },
+ {
+  "issue": "other",
+  "date": "1880-10-01",
+  "year": 1880.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "426da092-ce00-415e-953a-c57fc5c77f05",
+   "name": "The Rialto: Stables AND Tailoring AND Offices",
+   "address": null,
+   "source": "blks_6_10.geojson",
+   "born": "1880-08-01",
+   "died": null,
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.139536,
+   "lat": 49.89814
+  },
+  "note": "in 1878 this appears to have been Stobart Eden  & Co."
+ },
+ {
+  "issue": "other",
+  "date": "1871-10-03",
+  "year": 1871.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "12d8554e-eddb-4edd-aa87-c7018fe27608",
+   "name": "Grace Methodist Church",
+   "address": null,
+   "source": "McPhillips_1880_Sheet_20.geojson",
+   "born": "1871-09-17",
+   "died": "1880-12-01",
+   "floors": 1.5,
+   "material": "wood",
+   "lon": -97.13661,
+   "lat": 49.892941
+  },
+  "note": "ridge should run roughly east west"
+ },
+ {
+  "issue": "born_too_late",
+  "date": "1880-10-01",
+  "year": 1880.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "4bdcb348-7d16-41c9-bdee-d7bbc08358fc",
+   "name": "Baptist Church",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1880-08-01",
+   "died": "1904-01-27",
+   "floors": 2.5,
+   "material": "wood",
+   "lon": -97.138279,
+   "lat": 49.901293
+  }
+ },
+ {
+  "issue": "born_too_late",
+  "date": "1880-10-01",
+  "year": 1880.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "2704c4d2-8648-46de-91e1-485564c2412c",
+   "name": "Baptist Church Vestibule",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1880-08-01",
+   "died": "1904-01-27",
+   "floors": 1,
+   "material": "wood",
+   "lon": -97.138324,
+   "lat": 49.901234
+  }
+ },
+ {
+  "issue": "height",
+  "date": "1880-10-01",
+  "year": 1880.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "84db4e3e-d37e-4ecc-8b36-6d14a1f58ef1",
+   "name": "Rossin House",
+   "address": null,
+   "source": "tools/review_2026_11_10.py",
+   "born": "1878-03-01",
+   "died": "1902-04-24",
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.139588,
+   "lat": 49.898882
+  },
+  "floors": 2.5
+ },
+ {
+  "issue": "geometry",
+  "date": "1871-10-01",
+  "year": 1871.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "4aa13f65-1c35-46d5-9d61-2e2b74b52483",
+   "name": "Grace Methodist Church",
+   "address": null,
+   "source": "McPhillips_1880_Sheet_20.geojson",
+   "born": "1871-09-17",
+   "died": "1880-12-01",
+   "floors": 2,
+   "material": "wood",
+   "lon": -97.13661,
+   "lat": 49.892941
+  },
+  "note": "the central part of the large structure is from 1871 but the wings extending N and S are from 1877."
+ },
+ {
+  "issue": "other",
+  "date": "1871-10-01",
+  "year": 1871.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "12d8554e-eddb-4edd-aa87-c7018fe27608",
+   "name": "Grace Methodist Church",
+   "address": null,
+   "source": "McPhillips_1880_Sheet_20.geojson",
+   "born": "1871-09-17",
+   "died": "1880-12-01",
+   "floors": 1.5,
+   "material": "wood",
+   "lon": -97.13661,
+   "lat": 49.892941
+  },
+  "note": "this is the corrrect 1871 footprint."
+ },
+ {
+  "issue": "roof",
+  "date": "1871-10-01",
+  "year": 1871.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "fd286b2d-c949-45eb-96b2-0d4246cd7965",
+   "name": "Grace Methodist Church",
+   "address": null,
+   "source": "McPhillips_1880_Sheet_20.geojson",
+   "born": "1871-09-17",
+   "died": "1880-12-01",
+   "floors": 1,
+   "material": "wood",
+   "lon": -97.136729,
+   "lat": 49.892929
+  },
+  "roof": "gabled",
+  "note": "should be ridge running 90deg to this"
+ },
+ {
+  "issue": "hero",
+  "date": "1902-01-01",
+  "year": 1902,
+  "building": {
+   "layer": "pfviewer",
+   "id": "fd7b0f6b-6208-485f-95fa-996ef33c1d6e",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_20.geojson",
+   "born": "1895-05-12",
+   "died": null,
+   "floors": 4,
+   "material": "brick",
+   "lon": -97.145268,
+   "lat": 49.902266
+  },
+  "note": "this is a church with tower"
+ },
+ {
+  "issue": "roof",
+  "date": "1902-01-01",
+  "year": 1902,
+  "building": {
+   "layer": "pfviewer",
+   "id": "f7336f32-d3ee-400c-88ae-5b5b9da52594",
+   "name": "Central school number one",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1899-02-12",
+   "died": null,
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.146299,
+   "lat": 49.900564
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "height",
+  "date": "1902-01-01",
+  "year": 1902,
+  "building": {
+   "layer": "pfviewer",
+   "id": "ad330ccf-a103-49e8-992b-5b460d4a6aa6",
+   "name": "Central school number one",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1892-09-20",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.146372,
+   "lat": 49.900586
+  },
+  "floors": 2,
+  "note": "Much higher floors"
+ },
+ {
+  "issue": "height",
+  "date": "1902-01-01",
+  "year": 1902,
+  "building": {
+   "layer": "pfviewer",
+   "id": "f7336f32-d3ee-400c-88ae-5b5b9da52594",
+   "name": "Central school number one",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1899-02-12",
+   "died": null,
+   "floors": 3,
+   "material": "brick",
+   "lon": -97.146299,
+   "lat": 49.900564
+  },
+  "floors": 3,
+  "note": "Much higher floors"
+ },
+ {
+  "issue": "born_too_early",
+  "date": "1902-01-01",
+  "year": 1902,
+  "building": {
+   "layer": "pfviewer",
+   "id": "1b001f17-b6cb-4a74-8ebd-54924a3e5893",
+   "name": "Confectionery under construction August 1906",
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1892-01-03",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.142778,
+   "lat": 49.90025
+  }
+ },
+ {
+  "issue": "roof",
+  "date": "1902-01-01",
+  "year": 1902,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a7488d08-949d-4298-91f3-5742c14b0eb5",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1902-02-11",
+   "died": "1915-10-02",
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.145278,
+   "lat": 49.900021
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "other",
+  "date": "1915-07-01",
+  "year": 1915.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "e3f26734-3b4f-4405-88fe-22759b7d6164",
+   "name": null,
+   "address": null,
+   "source": "goad_1906_sheet_65.geojson",
+   "born": "1880-01-02",
+   "died": null,
+   "floors": 4.5,
+   "material": "brick",
+   "lon": -97.152903,
+   "lat": 49.902684
+  },
+  "note": "Tower of Collegiate Institute"
+ },
+ {
+  "issue": "born_too_late",
+  "date": "1915-07-01",
+  "year": 1915.5,
+  "building": {
+   "layer": "pfviewer",
+   "id": "466e0fc0-3734-4af7-865b-bedc2a90eaed",
+   "name": "Collegiate Institute",
+   "address": null,
+   "source": "goad_1906_sheet_65.geojson",
+   "born": "1905-12-28",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.153,
+   "lat": 49.902714
+  }
+ },
+ {
+  "issue": "roof",
+  "date": "1900-10-01",
+  "year": 1900.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "28ff3f00-221d-4b73-ba03-8e258c140932",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1890-02-19",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.144071,
+   "lat": 49.900311
+  },
+  "roof": "flat"
+ },
+ {
+  "issue": "roof",
+  "date": "1900-10-01",
+  "year": 1900.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "28ff3f00-221d-4b73-ba03-8e258c140932",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1890-02-19",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.144071,
+   "lat": 49.900311
+  },
+  "roof": "other (see note)",
+  "note": "gabled running ridge E-W with 6 dormers"
+ },
+ {
+  "issue": "born_too_late",
+  "date": "1906-10-01",
+  "year": 1906.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "b076cff7-be06-4e53-ac1c-4f40ffcfe2f6",
+   "name": "Chinese Restaurant and Chinese stable",
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1904-05-06",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.143615,
+   "lat": 49.900135
+  }
+ },
+ {
+  "issue": "other",
+  "date": "1906-10-01",
+  "year": 1906.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "b076cff7-be06-4e53-ac1c-4f40ffcfe2f6",
+   "name": "Chinese Restaurant and Chinese stable",
+   "address": null,
+   "source": "Goad_1906_Sheet_15_17_Fin_2026-05-02_0331.geojson",
+   "born": "1904-05-06",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.143615,
+   "lat": 49.900135
+  },
+  "note": "present in 1900 photo"
+ },
+ {
+  "issue": "roof",
+  "date": "1906-10-01",
+  "year": 1906.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "a7488d08-949d-4298-91f3-5742c14b0eb5",
+   "name": null,
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1902-02-11",
+   "died": "1915-10-02",
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.145278,
+   "lat": 49.900021
+  },
+  "roof": "mansard"
+ },
+ {
+  "issue": "born_too_late",
+  "date": "1904-10-01",
+  "year": 1904.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "409cf898-aa1e-44ff-9f15-1c550a0490db",
+   "name": "Central school No. 2",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1904-04-20",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.147177,
+   "lat": 49.900843
+  }
+ },
+ {
+  "issue": "other",
+  "date": "1904-10-01",
+  "year": 1904.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "409cf898-aa1e-44ff-9f15-1c550a0490db",
+   "name": "Central school No. 2",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1904-04-20",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.147177,
+   "lat": 49.900843
+  },
+  "note": "seen in 1900 photo"
+ },
+ {
+  "issue": "height",
+  "date": "1904-10-01",
+  "year": 1904.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "4cf5cd45-c006-41cb-8b66-d23092d15bb1",
+   "name": "Normal School",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1904-07-20",
+   "died": null,
+   "floors": 2.5,
+   "material": "stone",
+   "lon": -97.147864,
+   "lat": 49.901262
+  },
+  "floors": 2.5
+ },
+ {
+  "issue": "roof",
+  "date": "1904-10-01",
+  "year": 1904.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "4cf5cd45-c006-41cb-8b66-d23092d15bb1",
+   "name": "Normal School",
+   "address": null,
+   "source": "Goad_1906_Sheet_17.geojson",
+   "born": "1904-07-20",
+   "died": null,
+   "floors": 2.5,
+   "material": "stone",
+   "lon": -97.147864,
+   "lat": 49.901262
+  },
+  "roof": "gabled"
+ },
+ {
+  "issue": "other",
+  "date": "1905-10-01",
+  "year": 1905.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "46274389-8b14-4786-a9d3-3b2650d189c8",
+   "name": "Wesley Church",
+   "address": null,
+   "source": "goad_1906_sheet_65.geojson",
+   "born": "1904-10-17",
+   "died": null,
+   "floors": 2.5,
+   "material": "brick",
+   "lon": -97.15046,
+   "lat": 49.902265
+  },
+  "note": "seems odd"
+ },
+ {
+  "issue": "other",
+  "date": "1906-10-01",
+  "year": 1906.75,
+  "building": {
+   "layer": "pfviewer",
+   "id": "2da40176-70c8-5216-9f6a-3cc1ae4b01cf",
+   "name": "Manitoba Medical College (University of Manitoba Faculty of Medicine)",
+   "address": "750 Bannatyne Avenue",
+   "source": null,
+   "born": "1905-10-18",
+   "died": null,
+   "floors": 2,
+   "material": "brick",
+   "lon": -97.160908,
+   "lat": 49.904263
+  },
+  "note": "there is something about this size iin a 1900 pohoto"
+ }
+]
