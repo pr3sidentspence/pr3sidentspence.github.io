@@ -107,11 +107,3489 @@
     "https://mhs.mb.ca/docs/pageant/22/winnipegcityhalls.shtml",
     "https://www.winnipeg.ca/people-culture/our-city-our-stories/history-winnipegs-three-city-halls"
    ],
-   "notes": "The 1886 \"Gingerbread\" City Hall was demolished in 1962 (month not found; mid-year placeholder); the new Civic Centre opened 5 Oct 1964. The second (\"Gingerbread\") City Hall: corner stone July 1884, completed 1886 (https://mhs.mb.ca/docs/pageant/22/winnipegcityhalls.shtml); was 1876 from the 1880 match with the first hall, which stood beside it (tools/city_halls.py)."
+   "notes": "The 1886 \"Gingerbread\" City Hall was demolished in 1962 (month not found; mid-year placeholder); the new Civic Centre opened 5 Oct 1964. The second (\"Gingerbread\") City Hall: corner stone July 1884, completed 1886 (https://mhs.mb.ca/docs/pageant/22/winnipegcityhalls.shtml); was 1876 from the 1880 match with the first hall, which stood beside it (tools/city_halls.py). Mike 2026-12-19: merged with 01466c2f (its 5 pieces are phases here) so one facade photo can span the whole frontage; 13 pieces (tools/city_hall_pieces_2026_12_19.py). Mike 2026-12-19: merged with 01466c2f (its 5 pieces are phases here) so one facade photo can span the whole frontage; 23 pieces (tools/city_hall_pieces_2026_12_19.py). Mike 2026-12-19: front double stair = phases of this building (was e5129cb0; tools/city_hall_stairs_2026_12_19.py, run after city_hall_pieces).",
+   "phases": [
+    {
+     "phase": "City Hall piece A1",
+     "floors": 3.846,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.14006000897677,
+         49.89936296051638
+        ],
+        [
+         -97.13998256442379,
+         49.89933820977315
+        ],
+        [
+         -97.13995040268985,
+         49.89937996208722
+        ],
+        [
+         -97.14002784395674,
+         49.89940471178024
+        ],
+        [
+         -97.14006000897677,
+         49.89936296051638
+        ]
+       ]
+      ]
+     },
+     "roof_type": "hipped",
+     "roof_height": 2.44,
+     "roof_color": "slate"
+    },
+    {
+     "phase": "City Hall corner tower A1: dome",
+     "floors": 5.153,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.14004082758903,
+         49.89936593569938
+        ],
+        [
+         -97.13999048862959,
+         49.89934984771628
+        ],
+        [
+         -97.13996958350253,
+         49.899376986720426
+        ],
+        [
+         -97.14001992032601,
+         49.89939307402089
+        ],
+        [
+         -97.14004082758903,
+         49.89936593569938
+        ]
+       ]
+      ]
+     },
+     "roof_type": "dome",
+     "roof_height": 2.13,
+     "roof_color": "slate",
+     "no_facade": true
+    },
+    {
+     "phase": "City Hall corner tower A1: finial",
+     "floors": 5.661,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.14001616580478,
+         49.89936976093467
+        ],
+        [
+         -97.14000067689419,
+         49.899364810786025
+        ],
+        [
+         -97.1399942445474,
+         49.89937316124884
+        ],
+        [
+         -97.14000973280078,
+         49.899378111187445
+        ],
+        [
+         -97.14001616580478,
+         49.89936976093467
+        ]
+       ]
+      ]
+     },
+     "roof_type": "pyramid",
+     "roof_height": 1.83,
+     "roof_color": "slate",
+     "no_facade": true
+    },
+    {
+     "phase": "City Hall piece A2",
+     "floors": 3.846,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13999910342035,
+         49.89944201795064
+        ],
+        [
+         -97.13992166508967,
+         49.89941726919602
+        ],
+        [
+         -97.13987710510598,
+         49.89947511689904
+        ],
+        [
+         -97.1399545388838,
+         49.8994998641986
+        ],
+        [
+         -97.13999910342035,
+         49.89944201795064
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "phase": "City Hall piece A3",
+     "floors": 3.846,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13992579834742,
+         49.899537170369
+        ],
+        [
+         -97.13984836750582,
+         49.89951242400784
+        ],
+        [
+         -97.13981580928959,
+         49.89955469103462
+        ],
+        [
+         -97.13989314540864,
+         49.8995795549676
+        ],
+        [
+         -97.13992579834742,
+         49.899537170369
+        ]
+       ]
+      ]
+     },
+     "roof_type": "hipped",
+     "roof_height": 2.44,
+     "roof_color": "slate"
+    },
+    {
+     "phase": "City Hall corner tower A3: dome",
+     "floors": 5.153,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13990654197407,
+         49.89954024677302
+        ],
+        [
+         -97.13985621192704,
+         49.89952416163826
+        ],
+        [
+         -97.13983504908649,
+         49.899551635205675
+        ],
+        [
+         -97.13988531756387,
+         49.89956779676211
+        ],
+        [
+         -97.13990654197407,
+         49.89954024677302
+        ]
+       ]
+      ]
+     },
+     "roof_type": "dome",
+     "roof_height": 2.13,
+     "roof_color": "slate",
+     "no_facade": true
+    },
+    {
+     "phase": "City Hall corner tower A3: finial",
+     "floors": 5.661,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13988178377978,
+         49.89954420214961
+        ],
+        [
+         -97.13986629761146,
+         49.89953925287738
+        ],
+        [
+         -97.13985978596821,
+         49.89954770628274
+        ],
+        [
+         -97.13987525319202,
+         49.89955267906934
+        ],
+        [
+         -97.13988178377978,
+         49.89954420214961
+        ]
+       ]
+      ]
+     },
+     "roof_type": "pyramid",
+     "roof_height": 1.83,
+     "roof_color": "slate",
+     "no_facade": true
+    },
+    {
+     "phase": "City Hall piece A4",
+     "floors": 3.846,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13989797721973,
+         49.89931117628806
+        ],
+        [
+         -97.13981532747354,
+         49.899284762001095
+        ],
+        [
+         -97.1397831657396,
+         49.89932651431517
+        ],
+        [
+         -97.13986581548579,
+         49.89935292860213
+        ],
+        [
+         -97.13989797721973,
+         49.89931117628806
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "phase": "City Hall piece A5",
+     "floors": 3.846,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13976378030176,
+         49.899485390522756
+        ],
+        [
+         -97.13968113055559,
+         49.8994589762358
+        ],
+        [
+         -97.13964876972679,
+         49.8995009870145
+        ],
+        [
+         -97.13973132192262,
+         49.89952752794117
+        ],
+        [
+         -97.13976378030176,
+         49.899485390522756
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "phase": "City Hall piece A6",
+     "floors": 3.846,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1397307402695,
+         49.899257728516005
+        ],
+        [
+         -97.13965557044007,
+         49.899233704758686
+        ],
+        [
+         -97.13962340563182,
+         49.89927545609024
+        ],
+        [
+         -97.13969857853554,
+         49.89929948083008
+        ],
+        [
+         -97.1397307402695,
+         49.899257728516005
+        ]
+       ]
+      ]
+     },
+     "roof_type": "hipped",
+     "roof_height": 2.44,
+     "roof_color": "slate"
+    },
+    {
+     "phase": "City Hall corner tower A6: dome",
+     "floors": 5.153,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13971195697691,
+         49.89926083092747
+        ],
+        [
+         -97.13966309658778,
+         49.89924521548521
+        ],
+        [
+         -97.13964218946242,
+         49.89927235385072
+        ],
+        [
+         -97.13969105184984,
+         49.89928796993162
+        ],
+        [
+         -97.13971195697691,
+         49.89926083092747
+        ]
+       ]
+      ]
+     },
+     "roof_type": "dome",
+     "roof_height": 2.13,
+     "roof_color": "slate",
+     "no_facade": true
+    },
+    {
+     "phase": "City Hall corner tower A6: finial",
+     "floors": 5.661,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13968780702929,
+         49.89926481974221
+        ],
+        [
+         -97.13967277306341,
+         49.899260014990745
+        ],
+        [
+         -97.13966634010175,
+         49.89926836525705
+        ],
+        [
+         -97.1396813746825,
+         49.89927317020502
+        ],
+        [
+         -97.13968780702929,
+         49.89926481974221
+        ]
+       ]
+      ]
+     },
+     "roof_type": "pyramid",
+     "roof_height": 1.83,
+     "roof_color": "slate",
+     "no_facade": true
+    },
+    {
+     "phase": "City Hall piece A7",
+     "floors": 3.846,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13966864994673,
+         49.89933640730717
+        ],
+        [
+         -97.13959466528466,
+         49.89931276232114
+        ],
+        [
+         -97.13955010104155,
+         49.899370608662856
+        ],
+        [
+         -97.13962408996305,
+         49.89939425501018
+        ],
+        [
+         -97.13966864994673,
+         49.89933640730717
+        ]
+       ]
+      ]
+     },
+     "roof_type": "hipped",
+     "roof_height": 5.49,
+     "roof_color": "slate"
+    },
+    {
+     "phase": "City Hall clock tower: drum and dome",
+     "floors": 7.112,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13965383159979,
+         49.89934068256171
+        ],
+        [
+         -97.13959834310324,
+         49.89932294882219
+        ],
+        [
+         -97.13956491992091,
+         49.89936633357848
+        ],
+        [
+         -97.13962041161204,
+         49.89938406833897
+        ],
+        [
+         -97.13965383159979,
+         49.89934068256171
+        ]
+       ]
+      ]
+     },
+     "roof_type": "dome",
+     "roof_height": 3.66,
+     "roof_color": "slate",
+     "no_facade": true
+    },
+    {
+     "phase": "City Hall clock tower: lantern and spire",
+     "floors": 8.418,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13962715857531,
+         49.89934837801988
+        ],
+        [
+         -97.1396049631767,
+         49.89934128452408
+        ],
+        [
+         -97.13959159390376,
+         49.89935863842659
+        ],
+        [
+         -97.13961379058021,
+         49.899365732330786
+        ],
+        [
+         -97.13962715857531,
+         49.89934837801988
+        ]
+       ]
+      ]
+     },
+     "roof_type": "pyramid",
+     "roof_height": 3.66,
+     "roof_color": "slate",
+     "no_facade": true
+    },
+    {
+     "phase": "City Hall piece A8",
+     "floors": 3.846,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13959654335152,
+         49.89943194275072
+        ],
+        [
+         -97.13952136069439,
+         49.89940791489375
+        ],
+        [
+         -97.13948918536806,
+         49.899449679878224
+        ],
+        [
+         -97.13956428235983,
+         49.89947382392104
+        ],
+        [
+         -97.13959654335152,
+         49.89943194275072
+        ]
+       ]
+      ]
+     },
+     "roof_type": "hipped",
+     "roof_height": 2.44,
+     "roof_color": "slate"
+    },
+    {
+     "phase": "City Hall corner tower A8: dome",
+     "floors": 5.153,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1395777482087,
+         49.89943505691429
+        ],
+        [
+         -97.13952887948156,
+         49.899419438807264
+        ],
+        [
+         -97.13950796551946,
+         49.89944658604717
+        ],
+        [
+         -97.1395567785641,
+         49.89946227967501
+        ],
+        [
+         -97.1395777482087,
+         49.89943505691429
+        ]
+       ]
+      ]
+     },
+     "roof_type": "dome",
+     "roof_height": 2.13,
+     "roof_color": "slate",
+     "no_facade": true
+    },
+    {
+     "phase": "City Hall corner tower A8: finial",
+     "floors": 5.661,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13955358302506,
+         49.89943906083889
+        ],
+        [
+         -97.13953854649364,
+         49.899434255267494
+        ],
+        [
+         -97.13953211142838,
+         49.89944260826439
+        ],
+        [
+         -97.13954713082673,
+         49.89944743707295
+        ],
+        [
+         -97.13955358302506,
+         49.89943906083889
+        ]
+       ]
+      ]
+     },
+     "roof_type": "pyramid",
+     "roof_height": 1.83,
+     "roof_color": "slate",
+     "no_facade": true
+    },
+    {
+     "phase": "City Hall piece B1",
+     "floors": 3.6,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.14000683514338,
+         49.89939799750886
+        ],
+        [
+         -97.13995040268985,
+         49.89937996208722
+        ],
+        [
+         -97.13992166508967,
+         49.89941726919602
+        ],
+        [
+         -97.13997809754322,
+         49.89943530461767
+        ],
+        [
+         -97.14000683514338,
+         49.89939799750886
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "phase": "City Hall piece B2",
+     "floors": 3.6,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13997436433677,
+         49.899348855113644
+        ],
+        [
+         -97.13988977713271,
+         49.89932182162856
+        ],
+        [
+         -97.13986581548579,
+         49.89935292860213
+        ],
+        [
+         -97.1397831657396,
+         49.89932651431517
+        ],
+        [
+         -97.13980712738652,
+         49.899295407341604
+        ],
+        [
+         -97.13972254018246,
+         49.89926837385652
+        ],
+        [
+         -97.13969857853554,
+         49.89929948083008
+        ],
+        [
+         -97.1396470752214,
+         49.899283020727275
+        ],
+        [
+         -97.13961833762123,
+         49.899320327836094
+        ],
+        [
+         -97.13966864994673,
+         49.89933640730717
+        ],
+        [
+         -97.13969738754689,
+         49.89929910019836
+        ],
+        [
+         -97.13995040268985,
+         49.89937996208722
+        ],
+        [
+         -97.13997436433677,
+         49.899348855113644
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "phase": "City Hall piece B3",
+     "floors": 3.6,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13993353755953,
+         49.89949315232069
+        ],
+        [
+         -97.13987710510598,
+         49.89947511689904
+        ],
+        [
+         -97.13984836750582,
+         49.89951242400784
+        ],
+        [
+         -97.13990479995937,
+         49.899530459429485
+        ],
+        [
+         -97.13993353755953,
+         49.89949315232069
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "phase": "City Hall piece B4",
+     "floors": 3.6,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13984836750582,
+         49.89951242400784
+        ],
+        [
+         -97.13976378030176,
+         49.899485390522756
+        ],
+        [
+         -97.13974201869544,
+         49.899513641406976
+        ],
+        [
+         -97.1398266058995,
+         49.89954067489206
+        ],
+        [
+         -97.13984836750582,
+         49.89951242400784
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "phase": "City Hall piece B5",
+     "floors": 3.6,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13968113055559,
+         49.8994589762358
+        ],
+        [
+         -97.13959535236289,
+         49.899431562118984
+        ],
+        [
+         -97.13962408996305,
+         49.89939425501018
+        ],
+        [
+         -97.13957377763757,
+         49.899378175539105
+        ],
+        [
+         -97.13954504003739,
+         49.89941548264792
+        ],
+        [
+         -97.13959654335152,
+         49.89943194275072
+        ],
+        [
+         -97.1395747817452,
+         49.89946019363494
+        ],
+        [
+         -97.13965936894925,
+         49.89948722712002
+        ],
+        [
+         -97.13968113055559,
+         49.8994589762358
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "phase": "City Hall front steps: entrance landing",
+     "floors": 1.0714,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13958730409028,
+         49.89932231750756
+        ],
+        [
+         -97.13955746274878,
+         49.89936105364034
+        ],
+        [
+         -97.13953804326621,
+         49.89935484730808
+        ],
+        [
+         -97.13956788460771,
+         49.89931611117531
+        ],
+        [
+         -97.13958730409028,
+         49.89932231750756
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: entrance landing balustrade wall",
+     "floors": 1.2857,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13956788460771,
+         49.89931611117531
+        ],
+        [
+         -97.13953804326621,
+         49.89935484730808
+        ],
+        [
+         -97.1395349110916,
+         49.89935384628675
+        ],
+        [
+         -97.1395647524331,
+         49.89931511015398
+        ],
+        [
+         -97.13956788460771,
+         49.89931611117531
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 1",
+     "floors": 0.368,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13960369422102,
+         49.899301041980095
+        ],
+        [
+         -97.1396053332341,
+         49.89929891442735
+        ],
+        [
+         -97.13958591375153,
+         49.899292708095096
+        ],
+        [
+         -97.13958427473845,
+         49.899294835647844
+        ],
+        [
+         -97.13960369422102,
+         49.899301041980095
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 1 balustrade wall",
+     "floors": 0.5823,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13958427473845,
+         49.899294835647844
+        ],
+        [
+         -97.13958591375153,
+         49.899292708095096
+        ],
+        [
+         -97.13958278157692,
+         49.899291707073765
+        ],
+        [
+         -97.13958114256384,
+         49.89929383462651
+        ],
+        [
+         -97.13958427473845,
+         49.899294835647844
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 2",
+     "floors": 0.4383,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13960205520794,
+         49.89930316953284
+        ],
+        [
+         -97.13960369422102,
+         49.899301041980095
+        ],
+        [
+         -97.13958427473845,
+         49.899294835647844
+        ],
+        [
+         -97.13958263572538,
+         49.89929696320059
+        ],
+        [
+         -97.13960205520794,
+         49.89930316953284
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 2 balustrade wall",
+     "floors": 0.6526,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13958263572538,
+         49.89929696320059
+        ],
+        [
+         -97.13958427473845,
+         49.899294835647844
+        ],
+        [
+         -97.13958114256384,
+         49.89929383462651
+        ],
+        [
+         -97.13957950355076,
+         49.89929596217926
+        ],
+        [
+         -97.13958263572538,
+         49.89929696320059
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 3",
+     "floors": 0.5087,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13960041619488,
+         49.89930529708559
+        ],
+        [
+         -97.13960205520794,
+         49.89930316953284
+        ],
+        [
+         -97.13958263572538,
+         49.89929696320059
+        ],
+        [
+         -97.1395809967123,
+         49.89929909075334
+        ],
+        [
+         -97.13960041619488,
+         49.89930529708559
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 3 balustrade wall",
+     "floors": 0.7229,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1395809967123,
+         49.89929909075334
+        ],
+        [
+         -97.13958263572538,
+         49.89929696320059
+        ],
+        [
+         -97.13957950355076,
+         49.89929596217926
+        ],
+        [
+         -97.1395778645377,
+         49.89929808973201
+        ],
+        [
+         -97.1395809967123,
+         49.89929909075334
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 4",
+     "floors": 0.579,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1395987771818,
+         49.89930742463834
+        ],
+        [
+         -97.13960041619488,
+         49.89930529708559
+        ],
+        [
+         -97.1395809967123,
+         49.89929909075334
+        ],
+        [
+         -97.13957935769923,
+         49.899301218306086
+        ],
+        [
+         -97.1395987771818,
+         49.89930742463834
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 4 balustrade wall",
+     "floors": 0.7933,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13957935769923,
+         49.899301218306086
+        ],
+        [
+         -97.1395809967123,
+         49.89929909075334
+        ],
+        [
+         -97.1395778645377,
+         49.89929808973201
+        ],
+        [
+         -97.13957622552462,
+         49.899300217284754
+        ],
+        [
+         -97.13957935769923,
+         49.899301218306086
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 5",
+     "floors": 0.6494,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13959713816872,
+         49.899309552191085
+        ],
+        [
+         -97.1395987771818,
+         49.89930742463834
+        ],
+        [
+         -97.13957935769923,
+         49.899301218306086
+        ],
+        [
+         -97.13957771868616,
+         49.89930334585883
+        ],
+        [
+         -97.13959713816872,
+         49.899309552191085
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 5 balustrade wall",
+     "floors": 0.8636,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13957771868616,
+         49.89930334585883
+        ],
+        [
+         -97.13957935769923,
+         49.899301218306086
+        ],
+        [
+         -97.13957622552462,
+         49.899300217284754
+        ],
+        [
+         -97.13957458651154,
+         49.8993023448375
+        ],
+        [
+         -97.13957771868616,
+         49.89930334585883
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 6",
+     "floors": 0.7197,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13959549915565,
+         49.89931167974383
+        ],
+        [
+         -97.13959713816872,
+         49.899309552191085
+        ],
+        [
+         -97.13957771868616,
+         49.89930334585883
+        ],
+        [
+         -97.13957607967308,
+         49.89930547341158
+        ],
+        [
+         -97.13959549915565,
+         49.89931167974383
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 6 balustrade wall",
+     "floors": 0.934,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13957607967308,
+         49.89930547341158
+        ],
+        [
+         -97.13957771868616,
+         49.89930334585883
+        ],
+        [
+         -97.13957458651154,
+         49.8993023448375
+        ],
+        [
+         -97.13957294749848,
+         49.89930447239025
+        ],
+        [
+         -97.13957607967308,
+         49.89930547341158
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 7",
+     "floors": 0.79,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13959386014258,
+         49.89931380729658
+        ],
+        [
+         -97.13959549915565,
+         49.89931167974383
+        ],
+        [
+         -97.13957607967308,
+         49.89930547341158
+        ],
+        [
+         -97.13957444066001,
+         49.89930760096432
+        ],
+        [
+         -97.13959386014258,
+         49.89931380729658
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 7 balustrade wall",
+     "floors": 1.0043,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13957444066001,
+         49.89930760096432
+        ],
+        [
+         -97.13957607967308,
+         49.89930547341158
+        ],
+        [
+         -97.13957294749848,
+         49.89930447239025
+        ],
+        [
+         -97.1395713084854,
+         49.899306599942996
+        ],
+        [
+         -97.13957444066001,
+         49.89930760096432
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 8",
+     "floors": 0.8604,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1395922211295,
+         49.89931593484933
+        ],
+        [
+         -97.13959386014258,
+         49.89931380729658
+        ],
+        [
+         -97.13957444066001,
+         49.89930760096432
+        ],
+        [
+         -97.13957280164693,
+         49.89930972851707
+        ],
+        [
+         -97.1395922211295,
+         49.89931593484933
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 8 balustrade wall",
+     "floors": 1.0747,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13957280164693,
+         49.89930972851707
+        ],
+        [
+         -97.13957444066001,
+         49.89930760096432
+        ],
+        [
+         -97.1395713084854,
+         49.899306599942996
+        ],
+        [
+         -97.13956966947232,
+         49.899308727495736
+        ],
+        [
+         -97.13957280164693,
+         49.89930972851707
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 9",
+     "floors": 0.9307,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13959058211643,
+         49.899318062402074
+        ],
+        [
+         -97.1395922211295,
+         49.89931593484933
+        ],
+        [
+         -97.13957280164693,
+         49.89930972851707
+        ],
+        [
+         -97.13957116263386,
+         49.899311856069815
+        ],
+        [
+         -97.13959058211643,
+         49.899318062402074
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 9 balustrade wall",
+     "floors": 1.145,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13957116263386,
+         49.899311856069815
+        ],
+        [
+         -97.13957280164693,
+         49.89930972851707
+        ],
+        [
+         -97.13956966947232,
+         49.899308727495736
+        ],
+        [
+         -97.13956803045924,
+         49.89931085504848
+        ],
+        [
+         -97.13957116263386,
+         49.899311856069815
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 10",
+     "floors": 1.0011,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13958894310335,
+         49.89932018995482
+        ],
+        [
+         -97.13959058211643,
+         49.899318062402074
+        ],
+        [
+         -97.13957116263386,
+         49.899311856069815
+        ],
+        [
+         -97.13956952362078,
+         49.89931398362256
+        ],
+        [
+         -97.13958894310335,
+         49.89932018995482
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 10 balustrade wall",
+     "floors": 1.2154,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13956952362078,
+         49.89931398362256
+        ],
+        [
+         -97.13957116263386,
+         49.899311856069815
+        ],
+        [
+         -97.13956803045924,
+         49.89931085504848
+        ],
+        [
+         -97.13956639144618,
+         49.89931298260123
+        ],
+        [
+         -97.13956952362078,
+         49.89931398362256
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 11",
+     "floors": 1.0714,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13958730409028,
+         49.89932231750756
+        ],
+        [
+         -97.13958894310335,
+         49.89932018995482
+        ],
+        [
+         -97.13956952362078,
+         49.89931398362256
+        ],
+        [
+         -97.13956788460771,
+         49.89931611117531
+        ],
+        [
+         -97.13958730409028,
+         49.89932231750756
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S parallel flight tread 11 balustrade wall",
+     "floors": 1.2857,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13956788460771,
+         49.89931611117531
+        ],
+        [
+         -97.13956952362078,
+         49.89931398362256
+        ],
+        [
+         -97.13956639144618,
+         49.89931298260123
+        ],
+        [
+         -97.1395647524331,
+         49.89931511015398
+        ],
+        [
+         -97.13956788460771,
+         49.89931611117531
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S side landing",
+     "floors": 0.2976,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13961652373716,
+         49.89928438837756
+        ],
+        [
+         -97.1396053332341,
+         49.89929891442735
+        ],
+        [
+         -97.13958278157692,
+         49.899291707073765
+        ],
+        [
+         -97.13959397207998,
+         49.899277181023976
+        ],
+        [
+         -97.13961652373716,
+         49.89928438837756
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 7",
+     "floors": 0.298,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13959397207998,
+         49.899277181023976
+        ],
+        [
+         -97.13958433581345,
+         49.89928968956685
+        ],
+        [
+         -97.13957932433408,
+         49.89928808793272
+        ],
+        [
+         -97.1395889606006,
+         49.899275579389844
+        ],
+        [
+         -97.13959397207998,
+         49.899277181023976
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 7 balustrade wall",
+     "floors": 0.5122,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13958433581345,
+         49.89928968956685
+        ],
+        [
+         -97.13958278157692,
+         49.899291707073765
+        ],
+        [
+         -97.13957777009755,
+         49.89929010543963
+        ],
+        [
+         -97.13957932433408,
+         49.89928808793272
+        ],
+        [
+         -97.13958433581345,
+         49.89928968956685
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 6",
+     "floors": 0.2554,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1395889606006,
+         49.899275579389844
+        ],
+        [
+         -97.13957932433408,
+         49.89928808793272
+        ],
+        [
+         -97.1395743128547,
+         49.899286486298585
+        ],
+        [
+         -97.13958394912123,
+         49.89927397775571
+        ],
+        [
+         -97.1395889606006,
+         49.899275579389844
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 6 balustrade wall",
+     "floors": 0.4697,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13957932433408,
+         49.89928808793272
+        ],
+        [
+         -97.13957777009755,
+         49.89929010543963
+        ],
+        [
+         -97.13957275861817,
+         49.8992885038055
+        ],
+        [
+         -97.1395743128547,
+         49.899286486298585
+        ],
+        [
+         -97.13957932433408,
+         49.89928808793272
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 5",
+     "floors": 0.2129,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13958394912123,
+         49.89927397775571
+        ],
+        [
+         -97.1395743128547,
+         49.899286486298585
+        ],
+        [
+         -97.13956930137533,
+         49.89928488466446
+        ],
+        [
+         -97.13957893764186,
+         49.89927237612159
+        ],
+        [
+         -97.13958394912123,
+         49.89927397775571
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 5 balustrade wall",
+     "floors": 0.4272,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1395743128547,
+         49.899286486298585
+        ],
+        [
+         -97.13957275861817,
+         49.8992885038055
+        ],
+        [
+         -97.1395677471388,
+         49.899286902171376
+        ],
+        [
+         -97.13956930137533,
+         49.89928488466446
+        ],
+        [
+         -97.1395743128547,
+         49.899286486298585
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 4",
+     "floors": 0.1704,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13957893764186,
+         49.89927237612159
+        ],
+        [
+         -97.13956930137533,
+         49.89928488466446
+        ],
+        [
+         -97.13956428989596,
+         49.89928328303033
+        ],
+        [
+         -97.13957392616248,
+         49.899270774487455
+        ],
+        [
+         -97.13957893764186,
+         49.89927237612159
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 4 balustrade wall",
+     "floors": 0.3847,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13956930137533,
+         49.89928488466446
+        ],
+        [
+         -97.1395677471388,
+         49.899286902171376
+        ],
+        [
+         -97.13956273565942,
+         49.899285300537244
+        ],
+        [
+         -97.13956428989596,
+         49.89928328303033
+        ],
+        [
+         -97.13956930137533,
+         49.89928488466446
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 3",
+     "floors": 0.1279,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13957392616248,
+         49.899270774487455
+        ],
+        [
+         -97.13956428989596,
+         49.89928328303033
+        ],
+        [
+         -97.13955927841658,
+         49.8992816813962
+        ],
+        [
+         -97.13956891468311,
+         49.89926917285332
+        ],
+        [
+         -97.13957392616248,
+         49.899270774487455
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 3 balustrade wall",
+     "floors": 0.3422,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13956428989596,
+         49.89928328303033
+        ],
+        [
+         -97.13956273565942,
+         49.899285300537244
+        ],
+        [
+         -97.13955772418005,
+         49.89928369890311
+        ],
+        [
+         -97.13955927841658,
+         49.8992816813962
+        ],
+        [
+         -97.13956428989596,
+         49.89928328303033
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 2",
+     "floors": 0.0854,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13956891468311,
+         49.89926917285332
+        ],
+        [
+         -97.13955927841658,
+         49.8992816813962
+        ],
+        [
+         -97.13955426693721,
+         49.89928007976207
+        ],
+        [
+         -97.13956390320374,
+         49.8992675712192
+        ],
+        [
+         -97.13956891468311,
+         49.89926917285332
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 2 balustrade wall",
+     "floors": 0.2997,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13955927841658,
+         49.8992816813962
+        ],
+        [
+         -97.13955772418005,
+         49.89928369890311
+        ],
+        [
+         -97.13955271270068,
+         49.89928209726899
+        ],
+        [
+         -97.13955426693721,
+         49.89928007976207
+        ],
+        [
+         -97.13955927841658,
+         49.8992816813962
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 1",
+     "floors": 0.0429,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13956390320374,
+         49.8992675712192
+        ],
+        [
+         -97.13955426693721,
+         49.89928007976207
+        ],
+        [
+         -97.13954925545784,
+         49.89927847812794
+        ],
+        [
+         -97.13955889172436,
+         49.899265969585066
+        ],
+        [
+         -97.13956390320374,
+         49.8992675712192
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: S street flight tread 1 balustrade wall",
+     "floors": 0.2571,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13955426693721,
+         49.89928007976207
+        ],
+        [
+         -97.13955271270068,
+         49.89928209726899
+        ],
+        [
+         -97.1395477012213,
+         49.899280495634855
+        ],
+        [
+         -97.13954925545784,
+         49.89927847812794
+        ],
+        [
+         -97.13955426693721,
+         49.89928007976207
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 1",
+     "floors": 0.368,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13954107261804,
+         49.89938232916781
+        ],
+        [
+         -97.13953943360497,
+         49.899384456720554
+        ],
+        [
+         -97.1395200141224,
+         49.8993782503883
+        ],
+        [
+         -97.13952165313547,
+         49.899376122835555
+        ],
+        [
+         -97.13954107261804,
+         49.89938232916781
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 1 balustrade wall",
+     "floors": 0.5823,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13952165313547,
+         49.899376122835555
+        ],
+        [
+         -97.1395200141224,
+         49.8993782503883
+        ],
+        [
+         -97.13951688194778,
+         49.89937724936697
+        ],
+        [
+         -97.13951852096086,
+         49.899375121814224
+        ],
+        [
+         -97.13952165313547,
+         49.899376122835555
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 2",
+     "floors": 0.4383,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13954271163112,
+         49.89938020161506
+        ],
+        [
+         -97.13954107261804,
+         49.89938232916781
+        ],
+        [
+         -97.13952165313547,
+         49.899376122835555
+        ],
+        [
+         -97.13952329214854,
+         49.89937399528281
+        ],
+        [
+         -97.13954271163112,
+         49.89938020161506
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 2 balustrade wall",
+     "floors": 0.6526,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13952329214854,
+         49.89937399528281
+        ],
+        [
+         -97.13952165313547,
+         49.899376122835555
+        ],
+        [
+         -97.13951852096086,
+         49.899375121814224
+        ],
+        [
+         -97.13952015997394,
+         49.899372994261476
+        ],
+        [
+         -97.13952329214854,
+         49.89937399528281
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 3",
+     "floors": 0.5087,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13954435064419,
+         49.89937807406231
+        ],
+        [
+         -97.13954271163112,
+         49.89938020161506
+        ],
+        [
+         -97.13952329214854,
+         49.89937399528281
+        ],
+        [
+         -97.13952493116162,
+         49.89937186773006
+        ],
+        [
+         -97.13954435064419,
+         49.89937807406231
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 3 balustrade wall",
+     "floors": 0.7229,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13952493116162,
+         49.89937186773006
+        ],
+        [
+         -97.13952329214854,
+         49.89937399528281
+        ],
+        [
+         -97.13952015997394,
+         49.899372994261476
+        ],
+        [
+         -97.139521798987,
+         49.89937086670873
+        ],
+        [
+         -97.13952493116162,
+         49.89937186773006
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 4",
+     "floors": 0.579,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13954598965726,
+         49.899375946509565
+        ],
+        [
+         -97.13954435064419,
+         49.89937807406231
+        ],
+        [
+         -97.13952493116162,
+         49.89937186773006
+        ],
+        [
+         -97.1395265701747,
+         49.89936974017731
+        ],
+        [
+         -97.13954598965726,
+         49.899375946509565
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 4 balustrade wall",
+     "floors": 0.7933,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1395265701747,
+         49.89936974017731
+        ],
+        [
+         -97.13952493116162,
+         49.89937186773006
+        ],
+        [
+         -97.139521798987,
+         49.89937086670873
+        ],
+        [
+         -97.13952343800008,
+         49.89936873915598
+        ],
+        [
+         -97.1395265701747,
+         49.89936974017731
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 5",
+     "floors": 0.6494,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13954762867034,
+         49.89937381895682
+        ],
+        [
+         -97.13954598965726,
+         49.899375946509565
+        ],
+        [
+         -97.1395265701747,
+         49.89936974017731
+        ],
+        [
+         -97.13952820918777,
+         49.899367612624566
+        ],
+        [
+         -97.13954762867034,
+         49.89937381895682
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 5 balustrade wall",
+     "floors": 0.8636,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13952820918777,
+         49.899367612624566
+        ],
+        [
+         -97.1395265701747,
+         49.89936974017731
+        ],
+        [
+         -97.13952343800008,
+         49.89936873915598
+        ],
+        [
+         -97.13952507701316,
+         49.899366611603234
+        ],
+        [
+         -97.13952820918777,
+         49.899367612624566
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 6",
+     "floors": 0.7197,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13954926768342,
+         49.89937169140407
+        ],
+        [
+         -97.13954762867034,
+         49.89937381895682
+        ],
+        [
+         -97.13952820918777,
+         49.899367612624566
+        ],
+        [
+         -97.13952984820084,
+         49.89936548507182
+        ],
+        [
+         -97.13954926768342,
+         49.89937169140407
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 6 balustrade wall",
+     "floors": 0.934,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13952984820084,
+         49.89936548507182
+        ],
+        [
+         -97.13952820918777,
+         49.899367612624566
+        ],
+        [
+         -97.13952507701316,
+         49.899366611603234
+        ],
+        [
+         -97.13952671602624,
+         49.89936448405049
+        ],
+        [
+         -97.13952984820084,
+         49.89936548507182
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 7",
+     "floors": 0.79,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13955090669648,
+         49.89936956385132
+        ],
+        [
+         -97.13954926768342,
+         49.89937169140407
+        ],
+        [
+         -97.13952984820084,
+         49.89936548507182
+        ],
+        [
+         -97.13953148721392,
+         49.89936335751907
+        ],
+        [
+         -97.13955090669648,
+         49.89936956385132
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 7 balustrade wall",
+     "floors": 1.0043,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13953148721392,
+         49.89936335751907
+        ],
+        [
+         -97.13952984820084,
+         49.89936548507182
+        ],
+        [
+         -97.13952671602624,
+         49.89936448405049
+        ],
+        [
+         -97.1395283550393,
+         49.89936235649774
+        ],
+        [
+         -97.13953148721392,
+         49.89936335751907
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 8",
+     "floors": 0.8604,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13955254570956,
+         49.899367436298576
+        ],
+        [
+         -97.13955090669648,
+         49.89936956385132
+        ],
+        [
+         -97.13953148721392,
+         49.89936335751907
+        ],
+        [
+         -97.139533126227,
+         49.899361229966324
+        ],
+        [
+         -97.13955254570956,
+         49.899367436298576
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 8 balustrade wall",
+     "floors": 1.0747,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.139533126227,
+         49.899361229966324
+        ],
+        [
+         -97.13953148721392,
+         49.89936335751907
+        ],
+        [
+         -97.1395283550393,
+         49.89936235649774
+        ],
+        [
+         -97.13952999405238,
+         49.89936022894499
+        ],
+        [
+         -97.139533126227,
+         49.899361229966324
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 9",
+     "floors": 0.9307,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13955418472264,
+         49.89936530874583
+        ],
+        [
+         -97.13955254570956,
+         49.899367436298576
+        ],
+        [
+         -97.139533126227,
+         49.899361229966324
+        ],
+        [
+         -97.13953476524007,
+         49.89935910241358
+        ],
+        [
+         -97.13955418472264,
+         49.89936530874583
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 9 balustrade wall",
+     "floors": 1.145,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13953476524007,
+         49.89935910241358
+        ],
+        [
+         -97.139533126227,
+         49.899361229966324
+        ],
+        [
+         -97.13952999405238,
+         49.89936022894499
+        ],
+        [
+         -97.13953163306546,
+         49.899358101392245
+        ],
+        [
+         -97.13953476524007,
+         49.89935910241358
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 10",
+     "floors": 1.0011,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13955582373572,
+         49.89936318119308
+        ],
+        [
+         -97.13955418472264,
+         49.89936530874583
+        ],
+        [
+         -97.13953476524007,
+         49.89935910241358
+        ],
+        [
+         -97.13953640425314,
+         49.89935697486083
+        ],
+        [
+         -97.13955582373572,
+         49.89936318119308
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 10 balustrade wall",
+     "floors": 1.2154,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13953640425314,
+         49.89935697486083
+        ],
+        [
+         -97.13953476524007,
+         49.89935910241358
+        ],
+        [
+         -97.13953163306546,
+         49.899358101392245
+        ],
+        [
+         -97.13953327207854,
+         49.8993559738395
+        ],
+        [
+         -97.13953640425314,
+         49.89935697486083
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 11",
+     "floors": 1.0714,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13955746274878,
+         49.89936105364034
+        ],
+        [
+         -97.13955582373572,
+         49.89936318119308
+        ],
+        [
+         -97.13953640425314,
+         49.89935697486083
+        ],
+        [
+         -97.13953804326621,
+         49.89935484730808
+        ],
+        [
+         -97.13955746274878,
+         49.89936105364034
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N parallel flight tread 11 balustrade wall",
+     "floors": 1.2857,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13953804326621,
+         49.89935484730808
+        ],
+        [
+         -97.13953640425314,
+         49.89935697486083
+        ],
+        [
+         -97.13953327207854,
+         49.8993559738395
+        ],
+        [
+         -97.1395349110916,
+         49.89935384628675
+        ],
+        [
+         -97.13953804326621,
+         49.89935484730808
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N side landing",
+     "floors": 0.2976,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1395282431019,
+         49.89939898277034
+        ],
+        [
+         -97.13953943360497,
+         49.899384456720554
+        ],
+        [
+         -97.13951688194778,
+         49.89937724936697
+        ],
+        [
+         -97.13950569144473,
+         49.89939177541676
+        ],
+        [
+         -97.1395282431019,
+         49.89939898277034
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 7",
+     "floors": 0.298,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13950569144473,
+         49.89939177541676
+        ],
+        [
+         -97.13951532771125,
+         49.899379266873886
+        ],
+        [
+         -97.13951031623188,
+         49.899377665239754
+        ],
+        [
+         -97.13950067996535,
+         49.89939017378263
+        ],
+        [
+         -97.13950569144473,
+         49.89939177541676
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 7 balustrade wall",
+     "floors": 0.5122,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13951532771125,
+         49.899379266873886
+        ],
+        [
+         -97.13951688194778,
+         49.89937724936697
+        ],
+        [
+         -97.13951187046841,
+         49.89937564773284
+        ],
+        [
+         -97.13951031623188,
+         49.899377665239754
+        ],
+        [
+         -97.13951532771125,
+         49.899379266873886
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 6",
+     "floors": 0.2554,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13950067996535,
+         49.89939017378263
+        ],
+        [
+         -97.13951031623188,
+         49.899377665239754
+        ],
+        [
+         -97.1395053047525,
+         49.89937606360563
+        ],
+        [
+         -97.13949566848598,
+         49.8993885721485
+        ],
+        [
+         -97.13950067996535,
+         49.89939017378263
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 6 balustrade wall",
+     "floors": 0.4697,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13951031623188,
+         49.899377665239754
+        ],
+        [
+         -97.13951187046841,
+         49.89937564773284
+        ],
+        [
+         -97.13950685898904,
+         49.899374046098714
+        ],
+        [
+         -97.1395053047525,
+         49.89937606360563
+        ],
+        [
+         -97.13951031623188,
+         49.899377665239754
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 5",
+     "floors": 0.2129,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13949566848598,
+         49.8993885721485
+        ],
+        [
+         -97.1395053047525,
+         49.89937606360563
+        ],
+        [
+         -97.13950029327313,
+         49.8993744619715
+        ],
+        [
+         -97.1394906570066,
+         49.89938697051437
+        ],
+        [
+         -97.13949566848598,
+         49.8993885721485
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 5 balustrade wall",
+     "floors": 0.4272,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1395053047525,
+         49.89937606360563
+        ],
+        [
+         -97.13950685898904,
+         49.899374046098714
+        ],
+        [
+         -97.13950184750966,
+         49.89937244446458
+        ],
+        [
+         -97.13950029327313,
+         49.8993744619715
+        ],
+        [
+         -97.1395053047525,
+         49.89937606360563
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 4",
+     "floors": 0.1704,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1394906570066,
+         49.89938697051437
+        ],
+        [
+         -97.13950029327313,
+         49.8993744619715
+        ],
+        [
+         -97.13949528179376,
+         49.899372860337365
+        ],
+        [
+         -97.13948564552723,
+         49.89938536888024
+        ],
+        [
+         -97.1394906570066,
+         49.89938697051437
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 4 balustrade wall",
+     "floors": 0.3847,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13950029327313,
+         49.8993744619715
+        ],
+        [
+         -97.13950184750966,
+         49.89937244446458
+        ],
+        [
+         -97.13949683603029,
+         49.89937084283045
+        ],
+        [
+         -97.13949528179376,
+         49.899372860337365
+        ],
+        [
+         -97.13950029327313,
+         49.8993744619715
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 3",
+     "floors": 0.1279,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13948564552723,
+         49.89938536888024
+        ],
+        [
+         -97.13949528179376,
+         49.899372860337365
+        ],
+        [
+         -97.13949027031438,
+         49.89937125870324
+        ],
+        [
+         -97.13948063404786,
+         49.899383767246114
+        ],
+        [
+         -97.13948564552723,
+         49.89938536888024
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 3 balustrade wall",
+     "floors": 0.3422,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13949528179376,
+         49.899372860337365
+        ],
+        [
+         -97.13949683603029,
+         49.89937084283045
+        ],
+        [
+         -97.13949182455092,
+         49.899369241196325
+        ],
+        [
+         -97.13949027031438,
+         49.89937125870324
+        ],
+        [
+         -97.13949528179376,
+         49.899372860337365
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 2",
+     "floors": 0.0854,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13948063404786,
+         49.899383767246114
+        ],
+        [
+         -97.13949027031438,
+         49.89937125870324
+        ],
+        [
+         -97.13948525883501,
+         49.89936965706911
+        ],
+        [
+         -97.13947562256848,
+         49.89938216561198
+        ],
+        [
+         -97.13948063404786,
+         49.899383767246114
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 2 balustrade wall",
+     "floors": 0.2997,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13949027031438,
+         49.89937125870324
+        ],
+        [
+         -97.13949182455092,
+         49.899369241196325
+        ],
+        [
+         -97.13948681307154,
+         49.89936763956219
+        ],
+        [
+         -97.13948525883501,
+         49.89936965706911
+        ],
+        [
+         -97.13949027031438,
+         49.89937125870324
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 1",
+     "floors": 0.0429,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13947562256848,
+         49.89938216561198
+        ],
+        [
+         -97.13948525883501,
+         49.89936965706911
+        ],
+        [
+         -97.13948024735564,
+         49.89936805543498
+        ],
+        [
+         -97.13947061108911,
+         49.89938056397785
+        ],
+        [
+         -97.13947562256848,
+         49.89938216561198
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    },
+    {
+     "phase": "City Hall front steps: N street flight tread 1 balustrade wall",
+     "floors": 0.2571,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13948525883501,
+         49.89936965706911
+        ],
+        [
+         -97.13948681307154,
+         49.89936763956219
+        ],
+        [
+         -97.13948180159217,
+         49.89936603792806
+        ],
+        [
+         -97.13948024735564,
+         49.89936805543498
+        ],
+        [
+         -97.13948525883501,
+         49.89936965706911
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat",
+     "wall_color": "tyndall",
+     "wall_stripes": null,
+     "chimney": false
+    }
+   ]
   },
   "e5129cb0-5482-41c9-9bb5-33071a64a461": {
    "name": "City Hall",
-   "notes": "part of City Hall (Goad material: stone) The 1886 \"Gingerbread\" City Hall was demolished in 1962 (month not found; mid-year placeholder); the new Civic Centre opened 5 Oct 1964. The second (\"Gingerbread\") City Hall: corner stone July 1884, completed 1886 (https://mhs.mb.ca/docs/pageant/22/winnipegcityhalls.shtml); was 1876 from the 1880 match with the first hall, which stood beside it (tools/city_halls.py).",
+   "notes": "part of City Hall (Goad material: stone) The 1886 \"Gingerbread\" City Hall was demolished in 1962 (month not found; mid-year placeholder); the new Civic Centre opened 5 Oct 1964. The second (\"Gingerbread\") City Hall: corner stone July 1884, completed 1886 (https://mhs.mb.ca/docs/pageant/22/winnipegcityhalls.shtml); was 1876 from the 1880 match with the first hall, which stood beside it (tools/city_halls.py). Mike 2026-12-19: front steps approximated as 8 stone treads rising to 2.6 m (tools/city_hall_stairs_2026_12_19.py). Mike 2026-12-19: front steps as a double stair (landing 2.5 m, side landings 1.25 m) (tools/city_hall_stairs_2026_12_19.py).",
    "set": {
     "wall_color": "red",
     "wall_stripes": {
@@ -132,7 +3610,8 @@
    "sources": [
     "https://mhs.mb.ca/docs/pageant/22/winnipegcityhalls.shtml",
     "https://www.winnipeg.ca/people-culture/our-city-our-stories/history-winnipegs-three-city-halls"
-   ]
+   ],
+   "remove": true
   },
   "06e2ef08-ceff-4974-bee1-0171feca8a0e": {
    "name": "City Hall",
@@ -2454,7 +5933,8 @@
     "https://mhs.mb.ca/docs/pageant/22/winnipegcityhalls.shtml",
     "https://www.winnipeg.ca/people-culture/our-city-our-stories/history-winnipegs-three-city-halls"
    ],
-   "notes": "The 1886 \"Gingerbread\" City Hall was demolished in 1962 (month not found; mid-year placeholder); the new Civic Centre opened 5 Oct 1964. The second (\"Gingerbread\") City Hall: corner stone July 1884, completed 1886 (https://mhs.mb.ca/docs/pageant/22/winnipegcityhalls.shtml); was 1876 from the 1880 match with the first hall, which stood beside it (tools/city_halls.py)."
+   "notes": "The 1886 \"Gingerbread\" City Hall was demolished in 1962 (month not found; mid-year placeholder); the new Civic Centre opened 5 Oct 1964. The second (\"Gingerbread\") City Hall: corner stone July 1884, completed 1886 (https://mhs.mb.ca/docs/pageant/22/winnipegcityhalls.shtml); was 1876 from the 1880 match with the first hall, which stood beside it (tools/city_halls.py).",
+   "remove": true
   },
   "549c9316-41d0-47fc-8415-8c604421e869": {
    "name": "City Hall",
@@ -46803,15 +50283,67 @@
     ]
    },
    "set": {
-    "born": "1894-10-22",
-    "born_basis": "procedural_infill",
+    "born": "1891-06-01",
+    "born_basis": "Mike 2026-12-14: Druggist supplies and Offices matches the 1892 photo's corner building better than a new piece did; was a procedural 1894",
     "born_low": "1880",
     "born_high": "1906",
     "date_precision": {
      "born": "decade"
-    }
+    },
+    "floors": 3,
+    "roof_height": 2.38,
+    "roof_type": "mansard",
+    "window_arch": [
+     1,
+     2
+    ],
+    "floor_height": 5.25
    },
-   "notes": "[tools/review_2026_11_10.py: review id 455: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906]"
+   "notes": "[tools/review_2026_11_10.py: review id 455: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] 1892 photo: 3-storey brick building with mansard roof and many dormers (dormers not placed individually); replaced the wooden Geerrie and Co. store on the same lot.",
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ],
+   "phases": [
+    {
+     "phase": "whole building (outline adjusted to the 1892 photo, Mike 2026-12-15)",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1379597,
+         49.8965633
+        ],
+        [
+         -97.1380594,
+         49.8966071
+        ],
+        [
+         -97.1384399,
+         49.8965197
+        ],
+        [
+         -97.1384273,
+         49.8964623
+        ],
+        [
+         -97.1383709,
+         49.8964183
+        ],
+        [
+         -97.1380045,
+         49.8964147
+        ],
+        [
+         -97.1379597,
+         49.8965633
+        ]
+       ]
+      ]
+     }
+    }
+   ]
   },
   "7c6f06f4-0568-4542-9302-ccd21b05891d": {
    "name": "Goad piece",
@@ -46853,15 +50385,67 @@
     ]
    },
    "set": {
-    "born": "1901-11-02",
-    "born_basis": "procedural_infill",
+    "born": "1891-06-01",
+    "born_basis": "Mike 2026-12-14: this lot is the 1892 FURNITURE store (brick, 3 floors); the mapped Bank of Nova Scotia is the same lot, procedural 1901",
     "born_low": "1880",
     "born_high": "1906",
     "date_precision": {
      "born": "decade"
-    }
+    },
+    "wall_color": "#B99C74",
+    "window_arch": [
+     1
+    ],
+    "names": [
+     [
+      null,
+      1900,
+      "Furniture store"
+     ],
+     [
+      1900,
+      null,
+      "Bank of Nova Scotia"
+     ]
+    ]
    },
-   "notes": "[tools/review_2026_11_10.py: review id 462: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906]"
+   "notes": "[tools/review_2026_11_10.py: review id 462: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] 1892 photo: furniture store on this lot, roof sign FURNITURE; replaces the guessed footprint I had placed.",
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ],
+   "phases": [
+    {
+     "phase": "whole building (outline adjusted to the 1892 photo, Mike 2026-12-15)",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1384547,
+         49.8965885
+        ],
+        [
+         -97.1384399,
+         49.8965197
+        ],
+        [
+         -97.138135,
+         49.8965897
+        ],
+        [
+         -97.1381484,
+         49.8966344
+        ],
+        [
+         -97.1384547,
+         49.8965885
+        ]
+       ]
+      ]
+     }
+    }
+   ]
   },
   "222f94b1-df4f-4e21-befb-f940f68ab1e9": {
    "name": "Canadian Bank of Commerce",
@@ -46884,27 +50468,63 @@
     "date_precision": {
      "born": "decade"
     },
-    "signs": [
-     {
-      "kind": "wall_ad",
-      "t": "WHOLESALE        RETAIL",
-      "face": "street",
-      "bg": "#1A1917",
-      "ink": "#F2F0EA",
-      "src": "b17",
-      "topM": [
-       0.1,
-       -1.9
-      ],
-      "from": "1892-01-01",
-      "to": "1894-01-01"
-     }
+    "names": [
+     [
+      null,
+      1899,
+      "Union Bank (L. McMeans and Campbell & Crawford, barristers above)"
+     ],
+     [
+      1899,
+      null,
+      "Canadian Bank of Commerce"
+     ]
+    ],
+    "window_arch": [
+     2
     ]
    },
-   "notes": "[tools/review_2026_11_10.py: review id 463: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] 1892 photo: the Union Bank, with L. McMeans and Campbell & Crawford, barristers, above; rooftop front sign WHOLESALE ... RETAIL with a tower-like arch detail at the roof front middle between the words (arch not modelled; colours unknown).",
+   "notes": "[tools/review_2026_11_10.py: review id 463: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] 1892 photo: the Union Bank, with L. McMeans and Campbell & Crawford, barristers, above; rooftop front sign WHOLESALE ... RETAIL with a tower-like arch detail at the roof front middle between the words (arch not modelled; colours unknown). Name in 1892: Union Bank (L. McMeans and Campbell & Crawford, barristers above) (Mike 2026-12-14; 1892 photo); the year it changed (1899) is a guess. Mike 2026-12-15: entrance bump-out built in as a phase (was 85df6951). Mike 2026-12-15: entrance bump-out built in as a phase (was 85df6951). Mike 2026-12-15: removed for now. Mike 2026-12-15: entrance bump-out built in as a phase (was 85df6951). Mike 2026-12-15: removed for now. Mike 2026-12-15: entrance bump-out built in as a phase (was 85df6951). Mike 2026-12-15: removed for now. Mike 2026-12-15: entrance bump-out built in as a phase (was 85df6951). Mike 2026-12-15: entrance bump-out built in as a phase (was 85df6951). Mike 2026-12-15: entrance bump-out built in as a phase (was 85df6951). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance). Mike 2026-12-15: separate bump-out 85df6951 removed; no porch modelled (the photo facade carries the entrance).",
    "sources": [
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
-    "tools/issue_batch17_2026_12_10.py"
+    "tools/issue_batch17_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
+   ],
+   "phases": [
+    {
+     "phase": "whole building (outline adjusted to the 1892 photo, Mike 2026-12-15)",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1384933,
+         49.8967319
+        ],
+        [
+         -97.1384547,
+         49.8965885
+        ],
+        [
+         -97.1381484,
+         49.8966344
+        ],
+        [
+         -97.1381485,
+         49.8967741
+        ],
+        [
+         -97.1382723,
+         49.8967535
+        ],
+        [
+         -97.1384933,
+         49.8967319
+        ]
+       ]
+      ]
+     }
+    }
    ]
   },
   "ba1aa957-3ab1-4032-9089-41dc7f6bb952": {
@@ -46921,15 +50541,20 @@
     ]
    },
    "set": {
-    "born": "1903-08-05",
-    "born_basis": "procedural_infill",
+    "born": "1881-03-28",
+    "born_basis": "Mike 2026-12-14: rear body of the Union Bank lot, same date as the front (222f94b1); was a procedural 1903",
     "born_low": "1880",
     "born_high": "1906",
     "date_precision": {
      "born": "decade"
     }
    },
-   "notes": "[tools/review_2026_11_10.py: review id 464: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906]"
+   "notes": "[tools/review_2026_11_10.py: review id 464: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] Rear body of the Union Bank / Canadian Bank of Commerce; dated with the front so the bank goes back into its lot in 1892.",
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ],
+   "remove": true
   },
   "85df6951-fdbd-4652-b24d-9f1875aa089c": {
    "name": "Canadian Bank of Commerce",
@@ -46958,7 +50583,8 @@
    "sources": [
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch17_2026_12_10.py"
-   ]
+   ],
+   "remove": true
   },
   "be85561a-9e28-4a8c-922c-69b88b9dd6bf": {
    "name": "Stable",
@@ -47155,14 +50781,27 @@
       "from": "1892-01-01",
       "to": "1894-01-01"
      }
+    ],
+    "names": [
+     [
+      null,
+      1899,
+      "Bank of British North America"
+     ],
+     [
+      1899,
+      null,
+      "Interocean Hotel"
+     ]
     ]
    },
-   "notes": "[tools/review_2026_11_10.py: review id 493: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] 1881 sketch: this and the adjacent building to the north drawn as a brick 3-floor block labelled MERCHANT'S BANK. 1892 photo: labelled BANK OF BRITISH NORTH AMERICA; appears wider than drawn, and the buildings to the S and N slightly narrower (footprints not changed).",
+   "notes": "[tools/review_2026_11_10.py: review id 493: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] 1881 sketch: this and the adjacent building to the north drawn as a brick 3-floor block labelled MERCHANT'S BANK. 1892 photo: labelled BANK OF BRITISH NORTH AMERICA; appears wider than drawn, and the buildings to the S and N slightly narrower (footprints not changed). Name in 1892: Bank of British North America (Mike 2026-12-14; labelled so in the 1892 photo); the year it changed (1899) is a guess.",
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch10_2026_12_10.py",
-    "tools/issue_batch17_2026_12_10.py"
+    "tools/issue_batch17_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ]
   },
   "c3100538-6bc7-4008-b2dd-15ff37398e9f": {
@@ -51175,12 +54814,25 @@
       "from": "1892-01-01",
       "to": "1894-01-01"
      }
+    ],
+    "names": [
+     [
+      null,
+      1899,
+      "O.W. MacLean & Co., grocers (and W.H. Paulson & Co., hardware)"
+     ],
+     [
+      1899,
+      null,
+      "Stable"
+     ]
     ]
    },
-   "notes": "[tools/review_2026_11_10.py: review id 1024: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] 1892 photo: 2 storeys but taller than usual (facade as tall as the Brunswick Hotel to the S; floor_height 4.6 guessed); O.W. MACLEAN & CO. grocers sign above the 1st floor; W.H. PAULSON & CO. hardware shares it; arched corner door with GROCERIES sign above (not placed).",
+   "notes": "[tools/review_2026_11_10.py: review id 1024: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] 1892 photo: 2 storeys but taller than usual (facade as tall as the Brunswick Hotel to the S; floor_height 4.6 guessed); O.W. MACLEAN & CO. grocers sign above the 1st floor; W.H. PAULSON & CO. hardware shares it; arched corner door with GROCERIES sign above (not placed). Name in 1892: O.W. MacLean & Co., grocers (and W.H. Paulson & Co., hardware) (Mike 2026-12-14; signs in the 1892 photo); the year it changed (1899) is a guess.",
    "sources": [
     "Mike issue report 2026-12-14 (1892 Main St strip photo)",
-    "tools/issue_batch16_2026_12_10.py"
+    "tools/issue_batch16_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ]
   },
   "31deddcf-6e33-4b4e-a759-c4fd1e79b7bb": {
@@ -53084,14 +56736,27 @@
       "from": "1892-01-01",
       "to": "1894-01-01"
      }
+    ],
+    "names": [
+     [
+      null,
+      1899,
+      "N.D. McDonald & Co., Plumbers"
+     ],
+     [
+      1899,
+      null,
+      "Stable AND Marble Works"
+     ]
     ]
    },
-   "notes": "[tools/review_2026_11_10.py: review id 1277: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] Mike: should be gone by this date (upper bound; real death date unknown) 1892 photo: labelled N.D. MCDONALD & CO PLUMBERS.",
+   "notes": "[tools/review_2026_11_10.py: review id 1277: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] Mike: should be gone by this date (upper bound; real death date unknown) 1892 photo: labelled N.D. MCDONALD & CO PLUMBERS. Name in 1892: N.D. McDonald & Co., Plumbers (Mike 2026-12-14; labelled so in the 1892 photo); the year it changed (1899) is a guess.",
    "sources": [
     "Mike issue report 2026-12-10 (1913 photos)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch12_2026_12_10.py",
-    "tools/issue_batch17_2026_12_10.py"
+    "tools/issue_batch17_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ]
   },
   "10dd33b5-a24a-4284-81f5-25024200de6d": {
@@ -53749,9 +57414,21 @@
     "date_precision": {
      "born": "decade"
     },
-    "construction_months": 0.04
+    "construction_months": 0.04,
+    "names": [
+     [
+      null,
+      1903,
+      "Hotel (name before 1903 unknown)"
+     ],
+     [
+      1903,
+      null,
+      "Iroquois Hotel"
+     ]
+    ]
    },
-   "notes": "[tools/review_2026_11_10.py: review id 1347: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906]"
+   "notes": "[tools/review_2026_11_10.py: review id 1347: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] Mike 2026-12-20: ran as the Iroquois Hotel from 1903 (that is not the construction date, which is unchanged); the earlier name is unknown (tools/batch_2026_12_20.py)."
   },
   "4584eba5-52c1-4e69-8c8a-de8084560e67": {
    "name": "Iroquois Hotel",
@@ -53773,9 +57450,21 @@
     "born_high": "1906",
     "date_precision": {
      "born": "decade"
-    }
+    },
+    "names": [
+     [
+      null,
+      1903,
+      "Hotel (name before 1903 unknown)"
+     ],
+     [
+      1903,
+      null,
+      "Iroquois Hotel"
+     ]
+    ]
    },
-   "notes": "[tools/review_2026_11_10.py: review id 1348: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906]"
+   "notes": "[tools/review_2026_11_10.py: review id 1348: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] Mike 2026-12-20: ran as the Iroquois Hotel from 1903 (that is not the construction date, which is unchanged); the earlier name is unknown (tools/batch_2026_12_20.py)."
   },
   "a6f361ca-0480-4c9e-a012-6d07be73bd25": {
    "name": "Wholesale Fruit AND Undertakers Rooms AND Ofices",
@@ -53791,18 +57480,51 @@
     ]
    },
    "set": {
-    "born": "1892-08-12",
-    "born_basis": "lower bound: 3-storey block not there in 1892 (photo shows two 2-storey buildings) (Mike 2026-12-14); actual completion unknown",
+    "born": "1905-01-01",
+    "born_basis": "between the 1895-1905 Goad topmost patch (c.1903: the Iroquois patch still shows the two small buildings) and the 1906 sheet (Mike 2026-12-20); month a placeholder",
     "born_low": "1880",
     "born_high": "1906",
     "date_precision": {
-     "born": "decade"
+     "born": "year"
     }
    },
-   "notes": "[tools/review_2026_11_10.py: review id 1355: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] Mike 2026-12-14: 3-storey block not there in 1892 (photo shows two 2-storey buildings); born moved to the photo date as a lower bound.",
+   "notes": "[tools/review_2026_11_10.py: review id 1355: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] Mike 2026-12-14: 3-storey block not there in 1892 (photo shows two 2-storey buildings); born moved to the photo date as a lower bound. Mike 2026-12-20: born 1905 (not 1892): the photo shows two 2-storey buildings here, which stood until about then. Mike 2026-12-20: split along the party wall into two bays; the south bay is its own building (uid 95eb49c9-f35e-562e-9232-94c80511c75e, Wholesale Fruit) so each takes its own facade photo (tools/batch_2026_12_20.py).",
    "sources": [
     "Mike issue report 2026-12-14 (1892 Main St strip photo)",
     "tools/issue_batch16_2026_12_10.py"
+   ],
+   "phases": [
+    {
+     "phase": "north bay: Undertakers' Rooms and Offices",
+     "name": "Undertakers Rooms AND Offices",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13820564475957,
+         49.89885126431516
+        ],
+        [
+         -97.13855521689602,
+         49.8989721429662
+        ],
+        [
+         -97.13860052426065,
+         49.89891914701517
+        ],
+        [
+         -97.13825358459927,
+         49.89879527049882
+        ],
+        [
+         -97.13820564475957,
+         49.89885126431516
+        ]
+       ]
+      ]
+     }
+    }
    ]
   },
   "f833d3b2-d2de-4841-b167-a7b9e509acd8": {
@@ -54994,14 +58716,27 @@
       "from": "1892-01-01",
       "to": "1894-01-01"
      }
+    ],
+    "names": [
+     [
+      null,
+      1899,
+      "Produce store"
+     ],
+     [
+      1899,
+      null,
+      null
+     ]
     ]
    },
-   "notes": "[tools/review_2026_11_10.py: review id 1475: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] Mike: gone (a 1-storey fence at the street) or at most down to 1 floor - looks more like gone 1892 photo: sign PRODUCE on the N/W side.",
+   "notes": "[tools/review_2026_11_10.py: review id 1475: built after the 1880 survey (Mike's review 2026-11-10), date procedural in 1880–1906] Mike: gone (a 1-storey fence at the street) or at most down to 1 floor - looks more like gone 1892 photo: sign PRODUCE on the N/W side. Name in 1892: Produce store (Mike 2026-12-14; sign in the 1892 photo); the year it changed (1899) is a guess.",
    "sources": [
     "Mike issue report 2026-12-10 (1913 photos)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch12_2026_12_10.py",
-    "tools/issue_batch17_2026_12_10.py"
+    "tools/issue_batch17_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ]
   },
   "5bec0c69-8304-4e6d-b7cd-2d2548863de1": {
@@ -57386,7 +61121,7 @@
    "notes": ""
   },
   "76bb931a-03bb-4900-b714-53db032903c8": {
-   "notes": "1881 sketch: flat-roof facade even with the Gable Hotel top; sign HARNESS.",
+   "notes": "1881 sketch: flat-roof facade even with the Gable Hotel top; sign HARNESS. Mike 2026-12-16: should be gone by 1892-08-18 (upper bound; Steinhoff Harness was mapped to 1899)",
    "set": {
     "false_front": {
      "bearing": 261
@@ -57404,11 +61139,15 @@
        0.1
       ]
      }
-    ]
+    ],
+    "died": "1892-08-01",
+    "died_basis": "upper bound: Mike 2026-12-16: should be gone by 1892-08-18 (upper bound; Steinhoff Harness was mapped to 1899)"
    },
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
-    "tools/issue_batch10_2026_12_10.py"
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch10_2026_12_10.py",
+    "tools/issue_batch17_2026_12_10.py"
    ]
   },
   "6c67afa6-9d0a-4223-8316-d999f1ce127a": {
@@ -58090,10 +61829,10 @@
       ]
      }
     ],
-    "died": "1892-10-16",
-    "died_basis": "upper bound: Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound)"
+    "died": "1891-07-01",
+    "died_basis": "placeholder: gone before its brick replacement (same footprint, born 1892-06-01, built over the months before) went up; Mike 2026-12-14: should be gone by 1892-10-16"
    },
-   "notes": "1881 sketch: flat-roof facade with a small peak. Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound)",
+   "notes": "1881 sketch: flat-roof facade with a small peak. Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound) Mike 2026-12-14: replaced by a 3.5-storey brick mansard on the same footprint; this one given a death date before the replacement's construction starts so they do not overlap.",
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
@@ -58103,137 +61842,61 @@
   },
   "698d6715-c65d-48e6-ba1d-43e355a31b8c": {
    "set": {
-    "false_front": {
-     "bearing": 261
-    },
-    "signs": [
-     {
-      "kind": "wall_ad",
-      "t": "PARSONS & RICHARDSON",
-      "face": "street",
-      "bg": "#EFE8D6",
-      "ink": "#1F1A16",
-      "src": "b10",
-      "topM": [
-       0.85,
-       0.1
-      ]
-     },
-     {
-      "kind": "wall_ad",
-      "t": "BOOK BINDERY",
-      "face": "street",
-      "bg": "#EFE8D6",
-      "ink": "#1F1A16",
-      "src": "b10",
-      "topM": [
-       0.1,
-       -1.9
-      ]
-     },
-     {
-      "kind": "wall_ad",
-      "t": "R.D. RICHARDSON, STATIONER",
-      "face": "street",
-      "bg": "#EFE8D6",
-      "ink": "#1F1A16",
-      "src": "b17",
-      "y": [
-       0.47,
-       0.57
-      ],
-      "x": [
-       0.1,
-       0.9
-      ],
-      "from": "1892-01-01",
-      "to": "1894-01-01"
-     }
-    ],
-    "floors": 3.5,
+    "floors": 3,
     "material": "brick",
-    "roof_type": "mansard"
+    "roof_type": "mansard",
+    "names": [
+     [
+      null,
+      1896,
+      "R.D. Richardson, Stationer"
+     ],
+     [
+      1896,
+      null,
+      "Parsons and Richardson Bookstore and offices"
+     ]
+    ],
+    "roof_height": 4.5,
+    "wall_color": "#B79A78"
    },
-   "notes": "1881 sketch: flat-roof facade with a round centre feature. 1892 photo: 3.5-storey ornate brick building with a mansard roof and a tower (tower not modelled); labelled R.D. RICHARDSON, STATIONER.",
+   "notes": "1881 sketch: flat-roof facade with a round centre feature. 1892 photo: 3.5-storey ornate brick building with a mansard roof and a tower (tower not modelled); labelled R.D. RICHARDSON, STATIONER. Name in 1892: R.D. Richardson, Stationer (Mike 2026-12-14; labelled so in the 1892 photo); the year it changed (1896) is a guess. Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building). Mike 2026-12-15: false front removed (mansard building).",
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch10_2026_12_10.py",
-    "tools/issue_batch17_2026_12_10.py"
+    "tools/issue_batch17_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ]
   },
   "73a7475c-f5f9-41fe-97f7-5d99d7231cb9": {
    "set": {
-    "signs": [
-     {
-      "kind": "wall_ad",
-      "t": "W.D. BLACHFORD & BRO",
-      "face": "street",
-      "bg": "#EFE8D6",
-      "ink": "#1F1A16",
-      "src": "b10",
-      "y": [
-       0.538,
-       0.633
-      ]
-     },
-     {
-      "kind": "wall_ad",
-      "t": "BOOTS  &  SHOES",
-      "face": "street",
-      "bg": "#EFE8D6",
-      "ink": "#1F1A16",
-      "src": "b10",
-      "topM": [
-       0.1,
-       -1.9
-      ]
-     },
-     {
-      "kind": "wall_ad",
-      "t": "LADIES & GENTS RESTAURANT",
-      "face": "street",
-      "bg": "#1A1917",
-      "ink": "#F2F0EA",
-      "src": "b17",
-      "topM": [
-       0.1,
-       -1.9
-      ],
-      "from": "1892-01-01",
-      "to": "1894-01-01"
-     },
-     {
-      "kind": "wall_ad",
-      "t": "C.L. ...'S",
-      "face": "street",
-      "bg": "#1A1917",
-      "ink": "#F2F0EA",
-      "src": "b17",
-      "y": [
-       0,
-       0
-      ],
-      "x": [
-       0.35,
-       0.65
-      ],
-      "topM": [
-       -1.9,
-       -3.4
-      ],
-      "from": "1892-01-01",
-      "to": "1894-01-01"
-     }
+    "names": [
+     [
+      null,
+      1896,
+      "Ladies & Gents Restaurant"
+     ],
+     [
+      1896,
+      null,
+      "Store and offices"
+     ]
+    ],
+    "floor_height": 5.0,
+    "wall_color": "#D8C7A0",
+    "window_arch": [
+     1
     ]
    },
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch10_2026_12_10.py",
-    "tools/issue_batch17_2026_12_10.py"
+    "tools/issue_batch17_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ],
-   "notes": "1892 photo: roof-front sign LADIES & GENTS RESTAURANT with an arched centre sign above it reading C.L. [illegible]'S (arch not modelled)."
+   "notes": "1892 photo: roof-front sign LADIES & GENTS RESTAURANT with an arched centre sign above it reading C.L. [illegible]'S (arch not modelled). Name in 1892: Ladies & Gents Restaurant (Mike 2026-12-14; roof sign in the 1892 photo); the year it changed (1896) is a guess."
   },
   "aa18780c-9d1a-4634-b6da-ea5ef30ae2cd": {
    "set": {
@@ -58251,10 +61914,10 @@
       ]
      }
     ],
-    "died": "1892-10-16",
-    "died_basis": "upper bound: Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound)"
+    "died": "1892-07-01",
+    "died_basis": "upper bound: Mike 2026-12-15: still standing at the 1892-08-01 photo date on the lot of the brick store with offices over (f0b6c5e7); should be gone by then"
    },
-   "notes": "Sketch shows the 3-floor McDonnell's Block in this area (plus small buildings like this one to its south). Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound)",
+   "notes": "Sketch shows the 3-floor McDonnell's Block in this area (plus small buildings like this one to its south). Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound) Mike 2026-12-15: gone before 1892-08-01.",
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
@@ -58280,8 +61943,8 @@
       ]
      }
     ],
-    "died": "1892-10-16",
-    "died_basis": "upper bound: Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound)"
+    "died": "1892-07-01",
+    "died_basis": "upper bound: Mike 2026-12-15: still standing at the 1892-08-01 photo date on the lot of the brick store with offices over (f0b6c5e7); should be gone by then"
    },
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
@@ -58289,7 +61952,7 @@
     "tools/issue_batch10_2026_12_10.py",
     "tools/issue_batch17_2026_12_10.py"
    ],
-   "notes": "Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound)"
+   "notes": "Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound) Mike 2026-12-15: gone before 1892-08-01."
   },
   "31c61444-f47e-4f1f-97f7-1bfff77ae005": {
    "set": {
@@ -58381,8 +62044,8 @@
       "ink": "#1F1A16",
       "src": "b17",
       "y": [
-       0.47,
-       0.57
+       0.303,
+       0.403
       ],
       "x": [
        0.1,
@@ -58399,8 +62062,8 @@
       "ink": "#1F1A16",
       "src": "b17",
       "y": [
-       0.9,
-       1.0
+       0.637,
+       0.737
       ],
       "x": [
        0.1,
@@ -58470,15 +62133,28 @@
       "from": "1892-01-01",
       "to": "1894-01-01"
      }
+    ],
+    "names": [
+     [
+      null,
+      1894,
+      "Wall paper (R. Keith Seed Store)"
+     ],
+     [
+      1894,
+      null,
+      "R. Keith Seed Store"
+     ]
     ]
    },
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch10_2026_12_10.py",
-    "tools/issue_batch17_2026_12_10.py"
+    "tools/issue_batch17_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ],
-   "notes": "1892 photo: roof-front sign WALL PAPER."
+   "notes": "1892 photo: roof-front sign WALL PAPER. Name in 1892: Wall paper (R. Keith Seed Store) (Mike 2026-12-14; roof sign WALL PAPER in the 1892 photo); the year it changed (1894) is a guess."
   },
   "054288b1-dc35-48d8-92a1-954ab41fd35f": {
    "set": {
@@ -58755,16 +62431,29 @@
       "from": "1892-01-01",
       "to": "1894-01-01"
      }
+    ],
+    "names": [
+     [
+      null,
+      1899,
+      "H.L. Chabot, liquor store"
+     ],
+     [
+      1899,
+      null,
+      "Offices"
+     ]
     ]
    },
-   "notes": "1881 sketch: gable ridge perpendicular to Main, flagpole at the Main-side peak (flagpole not added). 1902-10-01: flagpole at the Main-side gable peak (set as a centre-roof pole: approximate); a balcony over the first floor on Main and an arched window under the gable peak are not modelled. 1892 photo: H.L. CHABOT above the 1st floor - a liquor store.",
+   "notes": "1881 sketch: gable ridge perpendicular to Main, flagpole at the Main-side peak (flagpole not added). 1902-10-01: flagpole at the Main-side gable peak (set as a centre-roof pole: approximate); a balcony over the first floor on Main and an arched window under the gable peak are not modelled. 1892 photo: H.L. CHABOT above the 1st floor - a liquor store. Name in 1892: H.L. Chabot, liquor store (Mike 2026-12-14; sign in the 1892 photo); the year it changed (1899) is a guess.",
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-10 (1902 photos, second set)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo)",
     "tools/issue_batch10_2026_12_10.py",
     "tools/issue_batch14_2026_12_10.py",
-    "tools/issue_batch16_2026_12_10.py"
+    "tools/issue_batch16_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ]
   },
   "be518ed8-a15d-43ca-98ac-1669f8c331d6": {
@@ -58803,6 +62492,18 @@
       "from": "1892-01-01",
       "to": "1894-01-01"
      }
+    ],
+    "names": [
+     [
+      null,
+      1899,
+      "Sign Shop"
+     ],
+     [
+      1899,
+      null,
+      "Stable"
+     ]
     ]
    },
    "sources": [
@@ -58811,9 +62512,10 @@
     "Mike issue report 2026-12-14 (1892 Main St strip photo)",
     "tools/issue_batch10_2026_12_10.py",
     "tools/issue_batch13_2026_12_10.py",
-    "tools/issue_batch16_2026_12_10.py"
+    "tools/issue_batch16_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ],
-   "notes": "1902-10-01: rooftop sign facing Main, SIGN PAINTER, the R is twice as tall as the other letters (not modelled). 1892 photo: S I G N S H O P under the 2nd-floor windows (colours unknown)."
+   "notes": "1902-10-01: rooftop sign facing Main, SIGN PAINTER, the R is twice as tall as the other letters (not modelled). 1892 photo: S I G N S H O P under the 2nd-floor windows (colours unknown). Name in 1892: Sign Shop (Mike 2026-12-14; sign in the 1892 photo); the year it changed (1899) is a guess."
   },
   "72a6f579-83bc-4230-8093-9a3c733da9dc": {
    "set": {
@@ -58841,14 +62543,27 @@
        0.633
       ]
      }
+    ],
+    "names": [
+     [
+      null,
+      1899,
+      "Saloon"
+     ],
+     [
+      1899,
+      null,
+      null
+     ]
     ]
    },
-   "notes": "1881 sketch: arch detail on the roof (not modelled). 1892 photo: a saloon (Mike).",
+   "notes": "1881 sketch: arch detail on the roof (not modelled). 1892 photo: a saloon (Mike). Name in 1892: Saloon (Mike 2026-12-14; noted as a saloon in 1892); the year it changed (1899) is a guess.",
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo)",
     "tools/issue_batch10_2026_12_10.py",
-    "tools/issue_batch16_2026_12_10.py"
+    "tools/issue_batch16_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ]
   },
   "96736122-dc3c-4cb4-9dab-21f54a89415b": {
@@ -58867,6 +62582,35 @@
       "topM": [
        0.85,
        0.1
+      ],
+      "to": "1892-01-01"
+     },
+     {
+      "kind": "wall_ad",
+      "t": "WHOLE FRUITS\nSALE NUTS",
+      "face": "street",
+      "bg": "#1A1917",
+      "ink": "#F2F0EA",
+      "src": "b16",
+      "from": "1892-01-01",
+      "to": "1894-01-01",
+      "topM": [
+       0.1,
+       -1.9
+      ]
+     },
+     {
+      "kind": "wall_ad",
+      "t": "A.C. MACPHERSON & CO.",
+      "face": "street",
+      "bg": "#1A1917",
+      "ink": "#F2F0EA",
+      "src": "b16",
+      "from": "1892-01-01",
+      "to": "1894-01-01",
+      "y": [
+       0.46,
+       0.56
       ]
      }
     ]
@@ -58874,7 +62618,51 @@
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "tools/issue_batch10_2026_12_10.py"
-   ]
+   ],
+   "phases": [
+    {
+     "phase": "1880 footprint (McPhillips 2 W.X)",
+     "died": "1885-07-28"
+    },
+    {
+     "phase": "to the Main St lot line, south (red, Macpherson fruit store) half of the later Goad lot",
+     "born": "1885-07-28",
+     "died": "1905-01-01",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13866129345384,
+         49.89884806538833
+        ],
+        [
+         -97.13831184376944,
+         49.898727223686514
+        ],
+        [
+         -97.13825358459927,
+         49.89879527049882
+        ],
+        [
+         -97.13860052426065,
+         49.89891914701517
+        ],
+        [
+         -97.13866129345384,
+         49.89884806538833
+        ]
+       ]
+      ]
+     },
+     "floors": 2,
+     "material": "wood",
+     "roof_type": "flat",
+     "footprint_source": "Goad 1906 lot a6f361ca split at the McPhillips party line (s=324.85 m along Main); front flush with the lot line (Mike 2026-12-20)",
+     "died_basis": "the 3-storey brick pair a6f361ca replaced it (placeholder date; between the c.1903 Goad patch and the 1906 sheet)"
+    }
+   ],
+   "notes": "Mike 2026-12-20: the 1892 strip photo shows two buildings on this lot (south (red, Macpherson fruit store) half); McPhillips 1880: 2 W.X; kept to 1905 (tools/lot_fruit_undertaker_2026_12_20.py)."
   },
   "cc106eae-e34e-4699-96f9-b66e577d385c": {
    "set": {
@@ -58896,7 +62684,51 @@
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "tools/issue_batch10_2026_12_10.py"
-   ]
+   ],
+   "phases": [
+    {
+     "phase": "1880 footprint (McPhillips 2 W.X)",
+     "died": "1885-07-28"
+    },
+    {
+     "phase": "to the Main St lot line, north (green) half of the later Goad lot",
+     "born": "1885-07-28",
+     "died": "1905-01-01",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13820564475957,
+         49.89885126431516
+        ],
+        [
+         -97.13855521689602,
+         49.8989721429662
+        ],
+        [
+         -97.13860052426065,
+         49.89891914701517
+        ],
+        [
+         -97.13825358459927,
+         49.89879527049882
+        ],
+        [
+         -97.13820564475957,
+         49.89885126431516
+        ]
+       ]
+      ]
+     },
+     "floors": 2,
+     "material": "wood",
+     "roof_type": "flat",
+     "footprint_source": "Goad 1906 lot a6f361ca split at the McPhillips party line (s=324.85 m along Main); front flush with the lot line (Mike 2026-12-20)",
+     "died_basis": "the 3-storey brick pair a6f361ca replaced it (placeholder date; between the c.1903 Goad patch and the 1906 sheet)"
+    }
+   ],
+   "notes": "Mike 2026-12-20: the 1892 strip photo shows two buildings on this lot (north (green) half); McPhillips 1880: 2 W.X; kept to 1905 (tools/lot_fruit_undertaker_2026_12_20.py)."
   },
   "f6b99181-c4ca-46d0-bbea-bd897eb6e282": {
    "set": {
@@ -58931,14 +62763,27 @@
       "from": "1892-01-01",
       "to": "1894-01-01"
      }
+    ],
+    "names": [
+     [
+      null,
+      1897,
+      "Northern Hotel"
+     ],
+     [
+      1897,
+      null,
+      "Campbell Carriage"
+     ]
     ]
    },
-   "notes": "1881 sketch: signed NORTHWEST HOTEL (Mike cancelled the implements note: that belongs to the south half of the building to the north). 1892 photo: NORTHERN HOTEL above the 2nd floor, light on dark.",
+   "notes": "1881 sketch: signed NORTHWEST HOTEL (Mike cancelled the implements note: that belongs to the south half of the building to the north). 1892 photo: NORTHERN HOTEL above the 2nd floor, light on dark. Name in 1892: Northern Hotel (Mike 2026-12-14; sign in the 1892 photo); the year it changed (1897) is a guess.",
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo)",
     "tools/issue_batch10_2026_12_10.py",
-    "tools/issue_batch16_2026_12_10.py"
+    "tools/issue_batch16_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ]
   },
   "6389c02e-9623-4dbe-a429-de5a888e4f14": {
@@ -59083,14 +62928,16 @@
     "false_front": {
      "bearing": 299
     },
-    "died": "1892-09-23",
-    "died_basis": "upper bound: Mike 2026-12-14: should be gone by 1892-09-23 (1892 photo; upper bound)"
+    "died": "1891-02-01",
+    "died_basis": "placeholder: replaced by the 1892 block on this lot (Mike 2026-12-17 reshaped the blocks to their parcels); upper bound"
    },
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo)",
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch10_2026_12_10.py",
-    "tools/issue_batch16_2026_12_10.py"
+    "tools/issue_batch16_2026_12_10.py",
+    "tools/issue_batch17_2026_12_10.py"
    ],
    "notes": "Mike 2026-12-14: should be gone by 1892-09-23 (1892 photo; upper bound)"
   },
@@ -59099,14 +62946,16 @@
     "false_front": {
      "bearing": 299
     },
-    "died": "1892-09-17",
-    "died_basis": "upper bound: Mike 2026-12-14: should be gone by 1892-09-17 (1892 photo; upper bound)"
+    "died": "1891-02-01",
+    "died_basis": "placeholder: replaced by the 1892 block on this lot (Mike 2026-12-17 reshaped the blocks to their parcels); upper bound"
    },
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo)",
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch10_2026_12_10.py",
-    "tools/issue_batch16_2026_12_10.py"
+    "tools/issue_batch16_2026_12_10.py",
+    "tools/issue_batch17_2026_12_10.py"
    ],
    "notes": "Mike 2026-12-14: should be gone by 1892-09-17 (1892 photo; upper bound)"
   },
@@ -59144,15 +62993,17 @@
       "src": "b10"
      }
     ],
-    "died": "1892-09-05",
-    "died_basis": "upper bound: Mike 2026-12-14: should be gone by 1892-09-05 (1892 photo; upper bound)"
+    "died": "1892-02-01",
+    "died_basis": "placeholder: replaced by the 1892 block on this lot (Mike 2026-12-17 reshaped the blocks to their parcels); upper bound"
    },
    "notes": "1881 sketch: flat facade with arch detail, supported awnings. Mike 2026-12-14: should be gone by 1892-09-05 (1892 photo; upper bound)",
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo)",
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch10_2026_12_10.py",
-    "tools/issue_batch16_2026_12_10.py"
+    "tools/issue_batch16_2026_12_10.py",
+    "tools/issue_batch17_2026_12_10.py"
    ]
   },
   "f3f3c2cc-5b46-4d4b-af53-58fe13d90252": {
@@ -59267,14 +63118,18 @@
   },
   "c5d6310b-c0f5-4717-be25-4b09eda82246": {
    "set": {
-    "floors": 2.5
+    "floors": 2,
+    "roof_type": "gabled",
+    "ridge_bearing": 29
    },
-   "notes": "Window for a third floor or attic. Sketch also shows 1-floor bump-outs on the N side of the W face and W side of the S face (not modelled). 1892 photo: picket-fenced front yard (fence not added).",
+   "notes": "Window for a third floor or attic. Sketch also shows 1-floor bump-outs on the N side of the W face and W side of the S face (not modelled). 1892 photo: picket-fenced front yard (fence not added). Mike 2026-12-17: log walls in the 4 photos are 2 storeys (~5.6 m at 2.8 m/floor), the third \"floor\" is the attic window in the gable; gable ends face NNE/SSW (ridge ~29 deg), eaves faces ESE/WNW. Ridge bearing is a guess from the footprint.",
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo)",
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch10_2026_12_10.py",
-    "tools/issue_batch16_2026_12_10.py"
+    "tools/issue_batch16_2026_12_10.py",
+    "tools/issue_batch17_2026_12_10.py"
    ]
   },
   "7b521c7a-5825-4e54-bf43-40d0f0a98c49": {
@@ -60189,9 +64044,27 @@
    "set": {
     "floors": 2,
     "roof_type": "gabled",
-    "ridge_bearing": 171
+    "ridge_bearing": 171,
+    "signs": [
+     {
+      "kind": "wall_ad",
+      "t": "I.A. WRIGHT,\nDRY GOODS & CLOTHING",
+      "face": "street",
+      "bg": "#E6DDC6",
+      "ink": "#1F1A16",
+      "x": [
+       0.09,
+       0.91
+      ],
+      "y": [
+       0.83,
+       0.98
+      ],
+      "src": "facade-1881-roof-strip"
+     }
+    ]
    },
-   "notes": "1881 sketch: facade shared with the buildings to the S and N, drawn as a 2-storey gable parallel to Main (Mike: not sure it is true).",
+   "notes": "1881 sketch: facade shared with the buildings to the S and N, drawn as a 2-storey gable parallel to Main (Mike: not sure it is true). Facade image: roof band cut off (wallV) — the sketch drew the sign on the roof, so it is now a wall sign.",
    "sources": [
     "Mike issue report 2026-12-10 (1881 sketch of Main St)",
     "tools/issue_batch10_2026_12_10.py"
@@ -60665,14 +64538,27 @@
       "from": "1892-01-01",
       "to": "1894-01-01"
      }
+    ],
+    "names": [
+     [
+      null,
+      1899,
+      "Winnipeg Electric Street Railway"
+     ],
+     [
+      1899,
+      null,
+      "Stable"
+     ]
     ]
    },
-   "notes": "Mike: should be gone by this date (upper bound; real death date unknown) 1892 photo: labelled WINNIPEG ELECTRIC STREET RAILWAY.",
+   "notes": "Mike: should be gone by this date (upper bound; real death date unknown) 1892 photo: labelled WINNIPEG ELECTRIC STREET RAILWAY. Name in 1892: Winnipeg Electric Street Railway (Mike 2026-12-14; labelled so in the 1892 photo); the year it changed (1899) is a guess.",
    "sources": [
     "Mike issue report 2026-12-10 (1913 photos)",
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch12_2026_12_10.py",
-    "tools/issue_batch17_2026_12_10.py"
+    "tools/issue_batch17_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ]
   },
   "a727a54e-146c-4329-a0c7-6c93443b5f41": {
@@ -61914,12 +65800,138 @@
       "from": "1892-01-01",
       "to": "1894-01-01"
      }
+    ],
+    "names": [
+     [
+      null,
+      1899,
+      "Gardiner & Connelly, Undertakers"
+     ],
+     [
+      1899,
+      1905,
+      null
+     ],
+     [
+      1905,
+      null,
+      "Restaurant"
+     ]
     ]
    },
-   "notes": "1892 photo: roof-front sign GARDINER & CONNELLY / UNDERTAKERS, light on dark (top line smaller in the photo; same size here).",
+   "notes": "1892 photo: roof-front sign GARDINER & CONNELLY / UNDERTAKERS, light on dark (top line smaller in the photo; same size here). Name in 1892: Gardiner & Connelly, Undertakers (Mike 2026-12-14; roof sign in the 1892 photo); the year it changed (1899) is a guess. Mike 2026-12-20: footprint rebuilt from the Goad 1895-1905 patch and 1906 sheets (the 1906 digitization missed the 1-storey back room): 2-floor body + a 1-floor south back room, short until about 1905, then extended past the body; brick facade on the 2-floor sections from 1906; Restaurant from about 1905 (guess) (tools/gardiner_connelly_2026_12_20.py).",
    "sources": [
     "Mike issue report 2026-12-14 (1892 Main St strip photo)",
-    "tools/issue_batch16_2026_12_10.py"
+    "tools/issue_batch16_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
+   ],
+   "phases": [
+    {
+     "phase": "2-floor body (front block + north strip)",
+     "floors": 2,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13855247509687,
+         49.89897460925842
+        ],
+        [
+         -97.1385124698275,
+         49.899021098053666
+        ],
+        [
+         -97.13824213282712,
+         49.898924572895034
+        ],
+        [
+         -97.13826247448951,
+         49.898900934524576
+        ],
+        [
+         -97.13840681732229,
+         49.89895247284456
+        ],
+        [
+         -97.13842648092927,
+         49.898929622419786
+        ],
+        [
+         -97.13855247509687,
+         49.89897460925842
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "phase": "1-floor back room, short (to about 1905)",
+     "floors": 1,
+     "material": "wood",
+     "died": "1905-01-01",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13842648092927,
+         49.898929622419786
+        ],
+        [
+         -97.13840681732229,
+         49.89895247284456
+        ],
+        [
+         -97.13835054808239,
+         49.89893238163508
+        ],
+        [
+         -97.13837021168936,
+         49.89890953121029
+        ],
+        [
+         -97.13842648092927,
+         49.898929622419786
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "phase": "1-floor back room, extended past the body (from about 1905)",
+     "floors": 1,
+     "material": "wood",
+     "born": "1905-01-01",
+     "construction_months": 1,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13842648092927,
+         49.898929622419786
+        ],
+        [
+         -97.13840681732229,
+         49.89895247284456
+        ],
+        [
+         -97.13822333067044,
+         49.898886958031014
+        ],
+        [
+         -97.13824299427742,
+         49.89886410760624
+        ],
+        [
+         -97.13842648092927,
+         49.898929622419786
+        ]
+       ]
+      ]
+     }
+    }
    ]
   },
   "3bb81eec-6978-40c3-889a-46caa2d36648": {
@@ -62026,13 +66038,15 @@
   },
   "996e7981-0299-4927-a398-d30eeabdff0a": {
    "set": {
-    "died": "1892-09-28",
-    "died_basis": "upper bound: Mike 2026-12-14: should be gone by 1892-09-28 (1892 photo; upper bound)"
+    "died": "1892-02-01",
+    "died_basis": "placeholder: replaced by the 1892 block on this lot (Mike 2026-12-17 reshaped the blocks to their parcels); upper bound"
    },
    "notes": "Mike 2026-12-14: should be gone by 1892-09-28 (1892 photo; upper bound)",
    "sources": [
     "Mike issue report 2026-12-14 (1892 Main St strip photo)",
-    "tools/issue_batch16_2026_12_10.py"
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch16_2026_12_10.py",
+    "tools/issue_batch17_2026_12_10.py"
    ]
   },
   "605f41df-4761-4b19-81ec-f8f837095f20": {
@@ -62097,12 +66111,130 @@
       "from": "1892-01-01",
       "to": "1894-01-01"
      }
+    ],
+    "names": [
+     [
+      null,
+      1899,
+      "M. Hughes & Co. (carpets, furniture, undertakers)"
+     ],
+     [
+      1899,
+      null,
+      "Furniture store"
+     ]
     ]
    },
-   "notes": "1892 photo: 3 storeys (maybe new), shop-style first floor, arched 3rd-floor windows, extends to Notre Dame and the corner (footprint not changed); dark-on-light sign on the S wall over the building to the S (FURNITURE larger in the photo).",
+   "notes": "1892 photo: 3 storeys (maybe new), shop-style first floor, arched 3rd-floor windows, extends to Notre Dame and the corner (footprint not changed); dark-on-light sign on the S wall over the building to the S (FURNITURE larger in the photo). Name in 1892: M. Hughes & Co. (carpets, furniture, undertakers) (Mike 2026-12-14; sign in the 1892 photo); the year it changed (1899) is a guess. Mike 2026-12-16: by 1892-08-01 expanded or replaced to reach Main St (NW) and the NE property line, radiused corner; modelled as the old footprint + the Finney's lot (4c7f83f9), dates are placeholders. Mike 2026-12-16: by 1892-08-01 expanded or replaced to reach Main St (NW) and the NE property line, radiused corner; modelled as the old footprint + the Finney's lot (4c7f83f9), dates are placeholders. Mike 2026-12-16: by 1892-08-01 expanded or replaced to reach Main St (NW) and the NE property line, radiused corner; modelled as the old footprint + the Finney's lot (4c7f83f9), dates are placeholders. Mike 2026-12-16: by 1892-08-01 expanded or replaced to reach Main St (NW) and the NE property line, radiused corner; modelled as the old footprint + the Finney's lot (4c7f83f9), dates are placeholders. Mike 2026-12-16: by 1892-08-01 expanded or replaced to reach Main St (NW) and the NE property line, radiused corner; modelled as the old footprint + the Finney's lot (4c7f83f9), dates are placeholders. Mike 2026-12-16: by 1892-08-01 expanded or replaced to reach Main St (NW) and the NE property line, radiused corner; modelled as the old footprint + the Finney's lot (4c7f83f9), dates are placeholders. Mike 2026-12-16: by 1892-08-01 expanded or replaced to reach Main St (NW) and the NE property line, radiused corner; modelled as the old footprint + the Finney's lot (4c7f83f9), dates are placeholders. Mike 2026-12-16: by 1892-08-01 expanded or replaced to reach Main St (NW) and the NE property line, radiused corner; modelled as the old footprint + the Finney's lot (4c7f83f9), dates are placeholders. Mike 2026-12-16: by 1892-08-01 expanded or replaced to reach Main St (NW) and the NE property line, radiused corner; modelled as the old footprint + the Finney's lot (4c7f83f9), dates are placeholders.",
    "sources": [
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
-    "tools/issue_batch17_2026_12_10.py"
+    "tools/issue_batch17_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
+   ],
+   "phases": [
+    {
+     "phase": "original furniture store (2 floors)",
+     "floors": 2,
+     "died": "1891-06-01",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1374674,
+         49.8943354
+        ],
+        [
+         -97.137508,
+         49.8942823
+        ],
+        [
+         -97.1373401,
+         49.8942291
+        ],
+        [
+         -97.1372996,
+         49.8942814
+        ],
+        [
+         -97.1374674,
+         49.8943354
+        ]
+       ]
+      ]
+     },
+     "date_precision": {
+      "died": "month"
+     }
+    },
+    {
+     "phase": "expanded/rebuilt block (3 floors) reaching Main St and the Pioneer/Notre Dame line, radiused corner (placeholder dates, Mike 2026-12-16: by the 1892-08-01 photo)",
+     "floors": 3,
+     "born": "1891-09-01",
+     "construction_months": 4,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1375471,
+         49.8943606
+        ],
+        [
+         -97.1375278,
+         49.8943855
+        ],
+        [
+         -97.1375227,
+         49.8943904
+        ],
+        [
+         -97.1375158,
+         49.8943942
+        ],
+        [
+         -97.1375076,
+         49.8943968
+        ],
+        [
+         -97.1374986,
+         49.8943979
+        ],
+        [
+         -97.1374895,
+         49.8943975
+        ],
+        [
+         -97.1374808,
+         49.8943955
+        ],
+        [
+         -97.1372646,
+         49.8943255
+        ],
+        [
+         -97.1372996,
+         49.8942814
+        ],
+        [
+         -97.1373401,
+         49.8942291
+        ],
+        [
+         -97.137508,
+         49.8942823
+        ],
+        [
+         -97.1375471,
+         49.8943606
+        ]
+       ]
+      ]
+     },
+     "date_precision": {
+      "born": "month"
+     }
+    }
    ]
   },
   "02ebbec9-f797-47b6-be5b-e15b54b299d6": {
@@ -62160,20 +66292,33 @@
       "from": "1892-01-01",
       "to": "1894-01-01"
      }
+    ],
+    "names": [
+     [
+      null,
+      1899,
+      "N.W. Electric Light Co. and Mathew & Sherman (grain, flour & feed)"
+     ],
+     [
+      1899,
+      null,
+      "Large commercial block (1881 sketch)"
+     ]
     ]
    },
-   "notes": "1892 photo: false-front facade, expanded N and S (footprint not changed; maybe), labelled N.W. ELECTRIC LIGHT CO and MATHEW & SHERMAN, GRAIN FLOUR & FEED (which half is which is a guess).",
+   "notes": "1892 photo: false-front facade, expanded N and S (footprint not changed; maybe), labelled N.W. ELECTRIC LIGHT CO and MATHEW & SHERMAN, GRAIN FLOUR & FEED (which half is which is a guess). Name in 1892: N.W. Electric Light Co. and Mathew & Sherman (grain, flour & feed) (Mike 2026-12-14; labelled so in the 1892 photo); the year it changed (1899) is a guess.",
    "sources": [
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
-    "tools/issue_batch17_2026_12_10.py"
+    "tools/issue_batch17_2026_12_10.py",
+    "tools/names_1892_2026_12_14.py"
    ]
   },
   "01561c94-757e-4116-94ae-b66a7dd1a4b1": {
    "set": {
-    "died": "1892-10-16",
-    "died_basis": "upper bound: Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound)"
+    "died": "1892-07-01",
+    "died_basis": "upper bound: Mike 2026-12-15: still standing at the 1892-08-01 photo date on the lot of the brick store with offices over (f0b6c5e7); should be gone by then"
    },
-   "notes": "Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound)",
+   "notes": "Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound) Mike 2026-12-15: gone before 1892-08-01.",
    "sources": [
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch17_2026_12_10.py"
@@ -62181,10 +66326,10 @@
   },
   "4a866ae5-5eab-4a70-98ee-d2d4945ade9b": {
    "set": {
-    "died": "1892-10-16",
-    "died_basis": "upper bound: Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound)"
+    "died": "1892-07-01",
+    "died_basis": "upper bound: Mike 2026-12-15: still standing at the 1892-08-01 photo date on the lot of the brick store with offices over (f0b6c5e7); should be gone by then"
    },
-   "notes": "Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound)",
+   "notes": "Mike 2026-12-14: should be gone by 1892-10-16 (1892 photo; upper bound) Mike 2026-12-15: gone before 1892-08-01.",
    "sources": [
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch17_2026_12_10.py"
@@ -62244,6 +66389,724 @@
     "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
     "tools/issue_batch17_2026_12_10.py"
    ]
+  },
+  "c7fc3d41-216e-474a-9d4b-405fb46e9df0": {
+   "set": {
+    "died": "1881-03-01",
+    "died_basis": "placeholder: shed gone before the bank (front 1881-03-28, rear body) was built on the lot"
+   },
+   "notes": "Small wood shed overlapped the Union Bank rear body; removed before it.",
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ]
+  },
+  "a2ccc906-4914-46a8-bb61-bfb09a974f50": {
+   "notes": "Mike 2026-12-15: footprint extended north to the lot-line fence (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py). Mike 2026-12-15: the bank is only the corner lot north of the old mapped footprint, back to x~35; the old footprint became a separate building (geometry set by tools/issue_batch17_2026_12_14.py)."
+  },
+  "a76098f4-cf12-51ef-9aa9-4f1738c028ae": {
+   "set": {
+    "died": "1904-07-01",
+    "died_basis": "placeholder: gone before the Goad 1906 building on the same lot (d1761c72, born 1904-08) so they do not overlap"
+   },
+   "notes": "Mike 2026-12-17: sits on the 525 Smith lot (the 15 m parcel), front on the Main St property line, back as in the Goad 1906 outline of d1761c72. Which of the two is \"ornate\" vs \"gabled centre\" follows where Mike placed them (a guess).",
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ]
+  },
+  "54178932-37eb-5af1-a00c-d542c5d2bd9c": {
+   "set": {
+    "died": "1901-07-01",
+    "died_basis": "placeholder: gone before the Goad 1906 building on the same lot (515c327f, born 1901-08) so they do not overlap"
+   },
+   "notes": "Mike 2026-12-17: sits on the 523 Sloan lot (the ~7.6 m parcel), front on the Main St property line, back as in the Goad 1906 outline of 515c327f.",
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ]
+  },
+  "55396b5b-0870-5bba-9cc0-142590dbf664": {
+   "set": {
+    "died": "1901-05-01",
+    "died_basis": "placeholder: gone before the Goad 1906 building on the same lot (565ba7cd, born 1901-06) so they do not overlap"
+   },
+   "notes": "Mike 2026-12-17: sits on the 519 Hutchings lot (the ~7 m parcel at the Market/James end of the strip), front on the Main St property line, back as in the Goad 1906 outline of 565ba7cd.",
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ]
+  },
+  "c4ac8749-009f-412c-aab1-53a6894fa562": {
+   "set": {
+    "died": "1892-02-01",
+    "died_basis": "placeholder: replaced by the 1892 block on this lot (Mike 2026-12-17 reshaped the blocks to their parcels); upper bound"
+   },
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ]
+  },
+  "e648c973-3e2a-46e0-94b2-8e9df5e96375": {
+   "set": {
+    "died": "1891-02-01",
+    "died_basis": "placeholder: replaced by the 1892 block on this lot (Mike 2026-12-17 reshaped the blocks to their parcels); upper bound"
+   },
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ]
+  },
+  "e8498e83-a5ed-40f3-83a9-a4cfbd468e66": {
+   "set": {
+    "died": "1891-02-01",
+    "died_basis": "placeholder: replaced by the 1892 block on this lot (Mike 2026-12-17 reshaped the blocks to their parcels); upper bound"
+   },
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ]
+  },
+  "2f85c3ab-1d41-4338-95f1-edfcdbc513b8": {
+   "set": {
+    "died": "1891-02-01",
+    "died_basis": "placeholder: replaced by the 1892 block on this lot (Mike 2026-12-17 reshaped the blocks to their parcels); upper bound"
+   },
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ]
+  },
+  "e7f05fe4-22cd-4fe1-9504-3d5feb5a4b50": {
+   "set": {
+    "died": "1891-02-01",
+    "died_basis": "placeholder: replaced by the 1892 block on this lot (Mike 2026-12-17 reshaped the blocks to their parcels); upper bound"
+   },
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ]
+  },
+  "5055e816-715e-4ae3-92bf-e3626cda8de5": {
+   "set": {
+    "died": "1892-02-01",
+    "died_basis": "placeholder: replaced by the 1892 block on this lot (Mike 2026-12-17 reshaped the blocks to their parcels); upper bound"
+   },
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ]
+  },
+  "66e2c603-b06d-42a4-8016-7f9497e3987c": {
+   "set": {
+    "died": "1892-02-01",
+    "died_basis": "placeholder: replaced by the 1892 block on this lot (Mike 2026-12-17 reshaped the blocks to their parcels); upper bound"
+   },
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ]
+  },
+  "21c2aaad-4d81-4c70-8747-78e727725bf3": {
+   "set": {
+    "born": "1899-01-01",
+    "born_basis": "Mike 2026-12-18: built in 1899 (year only; month is a placeholder)",
+    "date_precision": {
+     "born": "year"
+    }
+   },
+   "notes": "Mike 2026-12-18: apparently built in 1899.",
+   "sources": [
+    "Mike issue report 2026-12-14 (1892 Main St strip photo, south of Portage Ave)",
+    "tools/issue_batch17_2026_12_10.py"
+   ]
+  },
+  "80f6e55e-8b16-5c5f-bd84-eb7cdd404de8": {
+   "name": "Volunteer Monument",
+   "phases": [
+    {
+     "phase": "Volunteer Monument: section 1",
+     "floors": 1,
+     "floor_height": 0.653,
+     "raise_m": 0.001,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13913466387491,
+         49.89917484088906
+        ],
+        [
+         -97.13910134104358,
+         49.89921809623732
+        ],
+        [
+         -97.13903418721998,
+         49.89919663433999
+        ],
+        [
+         -97.13906751005132,
+         49.89915337899172
+        ],
+        [
+         -97.13913466387491,
+         49.89917484088906
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 2",
+     "floors": 1,
+     "floor_height": 0.348,
+     "raise_m": 0.653,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13911798025124,
+         49.89917845957774
+        ],
+        [
+         -97.13909572358405,
+         49.89920735027677
+        ],
+        [
+         -97.13905087084365,
+         49.899193015651306
+        ],
+        [
+         -97.13907312751085,
+         49.89916412495228
+        ],
+        [
+         -97.13911798025124,
+         49.89917845957774
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 3",
+     "floors": 1,
+     "floor_height": 0.33,
+     "raise_m": 1.001,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13911010708053,
+         49.89918016727352
+        ],
+        [
+         -97.13909307264808,
+         49.899202279149314
+        ],
+        [
+         -97.13905874401438,
+         49.899191307955526
+        ],
+        [
+         -97.13907577844681,
+         49.89916919607973
+        ],
+        [
+         -97.13911010708053,
+         49.89918016727352
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 4",
+     "floors": 1,
+     "floor_height": 0.461,
+     "raise_m": 1.331,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1391117004603,
+         49.89917982166842
+        ],
+        [
+         -97.13909360914703,
+         49.899203305448914
+        ],
+        [
+         -97.13905715063459,
+         49.89919165356062
+        ],
+        [
+         -97.13907524194786,
+         49.899168169780125
+        ],
+        [
+         -97.1391117004603,
+         49.89917982166842
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 5",
+     "floors": 1,
+     "floor_height": 0.34,
+     "raise_m": 1.792,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13910476457181,
+         49.89918132606709
+        ],
+        [
+         -97.13909127379868,
+         49.89919883802711
+        ],
+        [
+         -97.13906408652308,
+         49.89919014916196
+        ],
+        [
+         -97.13907757729622,
+         49.899172637201936
+        ],
+        [
+         -97.13910476457181,
+         49.89918132606709
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 6",
+     "floors": 1,
+     "floor_height": 1.748,
+     "raise_m": 2.132,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13910326492025,
+         49.899181651342474
+        ],
+        [
+         -97.1390907688585,
+         49.89919787209807
+        ],
+        [
+         -97.13906558617465,
+         49.89918982388657
+        ],
+        [
+         -97.1390780822364,
+         49.89917360313097
+        ],
+        [
+         -97.13910326492025,
+         49.899181651342474
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 7",
+     "floors": 1,
+     "floor_height": 0.766,
+     "raise_m": 3.88,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13910588931049,
+         49.899181082110545
+        ],
+        [
+         -97.13909165250382,
+         49.89919956247389
+        ],
+        [
+         -97.1390629617844,
+         49.899190393118495
+        ],
+        [
+         -97.13907719859108,
+         49.89917191275515
+        ],
+        [
+         -97.13910588931049,
+         49.899181082110545
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 8",
+     "floors": 1,
+     "floor_height": 0.653,
+     "raise_m": 4.646,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13910120289934,
+         49.89918209859613
+        ],
+        [
+         -97.13909007456574,
+         49.89919654394564
+        ],
+        [
+         -97.13906764819555,
+         49.89918937663291
+        ],
+        [
+         -97.13907877652915,
+         49.8991749312834
+        ],
+        [
+         -97.13910120289934,
+         49.89918209859613
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 9",
+     "floors": 1,
+     "floor_height": 0.452,
+     "raise_m": 5.299,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13909923460666,
+         49.899182525520075
+        ],
+        [
+         -97.13908941183176,
+         49.89919527616378
+        ],
+        [
+         -97.13906961648823,
+         49.899188949708964
+        ],
+        [
+         -97.13907943926314,
+         49.899176199065266
+        ],
+        [
+         -97.13909923460666,
+         49.899182525520075
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 10",
+     "floors": 1,
+     "floor_height": 0.374,
+     "raise_m": 5.751,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13909989070423,
+         49.89918238321209
+        ],
+        [
+         -97.1390896327431,
+         49.89919569875774
+        ],
+        [
+         -97.13906896039067,
+         49.89918909201695
+        ],
+        [
+         -97.13907921835181,
+         49.89917577647131
+        ],
+        [
+         -97.13909989070423,
+         49.89918238321209
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 11 (shaft)",
+     "floors": 1,
+     "floor_height": 5.647,
+     "raise_m": 6.125,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13908075754922,
+         49.89919049893084
+        ],
+        [
+         -97.13907820798903,
+         49.89918923244192
+        ],
+        [
+         -97.13907660499574,
+         49.899187433897204
+        ],
+        [
+         -97.13907619261055,
+         49.89918537710883
+        ],
+        [
+         -97.13907703361538,
+         49.89918337520418
+        ],
+        [
+         -97.13907899997484,
+         49.899181732955086
+        ],
+        [
+         -97.13908179232857,
+         49.89918070037909
+        ],
+        [
+         -97.139084985566,
+         49.89918043467653
+        ],
+        [
+         -97.13908809354568,
+         49.899180976298204
+        ],
+        [
+         -97.13909064310587,
+         49.89918224278713
+        ],
+        [
+         -97.13909224609917,
+         49.899184041331836
+        ],
+        [
+         -97.13909265848434,
+         49.89918609812021
+        ],
+        [
+         -97.13909181747952,
+         49.899188100024865
+        ],
+        [
+         -97.13908985112005,
+         49.899189742273954
+        ],
+        [
+         -97.13908705876632,
+         49.89919077484995
+        ],
+        [
+         -97.1390838655289,
+         49.899191040552516
+        ],
+        [
+         -97.13908075754922,
+         49.89919049893084
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 12",
+     "floors": 1,
+     "floor_height": 0.67,
+     "raise_m": 11.772,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13909567293419,
+         49.89918329804912
+        ],
+        [
+         -97.13908821259882,
+         49.89919298208231
+        ],
+        [
+         -97.1390731781607,
+         49.89918817717992
+        ],
+        [
+         -97.13908063849607,
+         49.89917849314673
+        ],
+        [
+         -97.13909567293419,
+         49.89918329804912
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 13",
+     "floors": 1,
+     "floor_height": 1.67,
+     "raise_m": 12.442,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13909295481574,
+         49.89918388761076
+        ],
+        [
+         -97.13908729739474,
+         49.899191231335934
+        ],
+        [
+         -97.13907589627917,
+         49.899187587618286
+        ],
+        [
+         -97.13908155370015,
+         49.89918024389311
+        ],
+        [
+         -97.13909295481574,
+         49.89918388761076
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 14",
+     "floors": 1,
+     "floor_height": 0.705,
+     "raise_m": 14.112,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.1390928610875,
+         49.89918390794047
+        ],
+        [
+         -97.13908726583598,
+         49.899191170965366
+        ],
+        [
+         -97.13907599000738,
+         49.89918756728857
+        ],
+        [
+         -97.13908158525892,
+         49.89918030426368
+        ],
+        [
+         -97.1390928610875,
+         49.89918390794047
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    },
+    {
+     "phase": "Volunteer Monument: section 15",
+     "floors": 1,
+     "floor_height": 0.383,
+     "raise_m": 14.817,
+     "no_windows": true,
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -97.13908714366592,
+         49.89918514805288
+        ],
+        [
+         -97.13908534075154,
+         49.8991874883609
+        ],
+        [
+         -97.13908170742899,
+         49.89918632717616
+        ],
+        [
+         -97.13908351034337,
+         49.89918398686814
+        ],
+        [
+         -97.13908714366592,
+         49.89918514805288
+        ]
+       ]
+      ]
+     },
+     "roof_type": "flat"
+    }
+   ],
+   "sources": [
+    "https://mhs.mb.ca/docs/sites/volunteermonument.shtml"
+   ],
+   "notes": "Outer-edge model for a projected photo (tools/volunteer_monument_2026_12_19.py). Name photos 80f6e55e-8b16-5c5f-bd84-eb7cdd404de8-<FACE>-facia-undated.png"
+  },
+  "ce5d531e-ad90-4b24-8001-f2582790f327": {
+   "name": "Volunteer Monument stand-in (1880 shed)",
+   "remove": true,
+   "notes": "Mike 2026-12-19: replaced by the Volunteer Monument (tools/volunteer_monument_2026_12_19.py)"
   }
  }
 }

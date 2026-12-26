@@ -31,7 +31,7 @@ const _SFX_CLASS = {
 const _sfx = (cls, file, o = {}) => ({ path: `./sounds/${file}.mp3`, ..._SFX_CLASS[cls], ...o });
 
 export const CONFIG = {
-  dataVersion: '2026-12-14b',   // cache-buster for data files; bump when anything in data/ changes (or add ?fresh to the URL)
+  dataVersion: '2026-12-26b',   // cache-buster for data files; bump when anything in data/ changes (or add ?fresh to the URL)
 
   // ── Data files ──────────────────────────────────────────────────────
   // GeoJSON layers loaded automatically on startup. Add/remove/rename
@@ -360,7 +360,7 @@ export const CONFIG = {
                 'base_floors','parapet','construction_months','no_windows','source_file','group','cohort',
                 'heritage_name','heritage_date','heritage_url','footprint_source','osm_id',
                 'st_name','st_type','streetcar_start','rail_class','wall_color','wall_stripes','window_arch','window_mullions','window_sides','window_grid','doors','floor_above_water_m','gate',
-                'assess_use','roof_height','roof_color','shed_down_bearing','portico','rose_window','church','names','bridge_style','bridge_fit','fence_style','fence_height','fence_gap','fence_width','fence_thickness','fence_color','false_front','signs','floor_height','ridge_bearing','dormers','church_tower','roof_parts','roof_pitch','chimneys_at','chimney_w','chimney_d','flagpoles','flagpole_m','flag_color','front_color','front_face'],
+                'assess_use','roof_height','roof_color','shed_down_bearing','portico','rose_window','church','names','bridge_style','bridge_fit','fence_style','fence_height','fence_gap','fence_width','fence_thickness','fence_color','false_front','signs','floor_height','raise_m','no_facade','ridge_bearing','dormers','church_tower','roof_parts','roof_pitch','chimneys_at','chimney_w','chimney_d','flagpoles','flagpole_m','flag_color','front_color','front_face'],
     cribColor: 0x5A4A38,   // props.floor_above_water_m: the timber crib / fill a raised building stands on
     doorColor: 0x2E241A,   // props.doors: big plank doorways (No. 4 Warehouse)
     floorHeight: 4.2,    // metres per floor (Victorian commercial average)
@@ -422,6 +422,13 @@ export const CONFIG = {
   // ── Building-front facade images (photo overlays + bump maps) ───────
   facade: {
     panelSpecular: 0x222222,   // specular on the photo-textured facade panel
+    // photo facades by building uid (images/<uid>-….jpg, data/facade_images.json — see tools/build_facade_manifest.py)
+    uidOffsetM: 0.18,          // how far the photo panel stands off the wall (clears the window glass and wall signs)
+    uidHeightClamp: [1, 1],     // panel body height = the model's wall (+mansard) height times these (lo, hi) around the image's natural height for the wall width; [1,1] = always the model's height (Mike 2026-12-18: front too low, side too high on 55396b5b) — the photo is stretched to the wall, chimneys/peaks above the body line keep the same scale; old default [0.8, 1.35]
+    uidBgTolerance: 30,        // how close to white (per channel) a border-connected pixel must be to count as background
+    uidMaxTexPx: 2048,         // longest side of the texture
+    tintFromPhoto: true,       // a building with facade photos gets its photo's mean colour on the walls the photo doesn't cover (unless it has its own wall_color); data/facade_colours.json, rebuilt by tools/build_facade_manifest.py
+    photoSpanYears: 8,         // several images for one wall: a dated one is used within this many years of the view date, else the undated one
     bumpSpecular: 0x444444,    // specular once a normal/bump map is applied
   },
   roadWidths: { // metres, by street-type suffix
@@ -1010,6 +1017,8 @@ export const CONFIG = {
   // Tilt-shift depth of field, on by default (?dof=0 or the Advanced button turns it off; ?dof=2 doubles the strength): band = share of the screen height kept sharp around the middle, maxBlurPx = blur radius at the
   // top/bottom edge (x ?dof strength), fadeAglM = [camera height above ground where it starts, where it is full].
   dof: { band: 0.18, maxBlurPx: 9, fadeAglM: [25, 90] },
+  // Front view (Advanced button or V; Shift+V flips the side): an orthographic elevation of the fronts across the street. heightM = visible height (wheel zooms), distM = camera distance (only matters for fog/haze/labels), elevDeg = 0 level; >0 tilts down (side walls then show).
+  frontView: { heightM: 70, distM: 150, elevDeg: 0, clipM: 0, farM: 110 },   // clipM: where the clip plane sits, metres from the street centreline towards the fronts (0 = the centre line); farM: nothing further than this behind that plane is drawn (about a city block)
 
   utilityPoles: {
     telegraphFrom: 1871.85, majorFrom: 1882, allFrom: 1900,

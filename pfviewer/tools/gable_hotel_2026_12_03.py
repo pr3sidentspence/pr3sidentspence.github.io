@@ -32,13 +32,19 @@ feats = []
 def piece(key, pts, props, note):
     u = str(uuid.uuid5(NS, key)); ring = [ll(p) for p in pts]; ring.append(ring[0])
     feats.append({'type': 'Feature', 'geometry': {'type': 'Polygon', 'coordinates': [ring]}, 'properties': {**base, **props, 'uid': u, 'pf_uid': u, 'notes': note}})
-mid_bev = ll(((Ca[0] + Cb[0]) / 2, (Ca[1] + Cb[1]) / 2))
+# Mike 2026-12-16: the corner is a DOUBLE chamfer, not a single bevel: facets facing WSW and SSW (photo facades W, WSW, SSW, S). Apex P from the two facet bearings.
+def _dir(b): r = math.radians(b); return (-math.cos(r), math.sin(r))   # walking Ca -> Cb with the facet's outward normal (sin b, cos b) on the left-hand side
+_d1, _d2 = _dir(FACE_MAIN - (FACE_MAIN - FACE_PORT) * 0.25), _dir(FACE_PORT + (FACE_MAIN - FACE_PORT) * 0.25)
+_den = _d1[0] * _d2[1] - _d1[1] * _d2[0]; _w = (Cb[0] - Ca[0], Cb[1] - Ca[1]); _a = (_w[0] * _d2[1] - _w[1] * _d2[0]) / _den
+P2 = add(Ca, _d1, _a)
+mid_bev = ll(P2)
+FACE_BEV = bearing((P2[1] - Ca[1], -(P2[0] - Ca[0])))   # the HOTEL sign goes on the WSW facet
 D = 5.8   # depth of the lot's strip: the 1880 McPhillips sheet's Gable is a 24.3 x 6.6 m strip along Portage; Steinhoff Harness (4.7 m wide) is a separate strip just north of it
 Pe = add(C, tp, D); Pn = add(Pe, npn, D); Wt = add(C, tm, D)   # the corner piece is a D m square at the corner minus the bevel; wings start on its east edge
-piece('corner', [Cb, Pe, Pn, Wt, Ca],
+piece('corner', [Cb, Pe, Pn, Wt, Ca, P2],
       {'name': 'Gable Hotel', 'floors': 2.5, 'parapet': True, 'roof_type': 'flat', 'trim': [{'y': -1.0, 'h': 1.0, 'out': 0.5, 'color': TRIM}],
-       'doors': [{'at': mid_bev, 'w': 1.6, 'h': 2.8}], 'window_arch': [1],
-       'signs': [{'kind': 'cutout', 'shape': 'boot', 'to': '1884-01-01', 'mount': 'out', 'face': FACE_MAIN, 'x': 0.5, 'z': 2.4, 'h': 1.6, 'color': '#2A2118'}, {'kind': 'wall_ad', 't': 'HOTEL', 'to': '1885-01-01', 'face': FACE_BEV, 'x': [0.2, 0.8], 'y': [0.5, 0.62], 'bg': '#E8E0CC', 'ink': '#2B2420'}]},
+       'window_arch': [1],   # no modelled door: it straddled the chamfer apex and glitched; the corner photo facades carry the entrance (Mike 2026-12-16)
+       'signs': [{'kind': 'cutout', 'shape': 'boot', 'to': '1884-01-01', 'mount': 'out', 'face': FACE_MAIN, 'x': 0.5, 'z': 2.4, 'h': 1.6, 'color': '#2A2118'}]},   # the HOTEL wall sign was dropped: it is baked into the 1880 WSW facade photo (Mike 2026-12-16)
       'Bevelled corner entrance (the vertical HOTEL sign); taller than the rest.')
 for i in range(4):
     p0 = add(Pe, tp, 4.4 * i); p1 = add(Pe, tp, 4.4 * (i + 1))

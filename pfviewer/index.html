@@ -204,6 +204,8 @@ body:not(.advanced) #winter-btn,
 body:not(.advanced) #flood-control,
 body:not(.advanced) #haze-btn,
 body:not(.advanced) #dof-btn,
+body:not(.advanced) #fv-btn,
+body:not(.advanced) #fv-panel,
 body:not(.advanced) #cam-readout,
 body:not(.advanced) #fov-control{display:none !important;}
 #fov-control{position:fixed;right:12px;bottom:150px;z-index:22;background:rgba(9,8,10,.72);border:1px solid #2a1e0e;border-radius:6px;padding:6px 9px;font:11px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#C8A05A;display:flex;align-items:center;gap:8px;}
@@ -261,9 +263,9 @@ body:not(.advanced) #fov-control{display:none !important;}
     <b>Orbit:</b> drag · scroll to zoom<br>
     <span class="key">F</span>&nbsp; Walk mode &nbsp;&nbsp;<span class="key">Ctrl</span>+hover building info<br>
     <span class="key">H</span>&nbsp; Home view &nbsp;&nbsp;<span class="key">M</span>&nbsp; Minimap<br>
-    <span class="key">C</span>&nbsp; Copy camera link &nbsp;&nbsp;<span class="key">T</span>&nbsp; Fly to hovered building / ground<br>
+    <span class="key">C</span>&nbsp; Copy camera link &nbsp;<span class="key">Shift+C</span>&nbsp; Reload this view &nbsp;&nbsp;<span class="key">T</span>&nbsp; Fly to hovered building / ground<br>
     <span class="key">L</span>&nbsp; Street names &nbsp;&nbsp;<span class="key">G</span>&nbsp; Google Maps (<span class="key">Shift</span> 2D)<br>
-    <span class="key">?</span>&nbsp; Hide/show this box<br>
+    <span class="key">U</span>&nbsp; Copy hovered building's <i>uid-date</i> (or <span class="key">Alt</span>+click) &nbsp;&nbsp;<span class="key">?</span>&nbsp; Hide/show this box<br>
     <span class="key">R</span>&nbsp; Report a building issue, or on empty ground a missing one (pfIssues() in console)<br>
     <span id="fps-hint">
       <span class="key">W A S D</span> Move &nbsp;<span class="key">Mouse</span> Look<br>
@@ -328,6 +330,7 @@ body:not(.advanced) #fov-control{display:none !important;}
 <div id="fov-control"><span id="fov-mode">orbit</span> FoV <input type="range" id="fov-slider" min="30" max="110" step="1"><span id="fov-val"></span>°</div>
 <button id="haze-btn" onclick="toggleHaze()" style="position:fixed;top:54px;right:120px;background:rgba(9,8,10,0.85);border:1px solid #2a1e0e;border-radius:6px;padding:6px 14px;font-size:0.7rem;letter-spacing:0.14em;color:#88AACC;font-family:Georgia,serif;cursor:pointer;pointer-events:auto;z-index:10;">☁ Haze: on</button>
 <button id="dof-btn" onclick="toggleDof()" style="position:fixed;top:88px;right:120px;background:rgba(9,8,10,0.85);border:1px solid #2a1e0e;border-radius:6px;padding:6px 14px;font-size:0.7rem;letter-spacing:0.14em;color:#88AACC;font-family:Georgia,serif;cursor:pointer;pointer-events:auto;z-index:10;">◎ Tilt-shift: on</button>
+<button id="fv-btn" onclick="toggleFrontView()" style="position:fixed;top:122px;right:120px;background:rgba(9,8,10,0.85);border:1px solid #2a1e0e;border-radius:6px;padding:6px 14px;font-size:0.7rem;letter-spacing:0.14em;color:#88AACC;font-family:Georgia,serif;cursor:pointer;pointer-events:auto;z-index:10;">▤ Front view: off</button>
 <button id="winter-btn" onclick="toggleWinter()" style="display:none;position:fixed;top:18px;right:120px;background:rgba(9,8,10,0.85);border:1px solid #2a1e0e;border-radius:6px;padding:6px 14px;font-size:0.7rem;letter-spacing:0.14em;color:#88AACC;font-family:Georgia,serif;cursor:pointer;pointer-events:auto;z-index:10;">❄ Winter</button>
 
 <div id="facade-picker" style="display:none;position:fixed;top:50%;right:24px;transform:translateY(-50%);background:rgba(9,8,10,0.95);border:1px solid #C8A05A;border-radius:12px;padding:16px;pointer-events:auto;z-index:20;max-width:220px;text-align:center;">
@@ -533,6 +536,14 @@ const EYE_H      = CONFIG.building.eyeHeight;
 const ROAD_W = CONFIG.roadWidths;
 
 // ── Renderer ───────────────────────────────────────────────────────
+// Log depth buffer + orthographic cameras (the Front view): with an orthographic matrix gl_Position.w is 1, so the log depth is the same for every fragment and
+// draw order (not distance) decides what hides what — everything behind a wall showed through it. These chunks fall back to the hardware depth (gl_FragCoord.z)
+// when the projection is not a perspective one; for perspective cameras they are the stock three.js code.
+{ const SC=THREE.ShaderChunk;
+  SC.logdepthbuf_pars_vertex='#ifdef USE_LOGDEPTHBUF\n\t#ifdef USE_LOGDEPTHBUF_EXT\n\t\tvarying float vFragDepth;\n\t\tvarying float vIsPerspective;\n\t#else\n\t\tuniform float logDepthBufFC;\n\t#endif\n#endif';
+  SC.logdepthbuf_vertex='#ifdef USE_LOGDEPTHBUF\n\t#ifdef USE_LOGDEPTHBUF_EXT\n\t\tvFragDepth = 1.0 + gl_Position.w;\n\t\tvIsPerspective = float( projectionMatrix[ 2 ][ 3 ] == - 1.0 );\n\t#else\n\t\tif ( isPerspectiveMatrix( projectionMatrix ) ) {\n\t\t\tgl_Position.z = log2( max( EPSILON, gl_Position.w + 1.0 ) ) * logDepthBufFC - 1.0;\n\t\t\tgl_Position.z *= gl_Position.w;\n\t\t}\n\t#endif\n#endif';
+  SC.logdepthbuf_pars_fragment='#if defined( USE_LOGDEPTHBUF ) && defined( USE_LOGDEPTHBUF_EXT )\n\tuniform float logDepthBufFC;\n\tvarying float vFragDepth;\n\tvarying float vIsPerspective;\n#endif';
+  SC.logdepthbuf_fragment='#if defined( USE_LOGDEPTHBUF ) && defined( USE_LOGDEPTHBUF_EXT )\n\tgl_FragDepthEXT = vIsPerspective == 0.0 ? gl_FragCoord.z : log2( vFragDepth ) * logDepthBufFC * 0.5;\n#endif'; }
 const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });
 window._renderer=renderer;   // debug handle (renderer.info draw-call checks)
 renderer.setPixelRatio(Math.min(devicePixelRatio, CONFIG.camera.pixelRatioCap));
@@ -3129,6 +3140,7 @@ function clampOrbitAltitude(){
 }
 renderer.domElement.addEventListener('wheel',e=>{
   e.preventDefault();
+  if(FV.on){ if(e.deltaY){ FV.halfH=Math.max(6,Math.min(400,FV.halfH*(e.deltaY>0?1.1:0.9))); _fvFov(); } return; }   // front view: the wheel sets the visible height
   if(fpsMode){ if(e.deltaY) nudgeFov(Math.sign(e.deltaY)*(e.shiftKey?5:2)); return; }   // walk: the wheel sets the walk FoV (the slider can't be reached with the mouse captured)
   if(!orbit.enabled)return;
   let d=e.deltaY;
@@ -4045,6 +4057,7 @@ const startX=_ssx, startZ=-_ssy;
 // buildingIndex: keyed by normalised name, and by "source:id" compound key
 // idIndex: keyed by plain String(id) → array of matches (all sources)
 const buildingIndex = new Map();
+const uidIndex = new Map();  // building uid (uid or pf_uid) → [{feat,props,height,group}, …] (photo facades: images/<uid>-….jpg)
 const idIndex = new Map();   // id string → [{feat,props,height,group}, ...]
 const nameIndexAll = new Map();   // normName → [entry, ...] across ALL layers (buildingIndex keeps only the last)
 const propsLayerGroup = new WeakMap();   // feature props → the THREE.Group of the layer it was built into
@@ -4668,7 +4681,7 @@ function buildingColour(mat,uid,floors,areaSqM){
 // past the ridge with a flat top, so from the street it reads as a taller flat-roofed block (Main St, 1878 photos). bearing =
 // compass direction the front faces (0 = N, 90 = E); without it the wall whose outward normal is nearest the street… isn't known
 // here, so the shorter side nearest the bearing-less default (east) is used. Returns non-indexed geometry (wall mesh, hover cums).
-const _ffTops=new WeakMap();   // props.false_front object → its top (m above the building base)
+const _ffTops=new WeakMap(), _ffByUid=new Map();   // _ffByUid: uid → {top,nx,nz} (photo facades on that wall reach the top); props.false_front object → its top (m above the building base)
 function buildFalseFront(ring,F,wallH,rise){
   const n=ring.length; if(n<3) return null;
   const o=typeof F==='object'?F:{}, b=(o.bearing??90)*Math.PI/180, wx=Math.sin(b), wz=-Math.cos(b);   // world: x east, z south
@@ -4684,7 +4697,7 @@ function buildFalseFront(ring,F,wallH,rise){
   g.translate((best.ax+best.bx)/2+best.nx*t/2,y0+h/2,(best.az+best.bz)/2+best.nz*t/2);
   const cap=new THREE.BoxGeometry(best.L+0.3,0.18,t+0.25); cap.rotateY(Math.atan2(-(best.bz-best.az),best.bx-best.ax));   // a plain cornice board
   cap.translate((best.ax+best.bx)/2+best.nx*(t/2+0.05),top-0.09,(best.az+best.bz)/2+best.nz*(t/2+0.05));
-  return mergeGeometries([g.toNonIndexed(),cap.toNonIndexed()],false);
+  const out=mergeGeometries([g.toNonIndexed(),cap.toNonIndexed()],false); out.userData.ff={top,nx:best.nx,nz:best.nz}; return out;
 }
 // A dugout canoe lying on the ground (props.canoe: {at:[lon,lat], bearing (°, along the hull), length, beam, h, color, inner}) — a pointed-both-ends
 // log with a darker hollow on top and a flat bottom, vertex-coloured. McDermot's warehouse yard (Mike, 2026-12-03, from Hime's 1858 photo).
@@ -5827,21 +5840,30 @@ async function loadBuildingHistory(){
   }catch(e){console.warn('Building history: failed to load',e);}
   return _buildingHistory;
 }
+// Mean wall colour of a building's facade photos (data/facade_colours.json, tools/facade_colours.py): its other walls take it unless it has its own wall_color
+let _facadeColours=null;
+async function loadFacadeColours(){
+  if(_facadeColours) return _facadeColours; _facadeColours={};
+  if(CONFIG.facade?.tintFromPhoto===false) return _facadeColours;
+  try{ const r=await fetch('./data/facade_colours.json'+DATA_V); if(r.ok) _facadeColours=await r.json(); }catch(e){}
+  return _facadeColours;
+}
 async function applyBuildingHistory(geojson){
-  const H=await loadBuildingHistory();
-  if(!Object.keys(H).length) return;
+  const H=await loadBuildingHistory(), FC=await loadFacadeColours();
+  const tint=f=>{ const p=f.properties||{}; if(p.wall_color==null||p.wall_color===''){ const c=FC[String(p.uid??p.pf_uid??'').split('#')[0]]; if(c) return {...f,properties:{...p,wall_color:c,wall_color_from_photo:true}}; } return f; };
+  if(!Object.keys(H).length){ geojson.features=geojson.features.map(tint); return; }
   let n=0;
   geojson.features=geojson.features.flatMap(f=>{
     const p=f.properties||{}, key=p.uid??p.pf_uid??p.id;   // same ID the info panel shows
     const h=key!=null?H[key]:null;
-    if(!h) return [f];
+    if(!h) return [tint(f)];
     if(h.remove) return [];   // a duplicate or bad model, dropped by hand
     n++;
     // `set`: plain property corrections merged onto the feature
     const base=h.set?{...f,properties:{...f.properties,...h.set}}:f;
-    if(!h.phases) return [base];
+    if(!h.phases) return [tint(base)];
     return h.phases.map((ph,i)=>{ const {geometry,...pp}=ph;   // a phase with its own geometry: one wing of the outline
-      return {...base,...(geometry?{geometry}:{}),properties:{...base.properties,...pp,uid:`${key}#${i}`}}; });
+      return tint({...base,...(geometry?{geometry}:{}),properties:{...base.properties,...pp,uid:`${key}#${i}`}}); });
   });
   if(n) console.log(`Building history: ${n} building(s) corrected / split into phases`);
 }
@@ -5961,6 +5983,7 @@ function maybeBuildDeferred(){
     buildLayerBar(true);      // visibility for the new group — NOT a road/sidewalk/ground-cover/haze rebuild (~1 s of work per chunk, and nothing in them changes: activeCents already includes unbuilt chunks)
     for(const{mat3,summerCol,winterCol,snowU}of seasonalMats){ if(snowU){ snowU.value=season.snow; mat3.color.set(summerCol); } else mat3.color.copy(_sc.a.set(summerCol).lerp(_sc.b.set(winterCol),season.snow)); }   // new roofs pick up the season (a forced applySeason() rewrites every road colour and re-matrixes every tree)
     if(pendingAutoFacades.length) retryPendingFacades();   // facades for buildings in this chunk
+    if(_uidFacadeJobs.length) placeUidFacades(true);   // neighbours changed: re-place the photo facades
   }).catch(e=>console.error('Deferred build failed',e)).finally(()=>{_deferBusy=false;});
 }
 
@@ -6015,7 +6038,7 @@ async function buildCity(geojson){
     // base_floors: this feature is a volume starting at that storey (e.g. storeys
     // added later, with their own born/died — see data/building_history.json)
     const fh=floorH(props), baseFloors=Math.max(0,Math.min(props.base_floors||0,floors-0.5)), baseH=baseFloors*fh;
-    const height=isPlatform?PLATFORM_H:Math.max(floors*fh,MIN_H);
+    const height=isPlatform?PLATFORM_H:Math.max(floors*fh,props.raise_m>0?0.05:MIN_H);   // raise_m: a part stacked on the ground-level ones (monument tiers) — no minimum height
     // Half-storey detection (e.g. floors=1.5/2.5/3.5…) — see floorsForWindows().
     const fullFloorsForDormers=floorsForWindows(floors);
     const halfFloorFrac=floors-Math.floor(floors+1e-6);
@@ -6035,6 +6058,7 @@ async function buildCity(geojson){
       if(!nameIndexAll.has(nk))nameIndexAll.set(nk,[]);
       nameIndexAll.get(nk).push(entry);
     }
+    if(!props.no_facade) for(const k of new Set([props.uid,props.pf_uid].filter(v=>v!=null).map(v=>String(v).replace(/#\d+$/,'')))){ /* phase parts (uid#1) index under the base uid */ if(!uidIndex.has(k)) uidIndex.set(k,[]); uidIndex.get(k).push(entry); }   // photo facades by uid
     if(props.id!=null){
       const idKey=String(props.id);
       if(!idIndex.has(idKey))idIndex.set(idKey,[]);
@@ -6066,7 +6090,7 @@ async function buildCity(geojson){
       const _groundY=_tSum/_tN;
       // floor_above_water_m: the floor held at least this far above normal river level (CONFIG.water.startY) — built up on fill or
       // a timber crib by the river (No. 4 Warehouse's first site, 1870–78); the crib is drawn below (after the walls' hover entry)
-      const buildingBaseY=props.floor_above_water_m!=null?Math.max(_groundY,CONFIG.water.startY+props.floor_above_water_m):_groundY;
+      const buildingBaseY=props.raise_m>0?_groundY+props.raise_m:props.floor_above_water_m!=null?Math.max(_groundY,CONFIG.water.startY+props.floor_above_water_m):_groundY;
 
       // ── Bridge: open steel truss / trestle instead of a solid slab ──
       // Same bookkeeping as the elevator below: one merged geometry → one
@@ -6279,7 +6303,7 @@ async function buildCity(geojson){
         if(_dormerTris>0) wallCums[mat][wallCums[mat].length-1]+=_dormerTris;
       }
       // Raised floor (props.floor_above_water_m): a timber crib under the footprint from below the lowest ground to the floor
-      if(buildingBaseY>_groundY+0.05&&!(props.base_floors>0)){
+      if(buildingBaseY>_groundY+0.05&&!(props.base_floors>0)&&!(props.raise_m>0)){
         let lo=buildingBaseY; for(const c of outer){ const[sx,sy]=project(c[0],c[1]); lo=Math.min(lo,sampleTerrainY(sx,-sy)); }
         const sh=new THREE.Shape(); outer.slice(0,-1).forEach((c,k)=>{ const[sx,sy]=project(c[0],c[1]); k?sh.lineTo(sx,sy):sh.moveTo(sx,sy); });
         const g=new THREE.ExtrudeGeometry(sh,{depth:buildingBaseY-lo+0.5,bevelEnabled:false}); g.rotateX(-Math.PI/2); g.translate(0,lo-0.5,0);
@@ -6335,7 +6359,7 @@ async function buildCity(geojson){
           if(props.roof_color){ applyVertexColour(rg,wallColourOverride({wall_color:props.roof_color,uid:props.uid})??CONFIG.palettes.named.slate); towerRoofGeos.push(rg); }   // e.g. copper
           else roofGeos[mat].push(rg);
           if(props.false_front){ const ff=buildFalseFront(ring,props.false_front,height,rg.boundingBox.max.y-(buildingBaseY+height));   // boomtown front hiding the gable
-            if(ff){ ff.translate(0,buildingBaseY,0); applyVertexColour(ff,bldgCol); wallGeos[mat].push(ff); wallCums[mat][wallCums[mat].length-1]+=ff.attributes.position.count/3; } } }
+            if(ff){ if(props.uid!=null) _ffByUid.set(String(props.uid),ff.userData.ff); ff.translate(0,buildingBaseY,0); applyVertexColour(ff,bldgCol); wallGeos[mat].push(ff); wallCums[mat][wallCums[mat].length-1]+=ff.attributes.position.count/3; } } }
       }
 
       // Church/cathedral: steep peaked roof regardless of material or floor count.
@@ -7164,6 +7188,91 @@ function makeGlassMeshes(group, glassVerts, glassIdx){
 // painted windows on the walls take over exactly where the real glass ends:
 // uWinFade follows the effective radius.
 const _glSorted=[];
+// ── Front view (Advanced button / V key; Shift+V flips to the other side of the street): a true elevation of the row of building fronts across the street —
+// orthographic (no perspective, no 3/4 views), level by default, with everything between the camera and the kerb line clipped away (other side's buildings, street,
+// trees, poles), so you see the front walls and, edge-on and so invisible, no side walls. CONFIG.frontView: heightM (visible height), distM, elevDeg (0 = level).
+// The projection is a perspective camera whose updateProjectionMatrix is overridden while FV.on (the rest of the app keeps using the same camera object); picking
+// uses parallel rays from the clip plane; the wheel zooms the visible height; pivot = hovered building, else the side you are looking toward.
+const FV={on:false,saved:null,halfH:35,plane:new THREE.Plane(),plane2:new THREE.Plane(),road:null,n:[0,0],_v:new THREE.Vector3()};
+camera.updateProjectionMatrix=function(){
+  if(FV.on){ const h=FV.halfH, w=h*this.aspect; this.projectionMatrix.makeOrthographic(-w,w,h,-h,this.near,this.far); this.projectionMatrixInverse.copy(this.projectionMatrix).invert(); }
+  else THREE.PerspectiveCamera.prototype.updateProjectionMatrix.call(this);
+};
+{ const _sfc=raycaster.setFromCamera.bind(raycaster);
+  raycaster.setFromCamera=(ndc,cam)=>{
+    if(!(FV.on&&cam===camera)) return _sfc(ndc,cam);
+    cam.updateMatrixWorld(); const e=cam.matrixWorld.elements, h=FV.halfH, w=h*cam.aspect, R=raycaster.ray;
+    R.direction.set(-e[8],-e[9],-e[10]).normalize();
+    R.origin.set(cam.position.x+e[0]*ndc.x*w+e[4]*ndc.y*h, cam.position.y+e[1]*ndc.x*w+e[5]*ndc.y*h, cam.position.z+e[2]*ndc.x*w+e[6]*ndc.y*h);
+    const p=R.intersectPlane(FV.plane,FV._v); if(p) R.origin.copy(p);   // start at the clip plane: what is clipped away can't be picked
+    raycaster.camera=cam;
+  }; }
+function _fvFov(){ const D=Math.max(1,camera.position.distanceTo(orbit.target)); camera.fov=2*Math.atan(FV.halfH/D)*180/Math.PI; camera.updateProjectionMatrix(); }   // keeps orbit panning in step with the visible height
+function _fvFront(){ return CONFIG.frontView.clipM??0; }   // clip plane: this many metres from the street centreline towards the buildings (0 = the street centre; Mike 2026-12-14: the building-front plane cut the fronts)
+function _fvPlanes(){   // the two clip planes from FV.n / FV.clip (metres from the street centreline towards the fronts) / FV.far (visible depth behind that)
+  const [nx,nz]=FV.n, road=FV.road, cx=road.qx-nx*FV.clip, cz=road.qz-nz*FV.clip;
+  FV.plane.setFromNormalAndCoplanarPoint(new THREE.Vector3(-nx,0,-nz),new THREE.Vector3(cx,0,cz));                       // keeps the facade side; the street side is clipped
+  FV.plane2.setFromNormalAndCoplanarPoint(new THREE.Vector3(nx,0,nz),new THREE.Vector3(cx-nx*FV.far,0,cz-nz*FV.far));   // …and nothing further back than FV.far
+}
+function _fvPanel(show){   // Advanced: live sliders for the visible depth and where the front clip plane sits
+  let p=document.getElementById('fv-panel');
+  if(!p){ p=document.createElement('div'); p.id='fv-panel';
+    p.style.cssText='position:fixed;right:12px;bottom:210px;z-index:22;background:rgba(9,8,10,.72);border:1px solid #2a1e0e;border-radius:6px;padding:6px 9px;font:11px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#C8A05A;';
+    p.innerHTML='<div>depth <input id="fv-far" type="range" min="10" max="400" step="5" style="width:130px;accent-color:#C8A05A;vertical-align:middle"> <span id="fv-far-v"></span> m</div><div>front clip <input id="fv-clip" type="range" min="-15" max="40" step="0.5" style="width:130px;accent-color:#C8A05A;vertical-align:middle"> <span id="fv-clip-v"></span> m</div>';
+    document.body.appendChild(p);
+    const far=p.querySelector('#fv-far'), clip=p.querySelector('#fv-clip');
+    far.addEventListener('input',()=>{ FV.far=+far.value; p.querySelector('#fv-far-v').textContent=far.value; if(FV.on) _fvPlanes(); });
+    clip.addEventListener('input',()=>{ FV.clip=+clip.value; p.querySelector('#fv-clip-v').textContent=clip.value; if(FV.on) _fvPlanes(); });
+  }
+  p.style.display=show?'block':'none';
+  if(show){ p.querySelector('#fv-far').value=FV.far; p.querySelector('#fv-far-v').textContent=Math.round(FV.far); p.querySelector('#fv-clip').value=FV.clip; p.querySelector('#fv-clip-v').textContent=(+FV.clip).toFixed(1); }
+}
+function _fvPlace(nx,nz){   // n = from the building side out to the street
+  const C=CONFIG.frontView, road=FV.road, front=FV.clip??_fvFront(), kx=road.qx-nx*front, kz=road.qz-nz*front, gy=sampleTerrainY(kx,kz), el=C.elevDeg*Math.PI/180, D=C.distM;
+  FV.n=[nx,nz]; FV.front=front; const ty=gy+FV.halfH*0.85;   // ground just under the bottom edge
+  orbit.target.set(kx,ty,kz); camera.up.set(0,1,0);
+  camera.position.set(kx+nx*D*Math.cos(el),ty+D*Math.sin(el),kz+nz*D*Math.cos(el));
+  if(FV.far==null) FV.far=C.farM??110; FV.clip=front; _fvPlanes(); _fvPanel(true);
+  renderer.clippingPlanes=[FV.plane,FV.plane2]; orbit.update(); _fvFov(); _fvBtn();
+}
+function _fvPickRoad(px,pz,yr,vx,vz,maxD=150){   // the street whose fronts you are looking at: among the streets near the pivot, the one you face most squarely (not just the nearest — at a corner that is the cross street)
+  const gx=Math.floor(px/RSEG_CELL), gz=Math.floor(pz/RSEG_CELL), r=Math.ceil(maxD/RSEG_CELL), cand=[]; let dmin=1e9;
+  for(let i=-r;i<=r;i++) for(let j=-r;j<=r;j++) for(const s of _roadSegGrid.get(`${gx+i},${gz+j}`)||[]){
+    if(yr<s.span[0]||yr>=s.span[1]) continue;
+    const dx=s.x2-s.x1, dz=s.z2-s.z1, L2=dx*dx+dz*dz||1, L=Math.sqrt(L2); if(L<6) continue;
+    const t=Math.max(0,Math.min(1,((px-s.x1)*dx+(pz-s.z1)*dz)/L2)), qx=s.x1+dx*t, qz=s.z1+dz*t, d=Math.hypot(px-qx,pz-qz); if(d>maxD) continue;
+    dmin=Math.min(dmin,d); cand.push({d,qx,qz,s,face:Math.abs((-dz*vx+dx*vz)/L)});   // face: 1 = looking straight across the street, 0 = along it
+  }
+  let best=null; for(const c of cand){ if(c.d>dmin+45) continue; const sc=c.face-c.d*0.004; if(!best||sc>best.sc){ best=c; best.sc=sc; } }
+  return best;
+}
+function toggleFrontView(flip=false){
+  const C=CONFIG.frontView; if(!C) return;
+  if(FV.on&&flip){ _fvPlace(-FV.n[0],-FV.n[1]); return; }
+  if(FV.on){ FV.on=false; renderer.clippingPlanes=[]; _fvPanel(false); if(FV.saved){ camera.position.copy(FV.saved.pos); orbit.target.copy(FV.saved.target); camera.up.set(0,1,0); orbit.update(); } FV.saved=null; camera.fov=FV.fov0; applyFov(); camera.updateProjectionMatrix(); _fvBtn(); return; }
+  if(fpsMode){ showToast('Front view: leave walk mode first'); setTimeout(()=>showToast(null),1500); return; }
+  const yr=yearFrac(currentViewDate), ox=CONFIG.scene?.buildingOffsetX??0, oz=CONFIG.scene?.buildingOffsetZ??0, info=firstVisibleHitInfo(), hit=info&&info.cx!=null;
+  const px=hit?info.cx+ox:orbit.target.x, pz=hit?info.cz+oz:orbit.target.z;
+  let wx=px-camera.position.x, wz=pz-camera.position.z; const wl=Math.hypot(wx,wz)||1; wx/=wl; wz/=wl;   // horizontal direction you are looking
+  const road=_fvPickRoad(px,pz,yr,wx,wz)||_fvPickRoad(px,pz,1900,wx,wz);
+  if(!road){ showToast('Front view: no street near the target'); setTimeout(()=>showToast(null),1500); return; }
+  const s=road.s, sl=Math.hypot(s.x2-s.x1,s.z2-s.z1)||1, qx=-(s.z2-s.z1)/sl, qz=(s.x2-s.x1)/sl;   // unit normal to the street
+  let nx=qx, nz=qz;   // out to the street: normal to it, on the side the pivot building is not
+  const side=(road.qx-px)*qx+(road.qz-pz)*qz;   // + : the street lies on the +q side of the pivot
+  if(Math.abs(side)>0.5||hit){ const sg=side>=0?1:-1; nx=qx*sg; nz=qz*sg; }
+  else { if(qx*(camera.position.x-px)+qz*(camera.position.z-pz)<0){ nx=-qx; nz=-qz; } }   // pivot on the centreline: the camera's own side of the street
+  let vx=orbit.target.x-camera.position.x, vz=orbit.target.z-camera.position.z; const vl=Math.hypot(vx,vz)||1; vx/=vl; vz/=vl;
+  const along=qx*vx+qz*vz;   // looking more across the street than along it: face the fronts you are looking toward (unless a building is hovered)
+  if(!hit&&Math.abs(along)>0.25){ const sg=-Math.sign(along); nx=qx*sg; nz=qz*sg; }
+  FV.saved={pos:camera.position.clone(),target:orbit.target.clone()}; FV.fov0=camera.fov; FV.on=true; FV.road=road; FV.halfH=C.heightM/2;
+  _fvPlace(nx,nz);
+}
+window.toggleFrontView=toggleFrontView;
+window._fvSides=(on)=>{   // debug: _fvSides(true) draws every material double-sided (tests whether front faces are being culled), _fvSides(false) restores
+  let n=0; scene.traverse(o=>{ for(const m of [].concat(o.material||[])){ if(on){ if(m._sd0===undefined) m._sd0=m.side; m.side=THREE.DoubleSide; } else if(m._sd0!==undefined){ m.side=m._sd0; delete m._sd0; } else continue; m.needsUpdate=true; n++; } }); return n; };
+window._fv=(clip)=>{ if(clip!==undefined) renderer.clippingPlanes=clip?[FV.plane,FV.plane2]:[]; return {on:FV.on,front:FV.front,clip:renderer.clippingPlanes.length,halfH:FV.halfH,n:FV.n.map(v=>+v.toFixed(2)),plane:FV.plane.normal.toArray().map(v=>+v.toFixed(2)).concat(+FV.plane.constant.toFixed(1)),cam:camera.position.toArray().map(Math.round),target:orbit.target.toArray().map(Math.round),near:camera.near,far:camera.far,proj:camera.projectionMatrix.elements[15]}; };   // debug: _fv(false) turns the clipping off, _fv(true) on
+function _fvBtn(){ const b=document.getElementById('fv-btn'); if(b) b.textContent='▤ Front view: '+(FV.on?'on':'off'); }
+addEventListener('DOMContentLoaded',_fvBtn);
 // Field of view: one setting each for orbit and walk, remembered per browser, set from the advanced slider (Ctrl+A).
 // Left alone while a postcard overlay is open (it drives the FoV itself).
 const _fovKey=()=>'pfviewer.fov.'+(fpsMode?'walk':'orbit');
@@ -7171,6 +7280,8 @@ function _fovPref(){ try{ const v=parseFloat(localStorage.getItem(_fovKey())); i
 // smooth: going in or out of walk mode eases from one FoV to the other over CONFIG.camera.fovBlendS (tickFovBlend)
 const _fovBlend={from:0,to:0,t:1};
 function applyFov(smooth=false){
+  if(FV.on&&fpsMode) FV.on=false;   // walking leaves the front view
+  if(FV.on){ _fvFov(); return; }
   const sl=document.getElementById('fov-slider'), v=_fovPref();
   if(sl){ sl.value=v; document.getElementById('fov-val').textContent=Math.round(v); document.getElementById('fov-mode').textContent=fpsMode?'walk':'orbit'; }
   try{ if(PC.savedFov!=null) return; }catch(e){}   // PC is declared further down (TDZ until then): no overlay yet
@@ -8984,6 +9095,196 @@ function findLayerGroup(props){
   return (visible||layerGroups[0]||{}).group||null;
 }
 
+
+// ══ Photo facades by building uid ═══════════════════════════════════════════════════════════════════════════════════
+// images/<uid>[-<FACE>-label]-<YYYY-MM-DD|undated>.jpg, listed in data/facade_images.json (python3 tools/build_facade_manifest.py).
+//  · no FACE: the building's main front — the clear street-facing wall(s) that no labelled image claims
+//  · FACE (N NE E SE S SW W NW): every wall whose outward normal is within 30° of that compass bearing, closest label wins
+//  · several images for the same wall: the one whose photo date is within CONFIG.facade.photoSpanYears of the view date, else the undated one, else the nearest dated
+// The image is cropped to its silhouette (white background keyed out), stretched over the wall, and on a mansard building the part above the wall top
+// is hung along the roof slope (same inset as buildMansardRoof) — so the mansard in the photo lies on the model's mansard.
+const _uidFacadePending=[], _uidFacadeGroups=[], _uidFacadeJobs=[];   // pending: {uid, imgs[]} waiting for their building; groups: placed walls {key, variants:[{date,meshes[]}]}
+const _uidFacadeCanvas=new Map();                  // file → cropped, keyed canvas (shared between layers)
+function _keyOutFacade(canvas){
+  // crop to the silhouette: flood the near-white background in from the border, then trim transparent margins
+  const maxPx=CONFIG.facade.uidMaxTexPx??2048, k=Math.min(1,maxPx/Math.max(canvas.width,canvas.height));
+  let c=canvas; if(k<1){ c=document.createElement('canvas'); c.width=Math.round(canvas.width*k); c.height=Math.round(canvas.height*k); c.getContext('2d').drawImage(canvas,0,0,c.width,c.height); }
+  const W=c.width,H=c.height, ctx=c.getContext('2d'), img=ctx.getImageData(0,0,W,H), d=img.data, T=CONFIG.facade.uidBgTolerance??30;
+  const isBg=i=>d[i+3]<20||(255-d[i]<=T&&255-d[i+1]<=T&&255-d[i+2]<=T);
+  const seen=new Uint8Array(W*H), stack=[];
+  const push=(x,y)=>{ const p=y*W+x; if(!seen[p]&&isBg(p*4)){ seen[p]=1; stack.push(p); } };
+  for(let x=0;x<W;x++){ push(x,0); push(x,H-1); } for(let y=0;y<H;y++){ push(0,y); push(W-1,y); }
+  while(stack.length){ const p=stack.pop(), x=p%W, y=(p-x)/W; if(x>0)push(x-1,y); if(x<W-1)push(x+1,y); if(y>0)push(x,y-1); if(y<H-1)push(x,y+1); }
+  let x0=W,y0=H,x1=-1,y1=-1;
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const p=y*W+x;
+    if(seen[p]){ d[p*4+3]=0; continue; }
+    // edge pixels next to the background: half transparent (hides the white fringe of the cut-out)
+    if((x>0&&seen[p-1])||(x<W-1&&seen[p+1])||(y>0&&seen[p-W])||(y<H-1&&seen[p+W])) d[p*4+3]=110;
+    if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  if(x1<0) return c;   // nothing but background: leave it
+  ctx.putImageData(img,0,0);
+  const o=document.createElement('canvas'); o.width=x1-x0+1; o.height=y1-y0+1; o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+  // ragged sides: stray bits (a pole, a shadow, a ledge) keep the bounding box wider than the building. Trim columns at each side that are mostly background
+  // (opaque in under 40% of the image height); the wall is trimmed the same way, so a few % of the image never ends up as bare model wall beside the panel.
+  const ow=o.width, oh=o.height, od=o.getContext('2d').getImageData(0,0,ow,oh).data, colFrac=new Float32Array(ow);
+  for(let y=0;y<oh;y+=2) for(let x=0;x<ow;x++) if(od[(y*ow+x)*4+3]>40) colFrac[x]++;
+  const need=0.4*Math.ceil(oh/2); let l=0,r=ow-1; while(l<r&&colFrac[l]<need) l++; while(r>l&&colFrac[r]<need) r--;
+  if((l>0||r<ow-1)&&r-l>ow*0.5){ const t=document.createElement('canvas'); t.width=r-l+1; t.height=oh; t.getContext('2d').drawImage(o,l,0,t.width,oh,0,0,t.width,oh); return t; }
+  return o;
+}
+// How much of the image height is the building body: the first row from the top where at least 60% of the width is opaque. Chimneys, towers, peak arches and
+// other narrow features above that line don't count, so the body can be fitted to the wall and the extras rise above it at the same scale. 1 = no such features.
+function _facadeBodyFrac(cv){
+  const W=cv.width,H=cv.height, d=cv.getContext('2d').getImageData(0,0,W,H).data, step=Math.max(1,Math.floor(W/200));
+  for(let y=0;y<H;y++){ let n=0,t=0; for(let x=0;x<W;x+=step){ t++; if(d[(y*W+x)*4+3]>40) n++; }
+    if(n/t>=0.6){ const f=1-y/H; return f>0.96?1:Math.max(0.3,f); } }
+  return 1;
+}
+async function _uidFacadeCanvasFor(im){
+  if(_uidFacadeCanvas.has(im.file)) return _uidFacadeCanvas.get(im.file);
+  const r=await fetch(CONFIG.dataFiles.facadeImageDir+(im.web||im.file)+'?v='+(im.v||0)); if(!r.ok){ console.warn('facade image missing:',im.file); return null; }
+  const b=await r.blob(), raw=await loadImageToCanvas(new File([b],(im.web||im.file),{type:b.type})), cv=_keyOutFacade(raw);
+  cv.bodyFrac=_facadeBodyFrac(cv);
+  _uidFacadeCanvas.set(im.file,cv); return cv;
+}
+async function loadUidFacades(){
+  const r=await fetch('./data/facade_images.json?v='+CONFIG.dataVersion); if(!r.ok) return;
+  const list=await r.json(), by=new Map();
+  for(const o of list){ if(!by.has(o.uid)) by.set(o.uid,[]); by.get(o.uid).push(o); }
+  for(const[uid,imgs]of by){ _uidFacadeJobs.push({uid,imgs}); _uidFacadePending.push({uid,imgs}); }
+  await placeUidFacades();
+  console.log(`Photo facades: ${list.length} image(s) for ${by.size} building(s); ${_uidFacadePending.length} waiting for their building`);
+}
+let _uidFacadeBusy=false, _uidFacadeAgain=false, _uidFacadeRedo=false;
+// wall claiming depends on which neighbours exist (party walls, the street-facing "front"), and later chunks add neighbours: a chunk that finishes re-places every photo facade
+function _uidFacadeReset(){
+  for(const g of _uidFacadeGroups) for(const v of g.variants) for(const m of v.meshes){ m.parent?.remove(m); m.geometry.dispose(); m.material.map?.dispose(); m.material.dispose(); }
+  _uidFacadeGroups.length=0; _uidFacadePending.length=0; for(const j of _uidFacadeJobs) _uidFacadePending.push(j);
+}
+async function placeUidFacades(redo=false){
+  if(redo) _uidFacadeRedo=true;
+  if(_uidFacadeBusy){ _uidFacadeAgain=true; return; }   // a chunk finished while images were loading: rescan once this pass ends
+  _uidFacadeBusy=true;
+  try{
+    do{ _uidFacadeAgain=false;
+      if(_uidFacadeRedo){ _uidFacadeRedo=false; _uidFacadeReset(); }
+      const todo=_uidFacadePending.splice(0);
+      for(const job of todo){
+        const ents=uidIndex.get(job.uid);
+        if(!ents||!ents.length){ _uidFacadePending.push(job); continue; }
+        const byG=new Map(); for(const ent of ents){ const g=ent.group??findLayerGroup(ent.props); if(!byG.has(g)) byG.set(g,[]); byG.get(g).push(ent); }   // one set of parts per layer
+        for(const[,parts]of byG){ try{ await placeUidFacadeFor(parts,job.imgs); }catch(e){ console.warn('photo facade failed',job.uid,e); } }
+      }
+    } while(_uidFacadeAgain);
+    updateUidFacadeVariants();
+  } finally { _uidFacadeBusy=false; }
+}
+window._uidFacadesPending=()=>_uidFacadePending.map(j=>j.uid);
+const _FACE_DEG={N:0,NNE:22.5,NE:45,ENE:67.5,E:90,ESE:112.5,SE:135,SSE:157.5,S:180,SSW:202.5,SW:225,WSW:247.5,W:270,WNW:292.5,NW:315,NNW:337.5};
+function _angDiff(a,b){ let d=Math.abs(a-b)%360; return d>180?360-d:d; }
+function _uidEdges(ent){   // footprint edges with outward normals and compass bearings
+  const {feat,props}=ent, polys=feat.geometry.type==='MultiPolygon'?feat.geometry.coordinates:[feat.geometry.coordinates], outer=polys[0][0]; if(!outer||outer.length<4) return null;
+  const verts=outer.slice(0,-1).map(q=>{const[sx,sy]=project(q[0],q[1]);return{x:sx,z:-sy};}), n=verts.length;
+  let A=0; for(let i=0;i<n;i++){ const a=verts[i],b=verts[(i+1)%n]; A+=a.x*b.z-b.x*a.z; }
+  const sg=A>=0?1:-1, edges=[];   // outward normal of a→b is (dz,−dx) for a positive shoelace sum in (x,z), mirrored otherwise
+  for(let i=0;i<n;i++){ const a=verts[i],b=verts[(i+1)%n], dx=b.x-a.x, dz=b.z-a.z, len=Math.hypot(dx,dz); if(len<(props.raise_m>0?0.1:0.4)) continue;
+    const nx=sg*dz/len, nz=-sg*dx/len; edges.push({i,a,b,len,nx,nz,bear:(Math.atan2(nx,-nz)*180/Math.PI+360)%360,mx:(a.x+b.x)/2,mz:(a.z+b.z)/2,claim:null,ent}); }
+  const floors=props.floors??1, mansard=props.roof_type==='mansard', rh=mansard?(props.roof_height??FLOOR_H):0;
+  const base=props.raise_m>0?props.raise_m:0;   // raise_m: the part stands this far above the ground (a tier of the Volunteer Monument) — its wall runs base → wallH
+  return {ent,props,verts,edges,area:Math.abs(A)/2,floors,mansard,rh,base,wallH:base+Math.max(floors*floorH(props),base>0?0.05:MIN_H),inset:mansard?Math.min(rh*0.35,0.3*Math.sqrt(Math.abs(A)/2)):0};
+}
+async function placeUidFacadeFor(parts,imgs){
+  const F=CONFIG.facade, all=parts.map(_uidEdges).filter(Boolean).filter(p=>p.floors>0.2); if(!all.length) return;
+  all.sort((a,b)=>b.area-a.area); const lead=all[0], others=all.slice(1), {edges,verts,props,mansard,rh,wallH,inset}=lead, geoH=wallH+rh;
+  const pr=lead.props, uidLabel=String(pr.uid||pr.pf_uid||'').replace(/#\d+$/,'');
+  // claim walls: labelled images first (closest compass label within 30°), then the main front from what is left
+  const labels=[...new Set(imgs.map(m=>m.face).filter(Boolean))];
+  for(const e of edges){ let best=null,bd=30.01; for(const L of labels){ const dd=_angDiff(e.bear,_FACE_DEG[L]); if(dd<bd){bd=dd;best=L;} } if(best) e.claim=best; }
+  for(const o of others) for(const e of o.edges){ let best=null,bd=30.01; for(const L of labels){ const dd=_angDiff(e.bear,_FACE_DEG[L]); if(dd<bd){bd=dd;best=L;} } if(best) e.claim=best; }   // a labelled photo covers every part's wall facing that way (a complex of many pieces: City Hall)
+  const unclaimed=edges.filter(e=>!e.claim);
+  if(imgs.some(m=>!m.face)&&unclaimed.length){
+    // the main front: of the clear walls left (no building within 10 m in front), the one facing the biggest, nearest street (kerb distance minus ~40% of its width), then the longest
+    const clear=unclaimed.filter(e=>!hasNeighbourAlongNormal(e.mx,e.mz,e.nx,e.nz,10,5)), pool=clear.length?clear:unclaimed;
+    const dated=imgs.find(m=>m.date), yr=dated?yearFrac(new Date(dated.date+'T12:00:00Z')):yearFrac(currentViewDate);
+    const score=e=>{ const px=e.mx+e.nx*2, pz=e.mz+e.nz*2; let best=999;   // over every road in range (not just the nearest): distance minus 1.5 × width, so Main (wide) beats a nearer cross street
+      for(const y of [yr,1900]){ const gx=Math.floor(px/RSEG_CELL), gz=Math.floor(pz/RSEG_CELL), rr=Math.ceil(80/RSEG_CELL);
+        for(let i=-rr;i<=rr;i++) for(let j=-rr;j<=rr;j++) for(const sg of _roadSegGrid.get(`${gx+i},${gz+j}`)||[]){
+          if(y<sg.span[0]||y>=sg.span[1]) continue; const dx=sg.x2-sg.x1, dz=sg.z2-sg.z1, L2=dx*dx+dz*dz||1, t=Math.max(0,Math.min(1,((px-sg.x1)*dx+(pz-sg.z1)*dz)/L2)), d=Math.hypot(px-(sg.x1+dx*t),pz-(sg.z1+dz*t));
+          if(d<80) best=Math.min(best,d-1.5*sg.w); }
+        if(best<999) break; }
+      return best; };
+    const bestE=pool.reduce((b,e)=>{ const sc=score(e), bs=b.sc; return (sc<bs-0.5||(Math.abs(sc-bs)<=0.5&&e.len>b.e.len))?{e,sc}:b; },{e:pool[0],sc:score(pool[0])}).e;
+    for(const e of unclaimed) if(e.nx*bestE.nx+e.nz*bestE.nz>0.65&&(clear.includes(e)||!clear.length)) e.claim='front';
+  }
+  const _biOf=p=>buildInfoByProps.get(p)??{born:parseDateFrac(p.born,NO_BORN),died:parseDateFrac(p.died,NO_DIED),build:NO_BUILD};
+  const group=lead.ent.group??findLayerGroup(props), maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  const byWall=new Map(); for(const m of imgs){ const k=m.face||'front'; if(!byWall.has(k)) byWall.set(k,[]); byWall.get(k).push(m); }
+  for(const[wall,variants]of byWall){
+    const wedges=edges.filter(e=>e.claim===wall), oClaimed=wall==='front'?[]:others.flatMap(o=>o.edges.filter(e=>e.claim===wall).map(e=>({e,own:o})));
+    if(!wedges.length&&!oClaimed.length){ console.warn(`photo facade ${uidLabel} ${wall}: no wall faces that way (bearings: ${edges.map(e=>Math.round(e.bear)).join(', ')})`); continue; }
+    // mean outward normal of the wall → frontage axis
+    let mx=0,mz=0; for(const e of [...wedges,...oClaimed.map(c=>c.e)]){ mx+=e.nx*e.len; mz+=e.nz*e.len; } const ml=Math.hypot(mx,mz)||1; mx/=ml; mz/=ml;
+    const fax=-mz, faz=mx, proj=p=>p.x*fax+p.z*faz;
+    let pMin=1e9,pMax=-1e9; for(const e of [...wedges,...oClaimed.map(c=>c.e)]) for(const p of [e.a,e.b]){ const v=proj(p); pMin=Math.min(pMin,v); pMax=Math.max(pMax,v); }
+    const span=Math.max(pMax-pMin,0.1);
+    // other parts of the building (a porch / bay phase): their walls facing the same way and standing just in front of this wall also take the picture, on the same frame
+    const lead0=wedges[0]||oClaimed[0].e, planeD=(mx*lead0.mx+mz*lead0.mz), segs=[...wedges.map(e=>({e,own:lead})),...oClaimed];
+    for(const o of others) for(const e of o.edges){ if(segs.some(q=>q.e===e)) continue; if(e.nx*mx+e.nz*mz<0.94) continue; const dd=(e.mx*mx+e.mz*mz)-planeD; if(dd<-1||dd>6) continue; const pp=proj({x:e.mx,z:e.mz}); if(pp<pMin-0.5||pp>pMax+0.5) continue; segs.push({e,own:o}); }
+    const gEntry={key:`${uidLabel}:${wall}`,variants:[]};
+    const wallHp=Math.max(...segs.map(q=>q.own.wallH)), topPart=segs.find(q=>q.own.wallH>=wallHp-0.01).own;   // tallest part on this wall sets the panel height; lower parts show the lower part of the same picture
+    for(const im of variants){
+      const wallH=wallHp, geoH=wallHp+rh;   // (shadows the lead's: same unless other parts on this wall are taller)
+      const cv=await _uidFacadeCanvasFor(im); if(!cv) continue;
+      const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=maxAniso;
+      const [lo,hi]=F.uidHeightClamp??[0.8,1.35], meta=mansard&&im.wallTop>0&&im.roofTop>im.wallTop&&im.roofTop<1, ffI=_ffByUid.get(String(lead.props.uid)), onFF=ffI&&ffI.nx*mx+ffI.nz*mz>0.9, bf=im.bodyFrac??(im.scaleY?1:(cv.bodyFrac||1)), H=im.wallV?wallH+(im.capM||0)+(im.liftM||0)+(im.topM||0):(meta?wallH+rh+(1-im.roofTop)/im.wallTop*wallH:(onFF?ffI.top:mansard?geoH:Math.max(geoH*lo,Math.min(geoH*hi,span*cv.height*bf/cv.width)))/bf)*(im.scaleY||1);   // bf: share of the image that is the body (chimneys/towers above it keep the same scale; images with a hand-tuned scaleY in facade_meta.json keep the old whole-image fit unless they give bodyFrac)   // onFF: a false (boomtown) front stands above the wall — the photo covers all of it   // meta: image breakpoints known (data/facade_meta.json) — the part above the roof keeps the wall's vertical scale   // a mansard building: the photo includes the slope, so it spans exactly wall + mansard
+      const mat=tagMaterialForLifespan(new THREE.MeshPhongMaterial({map:tex,transparent:true,alphaTest:0.1,side:THREE.FrontSide,shininess:8,specular:CONFIG.facade.panelSpecular}));
+      const meshes=[];
+      for(const {e,own} of segs){
+        const isLead=own===lead, isTop=own.wallH>=wallHp-0.01, wH=isTop?own.wallH:Math.min(own.wallH,H), vs=Math.min(1,wH/H), top=Math.max(0,H-wH);
+        const right={x:e.nz,z:-e.nx};   // viewer's right looking at the wall from outside
+        let L=e.a,R=e.b; if((R.x-L.x)*right.x+(R.z-L.z)*right.z<0){ L=e.b; R=e.a; }
+        const uL=1-(proj(L)-pMin)/span, uR=1-(proj(R)-pMin)/span, off=F.uidOffsetM??0.18;
+        // a point of this wall's corner P at tilt fraction f: 0 = on the wall, 1 = the mitred inset corner of the roof ring (so the photo's mansard lies on the model's)
+        const at=(P,f)=>{ if(!inset||!isLead||f<=0) return {x:P.x+e.nx*off,z:P.z+e.nz*off};
+          const pe=edges.find(q=>q.b===P)||null, ne=edges.find(q=>q.a===P)||null, n1=pe?{x:pe.nx,z:pe.nz}:{x:e.nx,z:e.nz}, n2=ne?{x:ne.nx,z:ne.nz}:{x:e.nx,z:e.nz};
+          const dn=1+n1.x*n2.x+n1.z*n2.z, k=inset*f;
+          return {x:P.x-(n1.x+n2.x)/dn*k+e.nx*0.08,z:P.z-(n1.z+n2.z)/dn*k+e.nz*0.08}; };
+        // tiers bottom→top: y range, image v range, roof-slope tilt fraction at the bottom/top of the tier
+        const tiers=[];
+        if(isLead&&meta){ const fw=im.wallTop, fr=im.roofTop;   // wall | mansard slope | whatever stands above the roof (tower, dormer gable) — breakpoints are fractions of the image height
+          tiers.push({y0:0,y1:wallH,v0:0,v1:fw,t0:0,t1:0},{y0:wallH,y1:wallH+rh,v0:fw,v1:fr,t0:0,t1:1},{y0:wallH+rh,y1:H,v0:fr,v1:1,t0:1,t1:1}); }
+        else if(im.wallV){ const [wb,wt]=im.wallV, b0=Math.min(own.base||0,wH-0.01); const cap=isTop?(im.capM||0):0, wC=wH+cap; tiers.push({y0:b0,y1:wC,v0:wb+(wt-wb)*b0/wC,v1:wt,t0:0,t1:0}); if(isTop&&H>wC+(im.liftM||0)+0.01) tiers.push({y0:wC+(im.liftM||0),y1:H,v0:wt,v1:1,t0:0,t1:0}); }   // capM: the picture's wall band runs this much taller than the wall (over the parapet); liftM: a gap (m) of bare model wall/parapet before the top part starts (Dundee's iron cresting stands above the parapet); wallV: [bottom,top] of the wall in the picture (fractions of its height) — the wall shows only that band (a roof drawn in the sketch is cut off); topM: how far above the wall the picture's top reaches (a gable end up to the model's ridge), 0/absent = nothing above
+        else{ const b0=Math.min(own.base||0,wH-0.01); tiers.push({y0:b0,y1:wH,v0:b0/H,v1:vs,t0:0,t1:0}); if(vs<1&&isTop) tiers.push({y0:wH,y1:H,v0:vs,v1:1,t0:0,t1:mansard?top/Math.max(rh,0.1):0}); }
+        const po=[], uv=[], idx=[];
+        for(const T of tiers){ const i0=po.length/3, A=at(L,T.t0), B=at(R,T.t0), C=at(R,T.t1), D=at(L,T.t1);
+          po.push(A.x,T.y0,A.z, B.x,T.y0,B.z, C.x,T.y1,C.z, D.x,T.y1,D.z); uv.push(uL,T.v0, uR,T.v0, uR,T.v1, uL,T.v1); idx.push(i0,i0+1,i0+2,i0,i0+2,i0+3); }
+        if(po.some(v=>!Number.isFinite(v))){ console.warn(`photo facade ${uidLabel} ${wall}: bad geometry (NaN) on an edge of ${e.len.toFixed(1)} m, bearing ${Math.round(e.bear)}`); continue; }
+        const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(po,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals();
+        const _bi=_biOf(own.props); tagLifespan(g,_bi.born,_bi.died,_bi.build);
+        const mesh=new THREE.Mesh(g,mat); mesh.frustumCulled=false; mesh.receiveShadow=true; mesh.userData.uidFacade=true; (group||scene).add(mesh); meshes.push(mesh);
+      }
+      gEntry.variants.push({date:im.date?parseDateFrac(im.date,NO_BORN):null,dateStr:im.date,file:im.file,meshes,from:im.from?parseDateFrac(im.from,NO_BORN):null,until:im.until?parseDateFrac(im.until,NO_BORN):null});
+      console.log(`Photo facade: ${im.file} → ${props.name||''} wall ${wall} (${wedges.length} edge(s)${segs.length>wedges.length?` + ${segs.length-wedges.length} on other parts`:''}, ${span.toFixed(1)} m wide, ${H.toFixed(1)} m tall${mansard?`, wall ${wallH.toFixed(1)} + slope`:''})`);
+    }
+    if(gEntry.variants.length) _uidFacadeGroups.push(gEntry);
+  }
+}
+// which variant of each wall shows for the viewed date
+function updateUidFacadeVariants(){
+  if(!_uidFacadeGroups.length) return;
+  const y=yearFrac(currentViewDate), span=CONFIG.facade.photoSpanYears??8;
+  for(const g of _uidFacadeGroups){
+    let pick=null;
+    const inRange=g.variants.filter(v=>v.from!=null||v.until!=null).filter(v=>(v.from==null||y>=v.from)&&(v.until==null||y<v.until));   // explicit date ranges (facade_meta.json from/until) win over the nearest-date rule
+    if(inRange.length) pick=inRange[0];
+    else if(g.variants.length===1) pick=g.variants[0];
+    else{ let bd=1e9; for(const v of g.variants){ if(v.date==null) continue; const dd=Math.abs(y-v.date); if(dd<bd){bd=dd;pick=v;} }
+      if(!pick||bd>span){ pick=g.variants.find(v=>v.date==null)||pick; } }
+    for(const v of g.variants) for(const m of v.meshes) m.visible=(v===pick);
+  }
+}
+window._uidFacades=()=>_uidFacadeGroups.map(g=>({key:g.key,variants:g.variants.map(v=>({file:v.file,date:v.dateStr,meshes:v.meshes.length,visible:v.meshes[0]?.visible}))}));
+
 async function autoPlaceFacade(tex,match,filename,imgAspect=null,sharedMatIn=null){
   const{feat,props}=match;
   const floors=props.floors??1;
@@ -9384,6 +9685,18 @@ function buildingAliveNow(props){
 // Nearest hovered building that is actually visible at the current date.
 // T: jump to the building under the cursor. The camera lands on the line from the building to where it is now (so you arrive from
 // the side you were looking from), set back and up in proportion to the building's size, and looks at its 3D centre.
+// Copy "uid-YYYY-MM-DD" (the building under the cursor + the date being viewed) to reference a building in notes, chats and image file names. Key U, or Alt+click.
+function copyBuildingRef(){
+  const info=firstVisibleHitInfo(), p=info?.feat?.properties, uid=p&&String(p.uid||p.pf_uid||'').replace(/#\d+$/,'');   // phase parts (uid#1) share the base uid
+  if(!uid){ showToast('No building under the cursor'); setTimeout(()=>showToast(''),1500); return; }
+  const d=currentViewDate, ref=`${uid}-${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+  const done=ok=>{ showToast(ok?`Copied ${ref}`:`Clipboard blocked: ${ref}`); setTimeout(()=>showToast(''),2500); console.log('📋',ref); };
+  if(navigator.clipboard?.writeText) navigator.clipboard.writeText(ref).then(()=>done(true),()=>{ done(false); try{prompt('Copy this:',ref);}catch(e){} });
+  else { done(false); try{prompt('Copy this:',ref);}catch(e){} }
+  return ref;
+}
+window.copyBuildingRef=copyBuildingRef;
+renderer.domElement.addEventListener('click',e=>{ if(e.altKey&&!fpsMode){ e.preventDefault(); copyBuildingRef(); } });
 function flyToHoveredBuilding(){
   const info=firstVisibleHitInfo();
   if(!info||info.cx==null){   // empty ground: fly to the point under the cursor (low oblique view)
@@ -9903,7 +10216,7 @@ function openInGoogleMaps(flat){
   console.log('🗺 Google Maps:',url);
   window.open(url,'_blank','noopener');
 }
-function copyCameraToClipboard(){   // (also the 🔗 button in the card overlay bar)
+function cameraLinkUrl(){
   const fwd=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
   const azDeg=((Math.atan2(fwd.x,-fwd.z)*180/Math.PI)+360)%360;
   const elevDeg=Math.asin(Math.max(-1,Math.min(1,fwd.y)))*180/Math.PI;
@@ -9917,7 +10230,11 @@ function copyCameraToClipboard(){   // (also the 🔗 button in the card overlay
          +`&year=${year}&month=${month}&day=${day}&hours=${hours}&minutes=${minutes}`;
   // card overlay open: add the card, its opacity, the FoV and any lens shift, so the link rebuilds the same matching view
   if(typeof pcLinkParams==='function'){ const cp=pcLinkParams(); if(cp) qs+='&'+cp; }
-  const url=`${location.origin}${location.pathname}?${qs}`;
+  return `${location.origin}${location.pathname}?${qs}`;
+}
+function reloadThisView(){ const url=cameraLinkUrl(); showToast('Reloading this view…'); setTimeout(()=>{ location.href=url; },60); }   // Shift+C: same as C, paste, Enter
+function copyCameraToClipboard(){   // (also the 🔗 button in the card overlay bar)
+  const url=cameraLinkUrl();
   console.log('📷 Camera link:',url);
 
   const announce=msg=>{
@@ -10258,6 +10575,7 @@ window.addEventListener('keydown',e=>{
   if((e.code==='Slash'&&e.shiftKey||e.key==='?')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('input,textarea,[contenteditable]')){
     const ch=document.getElementById('controls-hint'); if(ch) ch.style.display=(ch.style.display==='none')?'':'none';
   }
+  if(e.code==='KeyV'&&document.body.classList.contains('advanced')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('input,textarea,[contenteditable]')) toggleFrontView(e.shiftKey);
   if(e.code==='KeyT'&&!fpsMode&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('input,textarea,[contenteditable]'))flyToHoveredBuilding();
   if(e.code==='KeyL'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('input,textarea,[contenteditable]'))setStreetLabels(!streetLabels.on);
   if((e.code==='BracketRight'||e.code==='BracketLeft')&&diedReview.items&&!e.target.closest?.('input,textarea,[contenteditable]'))
@@ -10271,7 +10589,8 @@ window.addEventListener('keydown',e=>{
   if(e.code==='KeyR'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('input,textarea,[contenteditable]'))issueMenuAtPointer();
   if(e.code==='Escape')closeIssueMenu();
   if(e.code==='KeyM'&&!fpsMode)toggleMinimap();
-  if(e.code==='KeyC'&&document.activeElement?.tagName!=='INPUT')copyCameraToClipboard();
+  if(e.code==='KeyC'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.activeElement?.tagName!=='INPUT'){ if(e.shiftKey) reloadThisView(); else copyCameraToClipboard(); }
+  if(e.code==='KeyU'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('input,textarea,[contenteditable]'))copyBuildingRef();
   if(e.code==='KeyG'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('input,textarea,[contenteditable]'))openInGoogleMaps(e.shiftKey);
   initAudio();
 });
@@ -10631,7 +10950,7 @@ function updateDateUI(){
 }
 
 function setCurrentViewDate(date, mode){
-  currentViewDate=date;
+  currentViewDate=date; try{ updateUidFacadeVariants(); }catch(e){}
   window.currentViewDate=date;
   if(mode) dateResolutionMode=mode;
   updateDateUI();
@@ -13086,7 +13405,7 @@ function tickSigns(){
   const rect=_signMesh.geometry.attributes.aUvRect, m4=new THREE.Matrix4(), q=new THREE.Quaternion(), up=new THREE.Vector3(0,1,0), pos=new THREE.Vector3(), sc=new THREE.Vector3(); let n=0;
   const put=(rec,e,u,y,def,Hs,salt)=>{
     if(n>=S.max) return; const pal=simpleHash(rec.uid+def.t)%_SIGN_PAL.length, sl=_signSlot(def,pal); if(!sl) return;
-    const Wd=Math.min(Hs*(sl.w/A.sh),e.len*0.92), px=e.ax+(e.bx-e.ax)*u+e.nx*0.05, pz=e.az+(e.bz-e.az)*u+e.nz*0.05;
+    const Wd=Math.min(Hs*(sl.w/A.sh),e.len*0.92), px=e.ax+(e.bx-e.ax)*u+e.nx*(WIN_INSET+0.05), pz=e.az+(e.bz-e.az)*u+e.nz*(WIN_INSET+0.05);   // glass stands WIN_INSET proud of the wall; signs must clear it (log depth ignores polygonOffset)
     q.setFromAxisAngle(up,Math.atan2(e.nx,e.nz)); m4.compose(pos.set(px,y,pz),q,sc.set(Wd,Hs,1)); _signMesh.setMatrixAt(n,m4); rect.setXYZW(n,sl.u,sl.v,sl.du,sl.dv); n++;
   };
   for(const[,rec]of near){
@@ -13153,7 +13472,7 @@ function _custMake(cs){
   L.forEach((l,k)=>ctx.fillText(l,W/2,H/2+(k-(nl-1)/2)*px*1.15+px*0.04));
   const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
   const m=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshLambertMaterial({map:tex,transparent:!d.bg,alphaTest:d.bg?0:0.3,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
-  const OH=(CONFIG.building?.roofOverhangM??0)+0.08, u=(x0+x1)/2, out=0.06+(rec.ff&&y1*rec.h>rec.h-0.3?rec.ff:(!rec.ff&&y0*rec.h>=rec.h-0.6?OH:0));   // a board standing on the roof clears the eave overhang   // up on a false front: on its face, not inside it
+  const OH=(CONFIG.building?.roofOverhangM??0)+0.08, u=(x0+x1)/2, out=WIN_INSET+0.07+(rec.ff&&y1*rec.h>rec.h-0.3?rec.ff:(!rec.ff&&y0*rec.h>=rec.h-0.6?OH:0));   // a board standing on the roof clears the eave overhang   // up on a false front: on its face, not inside it
   m.position.set(e.ax+(e.bx-e.ax)*u+e.nx*out,rec.baseY+rec.h*(y0+y1)/2,e.az+(e.bz-e.az)*u+e.nz*out);
   m.rotation.y=Math.atan2(e.nx,e.nz); m.receiveShadow=true; m.name='sign:'+d.t; scene.add(m); return m;
 }
@@ -13204,7 +13523,7 @@ function _custCutout(rec,d,e){
   const wx=e.ax+tx*e.len*u, wz=e.az+tz*e.len*u, yb=rec.baseY+(d.z==='roof'||(d.z==null&&mount==='roof')?rec.h:(d.z??rec.fh*1.15));
   let fx, fz;   // world direction of the shape's front (canvas +x)
   if(mount==='out'){ m.position.set(wx+e.nx*(0.35+w/2),yb+h/2,wz+e.nz*(0.35+w/2)); fx=e.nx; fz=e.nz; }
-  else { const o=mount==='roof'?(d.back!=null?-d.back:(rec.ff?-0.4:(CONFIG.building?.roofOverhangM??0)+0.08)):0.07; m.position.set(wx+e.nx*o,yb+h/2,wz+e.nz*o); fx=tx; fz=tz; }
+  else { const o=mount==='roof'?(d.back!=null?-d.back:(rec.ff?-0.4:(CONFIG.building?.roofOverhangM??0)+0.08)):WIN_INSET+0.08; m.position.set(wx+e.nx*o,yb+h/2,wz+e.nz*o); fx=tx; fz=tz; }
   if(d.facing&&d.facing!=='out'){ const b={N:0,E:90,S:180,W:270}[d.facing]??+d.facing, gx=Math.sin(b*Math.PI/180), gz=-Math.cos(b*Math.PI/180);
     if(fx*gx+fz*gz<0){ fx=-fx; fz=-fz; } }
   m.rotation.y=Math.atan2(-fz,fx);   // plane +x → (fx, fz)
@@ -16342,7 +16661,7 @@ function startLoop(){
         if(fd!==undefined&&fk<1) scene.fog.density=fd*fk;
         tickSunShadow(); _t(_precompileNew);
         const _r0=performance.now(), _p0=renderer.info.programs?.length??0;
-        if(_DOF&&!_DOF.off) _dofRender(); else renderer.render(scene,camera);
+        if(_DOF&&!_DOF.off&&!FV.on) _dofRender(); else renderer.render(scene,camera);
         { const nNew=(renderer.info.programs?.length??0)-_p0, d=performance.now()-_r0;   // a plain ~30 ms GPU-bound render isn't news
           if(nNew>0||d>(CONFIG.slowRenderMs??60)) _slow(`render (${nNew} new shaders${nNew&&d>_slowMs?': '+_shaderOwners(renderer.info.programs.slice(-nNew)):''})`,_r0); }
         if(fd!==undefined) scene.fog.density=fd;
@@ -17658,6 +17977,8 @@ renderer.render(scene,camera);
       }
     }
   }catch(e){/* no manifest — silent */}
+
+  try{ if(!OFF.has('facades')) await loadUidFacades(); }catch(e){ console.warn('uid facades:',e); }
 
   // (bump maps: fetched with the GeoJSON and applied before the build — see _bumpPrefetch above)
   if(!urlViewDone) reviewStartView(applyCameraFromURL(),applyDateFromURL());   // ?lon=/lat=/az=/elev=/alt=, ?year=/month=/day=/hours=/minutes= — no-op if none

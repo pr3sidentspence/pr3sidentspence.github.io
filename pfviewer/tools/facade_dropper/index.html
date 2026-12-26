@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>pfviewer facade dropper</title>
+<style>
+  html,body{margin:0;height:100%;font:13px system-ui,sans-serif;background:#1d2126;color:#dde}
+  #side{position:fixed;left:0;top:0;bottom:0;width:300px;padding:10px;box-sizing:border-box;background:#262b32;overflow:auto;z-index:2}
+  #map{position:fixed;left:300px;top:0;right:0;bottom:0;width:calc(100% - 300px);height:100%;display:block;cursor:grab}
+  input,button{font:inherit;background:#13161a;color:#dde;border:1px solid #556;border-radius:3px;padding:3px 5px}
+  input[type=text]{width:100%;box-sizing:border-box} button{cursor:pointer} button:hover{background:#2a3340}
+  h4{margin:12px 0 4px;color:#9bd} .row{display:flex;gap:6px;align-items:center;margin:4px 0}
+  .img{display:flex;gap:6px;align-items:center;margin:3px 0;font-size:11px;word-break:break-all} .img img{width:44px;height:44px;object-fit:cover;background:#000}
+  #toast{position:fixed;right:12px;bottom:12px;max-width:520px;background:#234;border:1px solid #58a;padding:8px 10px;border-radius:4px;display:none;z-index:3;white-space:pre-wrap}
+  #tip{position:fixed;pointer-events:none;background:#000c;border:1px solid #8cf;padding:2px 6px;border-radius:3px;display:none;z-index:3;font-size:12px}
+  .hit{cursor:pointer;color:#8cf;display:block;padding:2px 0} small{color:#99a}
+</style>
+<div id="side">
+  <b>Facade dropper</b><br><small>Drag an image file from Explorer onto a wall of a building. Left-drag pans, wheel zooms, click selects.</small>
+  <h4>Photo date for new drops</h4>
+  <div class="row"><input id="date" type="text" value="1892-08-01"><label><input id="undated" type="checkbox"> undated</label></div>
+  <small>Also the date the map shows (buildings alive then).</small>
+  <div class="row"><button id="show">show map at this date</button></div>
+  <h4>Label (file name word)</h4><input id="label" type="text" value="facia">
+  <h4>Find building</h4><input id="q" type="text" placeholder="uid start or name"><div id="hits"></div>
+  <h4>Selected</h4><div id="sel"><small>click a building</small></div>
+  <div id="imgs"></div>
+  <h4>Drop targets</h4><small>On a wall: that compass wall (16 points). On the building body away from walls: the main front (no compass label). Several files at once all go to the same target.</small>
+</div>
+<canvas id="map"></canvas><div id="tip"></div><div id="toast"></div>
+<script>
+const FACES=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const cv=document.getElementById('map'), ctx=cv.getContext('2d'), $=id=>document.getElementById(id);
+let V={x:60,y:-135,s:7}, B=[], sel=null, hover=null, drop=null, imgsByUid={}, loadedAt=null, dragPan=null;
+const P=new URLSearchParams(location.search); if(P.get('x')) V.x=+P.get('x'); if(P.get('y')) V.y=+P.get('y'); if(P.get('date')) $('date').value=P.get('date');
+const W2S=(x,y)=>[(x-V.x)*V.s+cv.width/2,(V.y-y)*V.s+cv.height/2], S2W=(sx,sy)=>[(sx-cv.width/2)/V.s+V.x,V.y-(sy-cv.height/2)/V.s];
+const curDate=()=>$('undated').checked?'undated':$('date').value.trim();
+function toast(t,ms=6000){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms);}
+function resize(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;draw();} addEventListener('resize',resize);
+
+function edgesOf(b){ // outward normal + 16-point label per edge
+  if(b._e) return b._e; const out=[];
+  b.rings.forEach((r,ri)=>{ let A=0; for(let i=0;i<r.length;i++){const a=r[i],c=r[(i+1)%r.length];A+=a[0]*c[1]-c[0]*a[1];} const sg=A>0?1:-1;
+    for(let i=0;i<r.length;i++){ const a=r[i],c=r[(i+1)%r.length], dx=c[0]-a[0], dy=c[1]-a[1], L=Math.hypot(dx,dy); if(L<0.4) continue;
+      const nx=sg*dy/L, ny=-sg*dx/L, bear=(Math.atan2(nx,ny)*180/Math.PI+360)%360; out.push({a,c,L,bear,face:FACES[Math.round(bear/22.5)%16]}); } });
+  return b._e=out;
+}
+function inside(b,x,y){ for(const r of b.rings){ let c=false; for(let i=0,j=r.length-1;i<r.length;j=i++){ if((r[i][1]>y)!==(r[j][1]>y)&&x<(r[j][0]-r[i][0])*(y-r[i][1])/(r[j][1]-r[i][1])+r[i][0]) c=!c; } if(c) return true; } return false; }
+function distSeg(px,py,a,c){ const dx=c[0]-a[0],dy=c[1]-a[1],t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy||1))); return Math.hypot(px-a[0]-dx*t,py-a[1]-dy*t); }
+function target(sx,sy){ // nearest wall within 14 px (selected building preferred), else the body = main front
+  const [x,y]=S2W(sx,sy), tolM=14/V.s; let best=null;
+  for(const b of B){ for(const e of edgesOf(b)){ const d=distSeg(x,y,e.a,e.c)-(b===sel?tolM*0.4:0); if(d<tolM&&(!best||d<best.d)) best={b,e,d}; } }
+  if(best) return {b:best.b,e:best.e,face:best.e.face};
+  let hit=null; for(const b of B) if(inside(b,x,y)&&(!hit||b===sel)) hit=b;
+  return hit?{b:hit,e:null,face:''}:null;
+}
+function drawStreets(){
+  ctx.lineWidth=Math.max(1,Math.min(6,V.s*0.8)); ctx.strokeStyle='#2a2f38'; ctx.lineJoin='round';
+  for(const st of ST) for(const l of st.lines){ ctx.beginPath(); l.forEach((p,i)=>{const[x,y]=W2S(p[0],p[1]); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke(); }
+  ctx.font='bold 12px sans-serif'; ctx.textAlign='center'; ctx.fillStyle='#e8c96a'; const placed=[];
+  for(const st of ST) for(const l of st.lines){ const P=l.map(p=>W2S(p[0],p[1])); let len=0; for(let i=1;i<P.length;i++) len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+    const tw=ctx.measureText(st.name).width; if(len<tw+30) continue; let half=len/2,i=1; while(i<P.length-1&&half>Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])){ half-=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]); i++; }
+    const a=P[i-1],c=P[i],sl=Math.hypot(c[0]-a[0],c[1]-a[1])||1,t=Math.min(1,half/sl),mx=a[0]+(c[0]-a[0])*t,my=a[1]+(c[1]-a[1])*t;
+    if(mx<0||my<0||mx>cv.width||my>cv.height||placed.some(q=>Math.hypot(q[0]-mx,q[1]-my)<tw*0.9&&q[2]===st.name)) continue; placed.push([mx,my,st.name]);
+    let ang=Math.atan2(c[1]-a[1],c[0]-a[0]); if(ang>Math.PI/2||ang<-Math.PI/2) ang+=Math.PI; ctx.save(); ctx.translate(mx,my); ctx.rotate(ang); ctx.lineWidth=3; ctx.strokeStyle='rgba(20,22,28,.85)'; ctx.strokeText(st.name,0,4); ctx.fillText(st.name,0,4); ctx.restore(); } }
+let ST=[];
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height); drawStreets();
+  const have=new Map(); for(const u in imgsByUid) for(const i of imgsByUid[u]){ const k=u+'|'+(i.face||''); have.set(k,(have.get(k)||0)+1); }
+  for(const b of B){
+    const isSel=b===sel, isHov=b===hover, isDrop=drop&&drop.b===b;
+    for(const r of b.rings){ ctx.beginPath(); r.forEach((p,i)=>{const[x,y]=W2S(p[0],p[1]); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.closePath();
+      ctx.fillStyle=isSel?'#4a78b8':isHov||isDrop?'#41689a':'#35506e'; ctx.globalAlpha=0.85; ctx.fill(); ctx.globalAlpha=1; ctx.strokeStyle='#9bb'; ctx.lineWidth=1; ctx.stroke(); }
+    if(isSel||isDrop||V.s>9) for(const e of edgesOf(b)){ const has=have.get(b.uid+'|'+e.face);
+      const[x1,y1]=W2S(e.a[0],e.a[1]),[x2,y2]=W2S(e.c[0],e.c[1]); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+      const dEdge=drop&&drop.e===e; ctx.strokeStyle=dEdge?'#ffd24a':has?'#5fd16f':(isSel?'#e9a':'#788'); ctx.lineWidth=dEdge?6:isSel?3.5:2; ctx.stroke();
+      if(isSel){ const mx=(x1+x2)/2,my=(y1+y2)/2, nx=Math.sin(e.bear*Math.PI/180), ny=-Math.cos(e.bear*Math.PI/180); ctx.fillStyle=has?'#8f8':'#fcd'; ctx.font='11px sans-serif'; ctx.textAlign='center'; ctx.fillText(e.face+(has?` ✓${has}`:''),mx+nx*14,my+ny*14+4); } }
+  }
+  ctx.font='10px sans-serif'; ctx.fillStyle='#cde'; ctx.textAlign='center';
+  if(V.s>5) for(const b of B){ const [x,y]=W2S(b.x,b.y); ctx.fillText(b.uid.slice(0,4)+(b.name?' '+String(b.name).slice(0,16):''),x,y+3); }
+}
+async function load(){ const r=await fetch(`/api/buildings?x=${V.x}&y=${V.y}&r=${Math.max(120,Math.min(600,cv.width/V.s*0.9))}&date=${$('undated').checked?'1892-08-01':encodeURIComponent($('date').value)}`); B=await r.json();
+  ST=await (await fetch(`/api/streets?x=${V.x}&y=${V.y}&r=${Math.max(120,Math.min(600,cv.width/V.s*0.9))}&date=${$('undated').checked?'1892-08-01':encodeURIComponent($('date').value)}`)).json();
+  if(sel) sel=B.find(b=>b.key===sel.key)||sel; loadedAt={x:V.x,y:V.y}; draw(); }
+async function loadImgs(uid){ if(!uid) return; imgsByUid[uid]=await (await fetch('/api/images?uid='+uid)).json(); }
+async function select(b){ sel=b; $('sel').innerHTML=`<b>${b.name||'(unnamed)'}</b><br><small>${b.uid}<br>${b.floors??'?'} floors · born ${b.born?b.born.toFixed(1):'?'} · died ${b.died?b.died.toFixed(1):'–'}</small>`;
+  await loadImgs(b.uid); const L=imgsByUid[b.uid]||[]; $('imgs').innerHTML='<h4>Images on this building</h4>'+(L.length?'':'<small>none yet</small>')+L.map(i=>`<div class="img"><img src="/images/${i.file}"><span>${i.face||'front'} · ${i.date}<br><small>${i.file.slice(37)}</small></span><button data-f="${i.file}">✕</button></div>`).join('');
+  document.querySelectorAll('#imgs button').forEach(bt=>bt.onclick=async()=>{ if(!confirm('Move '+bt.dataset.f+' to images/_removed ?')) return; const r=await (await fetch('/api/delete?file='+encodeURIComponent(bt.dataset.f),{method:'POST'})).json(); toast(r.error||('removed — '+r.manifest)); await select(sel); }); draw(); }
+
+cv.addEventListener('wheel',e=>{e.preventDefault(); const [wx,wy]=S2W(e.offsetX,e.offsetY); V.s=Math.max(1.5,Math.min(60,V.s*(e.deltaY<0?1.2:1/1.2))); const [nx,ny]=S2W(e.offsetX,e.offsetY); V.x+=wx-nx; V.y+=wy-ny; draw(); clearTimeout(cv._w); cv._w=setTimeout(load,300);},{passive:false});
+cv.addEventListener('mousedown',e=>{dragPan={sx:e.clientX,sy:e.clientY,x:V.x,y:V.y,moved:false}; cv.style.cursor='grabbing';});
+addEventListener('mouseup',async e=>{ if(!dragPan) return; cv.style.cursor='grab'; const d=dragPan; dragPan=null;
+  if(!d.moved){ const r=cv.getBoundingClientRect(); const t=target(e.clientX-r.left,e.clientY-r.top); if(t) await select(t.b); } else load(); });
+addEventListener('mousemove',e=>{ const r=cv.getBoundingClientRect(), sx=e.clientX-r.left, sy=e.clientY-r.top;
+  if(dragPan){ const dx=e.clientX-dragPan.sx, dy=e.clientY-dragPan.sy; if(Math.abs(dx)+Math.abs(dy)>3) dragPan.moved=true; if(dragPan.moved){ V.x=dragPan.x-dx/V.s; V.y=dragPan.y+dy/V.s; draw(); } return; }
+  if(sx<0||sy<0||sx>cv.width||sy>cv.height) return; const t=target(sx,sy); const h=t?t.b:null; if(h!==hover){ hover=h; draw(); } });
+
+// ---- drag and drop from the file manager ----
+function dropLabel(t){ return `${t.b.uid.slice(0,8)} ${t.face||'front'} · ${curDate()}`; }
+cv.addEventListener('dragover',e=>{ e.preventDefault(); e.dataTransfer.dropEffect='copy'; const r=cv.getBoundingClientRect(); const t=target(e.clientX-r.left,e.clientY-r.top);
+  drop=t; draw(); const tip=$('tip'); if(t){ tip.textContent='→ '+dropLabel(t)+(t.b.name?'  ('+String(t.b.name).slice(0,28)+')':''); tip.style.left=(e.clientX+14)+'px'; tip.style.top=(e.clientY+14)+'px'; tip.style.display='block'; } else tip.style.display='none'; });
+cv.addEventListener('dragleave',()=>{drop=null;$('tip').style.display='none';draw();});
+cv.addEventListener('drop',async e=>{ e.preventDefault(); $('tip').style.display='none'; const r=cv.getBoundingClientRect(); const t=target(e.clientX-r.left,e.clientY-r.top); drop=null;
+  const files=[...e.dataTransfer.files].filter(f=>/\.(jpe?g|png|webp)$/i.test(f.name)); if(!t){ draw(); return toast('Drop onto a building.'); } if(!files.length){ draw(); return toast('Only jpg / png / webp files.'); }
+  const date=curDate(); if(date!=='undated'&&!/^\d{4}-\d\d-\d\d$/.test(date)){ draw(); return toast('Photo date must be YYYY-MM-DD (or tick undated).'); }
+  const msgs=[]; for(const f of files){ const ext=f.name.split('.').pop(); const q=new URLSearchParams({uid:t.b.uid,face:t.face,date,ext,label:$('label').value||'facia'});
+    const res=await (await fetch('/api/upload?'+q,{method:'POST',body:f})).json(); msgs.push(res.error?('✗ '+f.name+': '+res.error):('✓ '+res.file+(res.replaced?'\n   (replaced '+res.replaced+', old one kept in images/_replaced)':'')+'\n   '+res.manifest)); }
+  toast(msgs.join('\n')+'\nReload pfviewer (Ctrl+Shift+R) to see it.',12000); await select(t.b); });
+
+// ---- search / date ----
+$('q').addEventListener('input',async()=>{ const s=$('q').value.trim(); if(s.length<2){$('hits').innerHTML='';return;} const L=await (await fetch('/api/search?q='+encodeURIComponent(s))).json();
+  $('hits').innerHTML=L.map((h,i)=>`<a class="hit" data-i="${i}">${h.uid.slice(0,8)} ${h.name||''} <small>${h.born?Math.floor(h.born):'?'}–${h.died?Math.floor(h.died):''}</small></a>`).join('');
+  document.querySelectorAll('.hit').forEach(a=>a.onclick=async()=>{ const h=L[a.dataset.i]; V.x=h.x; V.y=h.y; V.s=Math.max(V.s,12); if(h.born&&!$('undated').checked){ const y=Math.floor(h.born)+1; /* keep the typed date if the building is alive then */ } await load(); const b=B.find(b=>b.uid===h.uid); if(b) await select(b); else toast('Not alive on '+$('date').value+' — change the date to see it.'); }); });
+$('show').onclick=load; $('date').addEventListener('keydown',e=>{if(e.key==='Enter')load();});
+resize(); load();
+</script>
+</html>

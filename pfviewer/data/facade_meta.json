@@ -1,0 +1,80 @@
+{
+ "_comment": "Optional per-image breakpoints for tools/build_facade_manifest.py, keyed by file name. wallTop / roofTop = fractions of the (silhouette-cropped) image height measured from the bottom: where the wall ends (cornice) and where the mansard slope ends. Only used on mansard buildings: the wall part goes on the wall, the wallTop-roofTop band lies on the model's mansard slope, and anything above (a tower) stands vertically above the roof at the wall's scale. scaleY: stretches the whole panel vertically by this factor (e.g. so the image's non-arch top reaches the model's top).",
+ "698d6715-c65d-48e6-ba1d-43e355a31b8c-1892-08-01.jpg": {
+  "wallTop": 0.655,
+  "roofTop": 0.78
+ },
+ "73a7475c-f5f9-41fe-97f7-5d99d7231cb9-1892-08-01.jpg": {
+  "scaleY": 1.05
+ },
+ "f0b6c5e7-e108-5760-a9bc-94e242b1f63f-1892-08-01.jpg": {
+  "scaleY": 1.1364
+ },
+ "222f94b1-df4f-4e21-befb-f940f68ab1e9-1892-08-01.jpg": {
+  "scaleY": 1.0409
+ },
+ "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-SSW-facia-1880-08-20.jpg": {
+  "until": "1884-01-01"
+ },
+ "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-SSW-facia-1892-08-01.jpg": {
+  "from": "1884-01-01"
+ },
+ "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-WSW-facia-1880-08-20.jpg": {
+  "until": "1885-01-01"
+ },
+ "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-WSW-facia-1892-08-01.jpg": {
+  "from": "1885-01-01"
+ },
+ "f3f3c2cc-5b46-4d4b-af53-58fe13d90252-WNW-facia-1892-08-01.jpg": {
+  "scaleY": 1.101,
+  "bodyFrac": 0.737
+ },
+ "80f6e55e-8b16-5c5f-bd84-eb7cdd404de8-ESE-facia-1892-08-01.png": {
+  "faces": [
+   "SSW",
+   "WNW",
+   "NNE"
+  ],
+  "bodyFrac": 1
+ },
+ "34771b86-0ced-4ab2-9779-058c3ddb5c6b-E-facia-1881-08-01.png": {
+  "wallV": [
+   0,
+   0.94
+  ],
+  "capM": 1.1,
+  "topM": 0.9
+ },
+ "ef851b38-3833-4f74-98ed-74669032aa5b-E-facia-1881-08-01.jpg": {
+  "wallV": [
+   0,
+   0.72
+  ],
+  "topM": 0
+ },
+ "eeb68edf-6354-46a9-9dbb-4de919b70e23-E-facia-1881-08-01.png": {
+  "bodyFrac": 1,
+  "scaleY": 1.1
+ },
+ "2d506744-d1d5-4f38-8a6e-90dc449c0559-E-facia-1881-08-01.png": {
+  "wallV": [
+   0,
+   0.61
+  ],
+  "topM": 3.7
+ },
+ "a78125e7-0909-423d-92d3-1cb524b6d2ca-E-facia-1881-08-01.png": {
+  "bodyFrac": 0.87
+ },
+ "8948c328-affa-4c24-ba9a-70237e4da48f-E-facia-1881-08-01.png": {
+  "wallV": [
+   0,
+   0.7
+  ],
+  "topM": 0
+ },
+ "eeb68edf-6354-46a9-9dbb-4de919b70e23-facia-1881-08-01.png": {
+  "bodyFrac": 1,
+  "scaleY": 1.1
+ }
+}

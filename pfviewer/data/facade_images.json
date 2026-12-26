@@ -1,0 +1,859 @@
+[
+ {
+  "file": "1d154c3b-2992-5e67-bd16-8ffabbfecd83-WSW-facia-1892-08-01.jpg",
+  "uid": "1d154c3b-2992-5e67-bd16-8ffabbfecd83",
+  "face": "WSW",
+  "date": "1892-08-01",
+  "v": 1797454455,
+  "web": "_web/1d154c3b-2992-5e67-bd16-8ffabbfecd83-WSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "21c2aaad-4d81-4c70-8747-78e727725bf3-SSW-facia-1899-08-01.jpg",
+  "uid": "21c2aaad-4d81-4c70-8747-78e727725bf3",
+  "face": "SSW",
+  "date": "1899-08-01",
+  "v": 1797634147,
+  "web": "_web/21c2aaad-4d81-4c70-8747-78e727725bf3-SSW-facia-1899-08-01.webp"
+ },
+ {
+  "file": "21c2aaad-4d81-4c70-8747-78e727725bf3-SSW-facia-1902-08-01.jpg",
+  "uid": "21c2aaad-4d81-4c70-8747-78e727725bf3",
+  "face": "SSW",
+  "date": "1902-08-01",
+  "v": 1797634123,
+  "web": "_web/21c2aaad-4d81-4c70-8747-78e727725bf3-SSW-facia-1902-08-01.webp"
+ },
+ {
+  "file": "222f94b1-df4f-4e21-befb-f940f68ab1e9-1892-08-01.jpg",
+  "uid": "222f94b1-df4f-4e21-befb-f940f68ab1e9",
+  "face": null,
+  "date": "1892-08-01",
+  "v": 1797368778,
+  "scaleY": 1.0409,
+  "web": "_web/222f94b1-df4f-4e21-befb-f940f68ab1e9-1892-08-01.webp"
+ },
+ {
+  "file": "2d506744-d1d5-4f38-8a6e-90dc449c0559-E-facia-1881-08-01.png",
+  "uid": "2d506744-d1d5-4f38-8a6e-90dc449c0559",
+  "face": "E",
+  "date": "1881-08-01",
+  "v": 1798090197,
+  "wallV": [
+   0,
+   0.61
+  ],
+  "topM": 3.7,
+  "web": "_web/2d506744-d1d5-4f38-8a6e-90dc449c0559-E-facia-1881-08-01.webp"
+ },
+ {
+  "file": "34771b86-0ced-4ab2-9779-058c3ddb5c6b-E-facia-1881-08-01.png",
+  "uid": "34771b86-0ced-4ab2-9779-058c3ddb5c6b",
+  "face": "E",
+  "date": "1881-08-01",
+  "v": 1798089240,
+  "wallV": [
+   0,
+   0.94
+  ],
+  "capM": 1.1,
+  "topM": 0.9,
+  "web": "_web/34771b86-0ced-4ab2-9779-058c3ddb5c6b-E-facia-1881-08-01.webp"
+ },
+ {
+  "file": "3a975f98-fcb4-4cee-94ce-76d7daaf61ca-NNE-facia-1892-08-01.jpg",
+  "uid": "3a975f98-fcb4-4cee-94ce-76d7daaf61ca",
+  "face": "NNE",
+  "date": "1892-08-01",
+  "v": 1797534613,
+  "web": "_web/3a975f98-fcb4-4cee-94ce-76d7daaf61ca-NNE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "3a975f98-fcb4-4cee-94ce-76d7daaf61ca-WNW-facia-1892-08-01.jpg",
+  "uid": "3a975f98-fcb4-4cee-94ce-76d7daaf61ca",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797534594,
+  "web": "_web/3a975f98-fcb4-4cee-94ce-76d7daaf61ca-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "3b66e18b-8478-4d7a-b8ff-db3a21606988-W-facia-1892-08-01.jpg",
+  "uid": "3b66e18b-8478-4d7a-b8ff-db3a21606988",
+  "face": "W",
+  "date": "1892-08-01",
+  "v": 1797456100,
+  "web": "_web/3b66e18b-8478-4d7a-b8ff-db3a21606988-W-facia-1892-08-01.webp"
+ },
+ {
+  "file": "3bb81eec-6978-40c3-889a-46caa2d36648-WNW-facia-1892-08-01.jpg",
+  "uid": "3bb81eec-6978-40c3-889a-46caa2d36648",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797537358,
+  "web": "_web/3bb81eec-6978-40c3-889a-46caa2d36648-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "3d244676-bf2e-5cfe-af09-6ea93904a9b6-W-facia-1892-08-01.jpg",
+  "uid": "3d244676-bf2e-5cfe-af09-6ea93904a9b6",
+  "face": "W",
+  "date": "1892-08-01",
+  "v": 1797396136,
+  "web": "_web/3d244676-bf2e-5cfe-af09-6ea93904a9b6-W-facia-1892-08-01.webp"
+ },
+ {
+  "file": "3ea5235a-e919-4c80-bcc3-856676c302e9-WSW-facia-1892-08-01.jpg",
+  "uid": "3ea5235a-e919-4c80-bcc3-856676c302e9",
+  "face": "WSW",
+  "date": "1892-08-01",
+  "v": 1797456139,
+  "web": "_web/3ea5235a-e919-4c80-bcc3-856676c302e9-WSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "3eaf6a74-f587-4ca0-b700-2c5325ddfad2-WNW-facia-1892-08-01.png",
+  "uid": "3eaf6a74-f587-4ca0-b700-2c5325ddfad2",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797807371,
+  "web": "_web/3eaf6a74-f587-4ca0-b700-2c5325ddfad2-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "4c501f74-f210-471f-b3b1-c8e4c8d55179-W-facia-1892-08-01.jpg",
+  "uid": "4c501f74-f210-471f-b3b1-c8e4c8d55179",
+  "face": "W",
+  "date": "1892-08-01",
+  "v": 1797456165,
+  "web": "_web/4c501f74-f210-471f-b3b1-c8e4c8d55179-W-facia-1892-08-01.webp"
+ },
+ {
+  "file": "54178932-37eb-5af1-a00c-d542c5d2bd9c-WNW-facia-1892-08-01.jpg",
+  "uid": "54178932-37eb-5af1-a00c-d542c5d2bd9c",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797609293,
+  "web": "_web/54178932-37eb-5af1-a00c-d542c5d2bd9c-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "549c9316-41d0-47fc-8415-8c604421e869-ESE-facia-1892-08-01.png",
+  "uid": "549c9316-41d0-47fc-8415-8c604421e869",
+  "face": "ESE",
+  "date": "1892-08-01",
+  "v": 1797716663,
+  "web": "_web/549c9316-41d0-47fc-8415-8c604421e869-ESE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "55396b5b-0870-5bba-9cc0-142590dbf664-SSW-facia-1892-08-01.jpg",
+  "uid": "55396b5b-0870-5bba-9cc0-142590dbf664",
+  "face": "SSW",
+  "date": "1892-08-01",
+  "v": 1797608599,
+  "web": "_web/55396b5b-0870-5bba-9cc0-142590dbf664-SSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "55396b5b-0870-5bba-9cc0-142590dbf664-WNW-facia-1892-08-01.jpg",
+  "uid": "55396b5b-0870-5bba-9cc0-142590dbf664",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797608601,
+  "web": "_web/55396b5b-0870-5bba-9cc0-142590dbf664-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "55fd02c2-f048-53ef-bad0-9b7b90c61110-WNW-facia-1892-08-01.jpg",
+  "uid": "55fd02c2-f048-53ef-bad0-9b7b90c61110",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797531555,
+  "web": "_web/55fd02c2-f048-53ef-bad0-9b7b90c61110-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "61953585-1f71-5be8-b9ff-fed15ffdfca6-WSW-facia-1892-08-01.jpg",
+  "uid": "61953585-1f71-5be8-b9ff-fed15ffdfca6",
+  "face": "WSW",
+  "date": "1892-08-01",
+  "v": 1797454095,
+  "web": "_web/61953585-1f71-5be8-b9ff-fed15ffdfca6-WSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "624e8333-0694-529b-bc1f-2d6d1ceb90e2-S-facia-undated.png",
+  "uid": "624e8333-0694-529b-bc1f-2d6d1ceb90e2",
+  "face": "S",
+  "date": null,
+  "v": 1797402377,
+  "web": "_web/624e8333-0694-529b-bc1f-2d6d1ceb90e2-S-facia-undated.webp"
+ },
+ {
+  "file": "6389c02e-9623-4dbe-a429-de5a888e4f14-WNW-facia-1912-08-01.jpg",
+  "uid": "6389c02e-9623-4dbe-a429-de5a888e4f14",
+  "face": "WNW",
+  "date": "1912-08-01",
+  "v": 1797655701,
+  "web": "_web/6389c02e-9623-4dbe-a429-de5a888e4f14-WNW-facia-1912-08-01.webp"
+ },
+ {
+  "file": "698d6715-c65d-48e6-ba1d-43e355a31b8c-1892-08-01.jpg",
+  "uid": "698d6715-c65d-48e6-ba1d-43e355a31b8c",
+  "face": null,
+  "date": "1892-08-01",
+  "v": 1797366401,
+  "wallTop": 0.655,
+  "roofTop": 0.78,
+  "web": "_web/698d6715-c65d-48e6-ba1d-43e355a31b8c-1892-08-01.webp"
+ },
+ {
+  "file": "6c67afa6-9d0a-4223-8316-d999f1ce127a-W-facia-1892-08-01.jpg",
+  "uid": "6c67afa6-9d0a-4223-8316-d999f1ce127a",
+  "face": "W",
+  "date": "1892-08-01",
+  "v": 1797396695,
+  "web": "_web/6c67afa6-9d0a-4223-8316-d999f1ce127a-W-facia-1892-08-01.webp"
+ },
+ {
+  "file": "6c67afa6-9d0a-4223-8316-d999f1ce127a-W-facia-undated.jpg",
+  "uid": "6c67afa6-9d0a-4223-8316-d999f1ce127a",
+  "face": "W",
+  "date": null,
+  "v": 1797396820,
+  "web": "_web/6c67afa6-9d0a-4223-8316-d999f1ce127a-W-facia-undated.webp"
+ },
+ {
+  "file": "6f12f723-40a4-5cff-9633-6a90ff85703d-WNW-facia-1892-08-01.jpg",
+  "uid": "6f12f723-40a4-5cff-9633-6a90ff85703d",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797543773,
+  "web": "_web/6f12f723-40a4-5cff-9633-6a90ff85703d-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "6f12f723-40a4-5cff-9633-6a90ff85703d-WSW-facia-1892-08-01.jpg",
+  "uid": "6f12f723-40a4-5cff-9633-6a90ff85703d",
+  "face": "WSW",
+  "date": "1892-08-01",
+  "v": 1797544238,
+  "web": "_web/6f12f723-40a4-5cff-9633-6a90ff85703d-WSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "731d96dd-de4e-456e-ae6b-87faab242987-NNW-facia-1892-08-01.jpg",
+  "uid": "731d96dd-de4e-456e-ae6b-87faab242987",
+  "face": "NNW",
+  "date": "1892-08-01",
+  "v": 1797535881,
+  "web": "_web/731d96dd-de4e-456e-ae6b-87faab242987-NNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "731d96dd-de4e-456e-ae6b-87faab242987-WNW-facia-1892-08-01.jpg",
+  "uid": "731d96dd-de4e-456e-ae6b-87faab242987",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797535211,
+  "web": "_web/731d96dd-de4e-456e-ae6b-87faab242987-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "73a7475c-f5f9-41fe-97f7-5d99d7231cb9-1892-08-01.jpg",
+  "uid": "73a7475c-f5f9-41fe-97f7-5d99d7231cb9",
+  "face": null,
+  "date": "1892-08-01",
+  "v": 1797367674,
+  "scaleY": 1.05,
+  "web": "_web/73a7475c-f5f9-41fe-97f7-5d99d7231cb9-1892-08-01.webp"
+ },
+ {
+  "file": "76bb931a-03bb-4900-b714-53db032903c8-SW-facia-undated.png",
+  "uid": "76bb931a-03bb-4900-b714-53db032903c8",
+  "face": "SW",
+  "date": null,
+  "v": 1797397874,
+  "web": "_web/76bb931a-03bb-4900-b714-53db032903c8-SW-facia-undated.webp"
+ },
+ {
+  "file": "76bb931a-03bb-4900-b714-53db032903c8-W-facia-undated.jpg",
+  "uid": "76bb931a-03bb-4900-b714-53db032903c8",
+  "face": "W",
+  "date": null,
+  "v": 1797400724,
+  "web": "_web/76bb931a-03bb-4900-b714-53db032903c8-W-facia-undated.webp"
+ },
+ {
+  "file": "797749c9-3108-59e9-9039-6d197970e567-WNW-facia-1892-08-01.jpg",
+  "uid": "797749c9-3108-59e9-9039-6d197970e567",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797537625,
+  "web": "_web/797749c9-3108-59e9-9039-6d197970e567-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "80f6e55e-8b16-5c5f-bd84-eb7cdd404de8-ESE-facia-1892-08-01.png",
+  "uid": "80f6e55e-8b16-5c5f-bd84-eb7cdd404de8",
+  "face": "ESE",
+  "date": "1892-08-01",
+  "v": 1797730518,
+  "bodyFrac": 1,
+  "web": "_web/80f6e55e-8b16-5c5f-bd84-eb7cdd404de8-ESE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "80f6e55e-8b16-5c5f-bd84-eb7cdd404de8-ESE-facia-1892-08-01.png",
+  "uid": "80f6e55e-8b16-5c5f-bd84-eb7cdd404de8",
+  "face": "SSW",
+  "date": "1892-08-01",
+  "v": 1797730518,
+  "bodyFrac": 1,
+  "web": "_web/80f6e55e-8b16-5c5f-bd84-eb7cdd404de8-ESE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "80f6e55e-8b16-5c5f-bd84-eb7cdd404de8-ESE-facia-1892-08-01.png",
+  "uid": "80f6e55e-8b16-5c5f-bd84-eb7cdd404de8",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797730518,
+  "bodyFrac": 1,
+  "web": "_web/80f6e55e-8b16-5c5f-bd84-eb7cdd404de8-ESE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "80f6e55e-8b16-5c5f-bd84-eb7cdd404de8-ESE-facia-1892-08-01.png",
+  "uid": "80f6e55e-8b16-5c5f-bd84-eb7cdd404de8",
+  "face": "NNE",
+  "date": "1892-08-01",
+  "v": 1797730518,
+  "bodyFrac": 1,
+  "web": "_web/80f6e55e-8b16-5c5f-bd84-eb7cdd404de8-ESE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "8948c328-affa-4c24-ba9a-70237e4da48f-E-facia-1881-08-01.png",
+  "uid": "8948c328-affa-4c24-ba9a-70237e4da48f",
+  "face": "E",
+  "date": "1881-08-01",
+  "v": 1798091573,
+  "wallV": [
+   0,
+   0.7
+  ],
+  "topM": 0,
+  "web": "_web/8948c328-affa-4c24-ba9a-70237e4da48f-E-facia-1881-08-01.webp"
+ },
+ {
+  "file": "8e98c13b-7b95-448b-b80c-6466c28e10f9-1892-08-01.jpg",
+  "uid": "8e98c13b-7b95-448b-b80c-6466c28e10f9",
+  "face": null,
+  "date": "1892-08-01",
+  "v": 1797369785,
+  "web": "_web/8e98c13b-7b95-448b-b80c-6466c28e10f9-1892-08-01.webp"
+ },
+ {
+  "file": "8e98c13b-7b95-448b-b80c-6466c28e10f9-S-facia-1892-08-01.jpg",
+  "uid": "8e98c13b-7b95-448b-b80c-6466c28e10f9",
+  "face": "S",
+  "date": "1892-08-01",
+  "v": 1797370259,
+  "web": "_web/8e98c13b-7b95-448b-b80c-6466c28e10f9-S-facia-1892-08-01.webp"
+ },
+ {
+  "file": "8e98c13b-7b95-448b-b80c-6466c28e10f9-SW-corner-1892-08-01.jpg",
+  "uid": "8e98c13b-7b95-448b-b80c-6466c28e10f9",
+  "face": "SW",
+  "date": "1892-08-01",
+  "v": 1797369989,
+  "web": "_web/8e98c13b-7b95-448b-b80c-6466c28e10f9-SW-corner-1892-08-01.webp"
+ },
+ {
+  "file": "8e98c13b-7b95-448b-b80c-6466c28e10f9-W-facia-1892-08-01.jpg",
+  "uid": "8e98c13b-7b95-448b-b80c-6466c28e10f9",
+  "face": "W",
+  "date": "1892-08-01",
+  "v": 1797369785,
+  "web": "_web/8e98c13b-7b95-448b-b80c-6466c28e10f9-W-facia-1892-08-01.webp"
+ },
+ {
+  "file": "90822206-c27a-423b-a1e7-e5b2ac3a13c5-WNW-facia-1892-08-01.jpg",
+  "uid": "90822206-c27a-423b-a1e7-e5b2ac3a13c5",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797538278,
+  "web": "_web/90822206-c27a-423b-a1e7-e5b2ac3a13c5-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "945a1a22-7e91-444b-8f7a-3b9b436231df-WSW-facia-1892-08-01.jpg",
+  "uid": "945a1a22-7e91-444b-8f7a-3b9b436231df",
+  "face": "WSW",
+  "date": "1892-08-01",
+  "v": 1797457061,
+  "web": "_web/945a1a22-7e91-444b-8f7a-3b9b436231df-WSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "96736122-dc3c-4cb4-9dab-21f54a89415b-WNW-facia-1892-08-01.png",
+  "uid": "96736122-dc3c-4cb4-9dab-21f54a89415b",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797816344,
+  "web": "_web/96736122-dc3c-4cb4-9dab-21f54a89415b-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "9beecd92-c9c1-5391-bc6f-0503678c39f5-S-facia-undated.png",
+  "uid": "9beecd92-c9c1-5391-bc6f-0503678c39f5",
+  "face": "S",
+  "date": null,
+  "v": 1797402494,
+  "web": "_web/9beecd92-c9c1-5391-bc6f-0503678c39f5-S-facia-undated.webp"
+ },
+ {
+  "file": "9d71441c-4e8f-433e-93db-a7a26c04057f-ESE-facia-1892-08-01.jpg",
+  "uid": "9d71441c-4e8f-433e-93db-a7a26c04057f",
+  "face": "ESE",
+  "date": "1892-08-01",
+  "v": 1797533091,
+  "web": "_web/9d71441c-4e8f-433e-93db-a7a26c04057f-ESE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "9d71441c-4e8f-433e-93db-a7a26c04057f-NNE-facia-1892-08-01.jpg",
+  "uid": "9d71441c-4e8f-433e-93db-a7a26c04057f",
+  "face": "NNE",
+  "date": "1892-08-01",
+  "v": 1797532967,
+  "web": "_web/9d71441c-4e8f-433e-93db-a7a26c04057f-NNE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "9d71441c-4e8f-433e-93db-a7a26c04057f-SSW-facia-1892-08-01.jpg",
+  "uid": "9d71441c-4e8f-433e-93db-a7a26c04057f",
+  "face": "SSW",
+  "date": "1892-08-01",
+  "v": 1797533394,
+  "web": "_web/9d71441c-4e8f-433e-93db-a7a26c04057f-SSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "a112e025-0d3c-418c-9e13-8566358eff2d-WSW-facia-1892-08-01.jpg",
+  "uid": "a112e025-0d3c-418c-9e13-8566358eff2d",
+  "face": "WSW",
+  "date": "1892-08-01",
+  "v": 1797464665,
+  "web": "_web/a112e025-0d3c-418c-9e13-8566358eff2d-WSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "a2ccc906-4914-46a8-bb61-bfb09a974f50-undated.jpg",
+  "uid": "a2ccc906-4914-46a8-bb61-bfb09a974f50",
+  "face": null,
+  "date": null,
+  "v": 1797374116,
+  "web": "_web/a2ccc906-4914-46a8-bb61-bfb09a974f50-undated.webp"
+ },
+ {
+  "file": "a2ccc906-4914-46a8-bb61-bfb09a974f50-west_facia-1892-10-08.jpg",
+  "uid": "a2ccc906-4914-46a8-bb61-bfb09a974f50",
+  "face": "W",
+  "date": "1892-10-08",
+  "v": 1797375059,
+  "web": "_web/a2ccc906-4914-46a8-bb61-bfb09a974f50-west_facia-1892-10-08.webp"
+ },
+ {
+  "file": "a76098f4-cf12-51ef-9aa9-4f1738c028ae-NNE-facia-1892-08-01.png",
+  "uid": "a76098f4-cf12-51ef-9aa9-4f1738c028ae",
+  "face": "NNE",
+  "date": "1892-08-01",
+  "v": 1797632186,
+  "web": "_web/a76098f4-cf12-51ef-9aa9-4f1738c028ae-NNE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "a76098f4-cf12-51ef-9aa9-4f1738c028ae-WNW-facia-1892-08-01.jpg",
+  "uid": "a76098f4-cf12-51ef-9aa9-4f1738c028ae",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797622433,
+  "web": "_web/a76098f4-cf12-51ef-9aa9-4f1738c028ae-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "a78125e7-0909-423d-92d3-1cb524b6d2ca-E-facia-1881-08-01.png",
+  "uid": "a78125e7-0909-423d-92d3-1cb524b6d2ca",
+  "face": "E",
+  "date": "1881-08-01",
+  "v": 1798091111,
+  "bodyFrac": 0.87,
+  "web": "_web/a78125e7-0909-423d-92d3-1cb524b6d2ca-E-facia-1881-08-01.webp"
+ },
+ {
+  "file": "b2ecc5e9-361e-4efb-a5bf-57fee639cac4-1892-08-01.jpg",
+  "uid": "b2ecc5e9-361e-4efb-a5bf-57fee639cac4",
+  "face": null,
+  "date": "1892-08-01",
+  "v": 1797369293,
+  "web": "_web/b2ecc5e9-361e-4efb-a5bf-57fee639cac4-1892-08-01.webp"
+ },
+ {
+  "file": "b2ecc5e9-361e-4efb-a5bf-57fee639cac4-undated.jpg",
+  "uid": "b2ecc5e9-361e-4efb-a5bf-57fee639cac4",
+  "face": null,
+  "date": null,
+  "v": 1797369399,
+  "web": "_web/b2ecc5e9-361e-4efb-a5bf-57fee639cac4-undated.webp"
+ },
+ {
+  "file": "b8352685-dc45-5e23-8d3e-480963f18424-1892-08-01.jpg",
+  "uid": "b8352685-dc45-5e23-8d3e-480963f18424",
+  "face": null,
+  "date": "1892-08-01",
+  "v": 1797394702,
+  "web": "_web/b8352685-dc45-5e23-8d3e-480963f18424-1892-08-01.webp"
+ },
+ {
+  "file": "bd2f1560-20a7-4a2c-8235-0f91ed6540c6-S-facia-undated.jpg",
+  "uid": "bd2f1560-20a7-4a2c-8235-0f91ed6540c6",
+  "face": "S",
+  "date": null,
+  "v": 1797403924,
+  "web": "_web/bd2f1560-20a7-4a2c-8235-0f91ed6540c6-S-facia-undated.webp"
+ },
+ {
+  "file": "bd2f1560-20a7-4a2c-8235-0f91ed6540c6-W-facia-undated.jpg",
+  "uid": "bd2f1560-20a7-4a2c-8235-0f91ed6540c6",
+  "face": "W",
+  "date": null,
+  "v": 1797403938,
+  "web": "_web/bd2f1560-20a7-4a2c-8235-0f91ed6540c6-W-facia-undated.webp"
+ },
+ {
+  "file": "c5d6310b-c0f5-4717-be25-4b09eda82246-ESE-facia-1892-08-01.jpg",
+  "uid": "c5d6310b-c0f5-4717-be25-4b09eda82246",
+  "face": "ESE",
+  "date": "1892-08-01",
+  "v": 1797537065,
+  "web": "_web/c5d6310b-c0f5-4717-be25-4b09eda82246-ESE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "c5d6310b-c0f5-4717-be25-4b09eda82246-NNE-facia-1892-08-01.jpg",
+  "uid": "c5d6310b-c0f5-4717-be25-4b09eda82246",
+  "face": "NNE",
+  "date": "1892-08-01",
+  "v": 1797537025,
+  "web": "_web/c5d6310b-c0f5-4717-be25-4b09eda82246-NNE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "c5d6310b-c0f5-4717-be25-4b09eda82246-SSW-facia-1892-08-01.jpg",
+  "uid": "c5d6310b-c0f5-4717-be25-4b09eda82246",
+  "face": "SSW",
+  "date": "1892-08-01",
+  "v": 1797537059,
+  "web": "_web/c5d6310b-c0f5-4717-be25-4b09eda82246-SSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "c5d6310b-c0f5-4717-be25-4b09eda82246-WNW-facia-1892-08-01.jpg",
+  "uid": "c5d6310b-c0f5-4717-be25-4b09eda82246",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797536733,
+  "web": "_web/c5d6310b-c0f5-4717-be25-4b09eda82246-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-S-facia-undated.png",
+  "uid": "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4",
+  "face": "S",
+  "date": null,
+  "v": 1797402567,
+  "web": "_web/c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-S-facia-undated.webp"
+ },
+ {
+  "file": "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-SSW-facia-1880-08-20.jpg",
+  "uid": "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4",
+  "face": "SSW",
+  "date": "1880-08-20",
+  "v": 1797398866,
+  "until": "1884-01-01",
+  "web": "_web/c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-SSW-facia-1880-08-20.webp"
+ },
+ {
+  "file": "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-SSW-facia-1892-08-01.jpg",
+  "uid": "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4",
+  "face": "SSW",
+  "date": "1892-08-01",
+  "v": 1797399727,
+  "from": "1884-01-01",
+  "web": "_web/c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-SSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-W-facia-undated.jpg",
+  "uid": "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4",
+  "face": "W",
+  "date": null,
+  "v": 1797400724,
+  "web": "_web/c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-W-facia-undated.webp"
+ },
+ {
+  "file": "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-WSW-facia-1880-08-20.jpg",
+  "uid": "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4",
+  "face": "WSW",
+  "date": "1880-08-20",
+  "v": 1797399487,
+  "until": "1885-01-01",
+  "web": "_web/c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-WSW-facia-1880-08-20.webp"
+ },
+ {
+  "file": "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-WSW-facia-1892-08-01.jpg",
+  "uid": "c73cb85d-19c4-5f76-a5f0-f9619d8a18b4",
+  "face": "WSW",
+  "date": "1892-08-01",
+  "v": 1797399634,
+  "from": "1885-01-01",
+  "web": "_web/c73cb85d-19c4-5f76-a5f0-f9619d8a18b4-WSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "c99b342d-50cd-4064-96ed-0118a7184af2-WSW-facia-1892-08-01.jpg",
+  "uid": "c99b342d-50cd-4064-96ed-0118a7184af2",
+  "face": "WSW",
+  "date": "1892-08-01",
+  "v": 1797454435,
+  "web": "_web/c99b342d-50cd-4064-96ed-0118a7184af2-WSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "ca0eeaec-31a4-556a-8c30-993ea3bfb4a8-W-facia-1892-08-01.jpg",
+  "uid": "ca0eeaec-31a4-556a-8c30-993ea3bfb4a8",
+  "face": "W",
+  "date": "1892-08-01",
+  "v": 1797395836,
+  "web": "_web/ca0eeaec-31a4-556a-8c30-993ea3bfb4a8-W-facia-1892-08-01.webp"
+ },
+ {
+  "file": "ca0eeaec-31a4-556a-8c30-993ea3bfb4a8-W-facia-undated.jpg",
+  "uid": "ca0eeaec-31a4-556a-8c30-993ea3bfb4a8",
+  "face": "W",
+  "date": null,
+  "v": 1797396110,
+  "web": "_web/ca0eeaec-31a4-556a-8c30-993ea3bfb4a8-W-facia-undated.webp"
+ },
+ {
+  "file": "cb8e643b-5baf-4a1a-8c0b-9ab0540ab6ea-WNW-facia-1892-08-01.jpg",
+  "uid": "cb8e643b-5baf-4a1a-8c0b-9ab0540ab6ea",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797537858,
+  "web": "_web/cb8e643b-5baf-4a1a-8c0b-9ab0540ab6ea-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "cd44e428-f9b3-4818-a866-4025f5d98025-SSW-facia-1892-08-01.jpg",
+  "uid": "cd44e428-f9b3-4818-a866-4025f5d98025",
+  "face": "SSW",
+  "date": "1892-08-01",
+  "v": 1797533936,
+  "web": "_web/cd44e428-f9b3-4818-a866-4025f5d98025-SSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "cd44e428-f9b3-4818-a866-4025f5d98025-WNW-facia-1892-08-01.jpg",
+  "uid": "cd44e428-f9b3-4818-a866-4025f5d98025",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797533628,
+  "web": "_web/cd44e428-f9b3-4818-a866-4025f5d98025-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "cd44e428-f9b3-4818-a866-4025f5d98025-WSW-facia-1892-08-01.jpg",
+  "uid": "cd44e428-f9b3-4818-a866-4025f5d98025",
+  "face": "WSW",
+  "date": "1892-08-01",
+  "v": 1797533900,
+  "web": "_web/cd44e428-f9b3-4818-a866-4025f5d98025-WSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "cf69470c-83f2-540f-905f-f5b2c1af5b50-WNW-facia-1892-08-01.png",
+  "uid": "cf69470c-83f2-540f-905f-f5b2c1af5b50",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797805673,
+  "web": "_web/cf69470c-83f2-540f-905f-f5b2c1af5b50-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "d008f08b-635e-5328-871d-e31c7ef996e1-WNW-facia-1892-08-01.jpg",
+  "uid": "d008f08b-635e-5328-871d-e31c7ef996e1",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797532154,
+  "web": "_web/d008f08b-635e-5328-871d-e31c7ef996e1-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "d5378d29-915d-4824-a461-a17c3d6ef381-WNW-facia-1892-08-01.jpg",
+  "uid": "d5378d29-915d-4824-a461-a17c3d6ef381",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797534816,
+  "web": "_web/d5378d29-915d-4824-a461-a17c3d6ef381-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "dc9ab1cd-d9a1-57a5-97bb-1cb079c0f24e-NNE-facia-1892-08-01.jpg",
+  "uid": "dc9ab1cd-d9a1-57a5-97bb-1cb079c0f24e",
+  "face": "NNE",
+  "date": "1892-08-01",
+  "v": 1797544694,
+  "web": "_web/dc9ab1cd-d9a1-57a5-97bb-1cb079c0f24e-NNE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "dc9ab1cd-d9a1-57a5-97bb-1cb079c0f24e-WNW-facia-1892-08-01.jpg",
+  "uid": "dc9ab1cd-d9a1-57a5-97bb-1cb079c0f24e",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797544772,
+  "web": "_web/dc9ab1cd-d9a1-57a5-97bb-1cb079c0f24e-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "de6e0ff3-7cb8-4be4-9c90-40a86a33b032-ESE-facia-1892-08-01.png",
+  "uid": "de6e0ff3-7cb8-4be4-9c90-40a86a33b032",
+  "face": "ESE",
+  "date": "1892-08-01",
+  "v": 1797712666,
+  "web": "_web/de6e0ff3-7cb8-4be4-9c90-40a86a33b032-ESE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "de6e0ff3-7cb8-4be4-9c90-40a86a33b032-NNE-facia-1892-08-01.png",
+  "uid": "de6e0ff3-7cb8-4be4-9c90-40a86a33b032",
+  "face": "NNE",
+  "date": "1892-08-01",
+  "v": 1797716637,
+  "web": "_web/de6e0ff3-7cb8-4be4-9c90-40a86a33b032-NNE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "de6e0ff3-7cb8-4be4-9c90-40a86a33b032-SSW-facia-1892-08-01.png",
+  "uid": "de6e0ff3-7cb8-4be4-9c90-40a86a33b032",
+  "face": "SSW",
+  "date": "1892-08-01",
+  "v": 1797716644,
+  "web": "_web/de6e0ff3-7cb8-4be4-9c90-40a86a33b032-SSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "e20fbd28-f769-576e-8587-0a269074dd72-S-facia-undated.png",
+  "uid": "e20fbd28-f769-576e-8587-0a269074dd72",
+  "face": "S",
+  "date": null,
+  "v": 1797402529,
+  "web": "_web/e20fbd28-f769-576e-8587-0a269074dd72-S-facia-undated.webp"
+ },
+ {
+  "file": "e56b8000-c0e2-5d8f-9f51-528df3061b2d-NNE-facia-1892-08-01.jpg",
+  "uid": "e56b8000-c0e2-5d8f-9f51-528df3061b2d",
+  "face": "NNE",
+  "date": "1892-08-01",
+  "v": 1797532774,
+  "web": "_web/e56b8000-c0e2-5d8f-9f51-528df3061b2d-NNE-facia-1892-08-01.webp"
+ },
+ {
+  "file": "e56b8000-c0e2-5d8f-9f51-528df3061b2d-WNW-facia-1892-08-01.jpg",
+  "uid": "e56b8000-c0e2-5d8f-9f51-528df3061b2d",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797531990,
+  "web": "_web/e56b8000-c0e2-5d8f-9f51-528df3061b2d-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "e5b08d27-8a26-4946-9123-0756f45845a3-SSW-facia-1892-08-01.jpg",
+  "uid": "e5b08d27-8a26-4946-9123-0756f45845a3",
+  "face": "SSW",
+  "date": "1892-08-01",
+  "v": 1797536525,
+  "web": "_web/e5b08d27-8a26-4946-9123-0756f45845a3-SSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "e5b08d27-8a26-4946-9123-0756f45845a3-WNW-facia-1892-08-01.jpg",
+  "uid": "e5b08d27-8a26-4946-9123-0756f45845a3",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797536340,
+  "web": "_web/e5b08d27-8a26-4946-9123-0756f45845a3-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "eeb68edf-6354-46a9-9dbb-4de919b70e23-E-facia-1881-08-01.png",
+  "uid": "eeb68edf-6354-46a9-9dbb-4de919b70e23",
+  "face": "E",
+  "date": "1881-08-01",
+  "v": 1798089903,
+  "bodyFrac": 1,
+  "scaleY": 1.1,
+  "web": "_web/eeb68edf-6354-46a9-9dbb-4de919b70e23-E-facia-1881-08-01.webp"
+ },
+ {
+  "file": "eeb68edf-6354-46a9-9dbb-4de919b70e23-facia-1881-08-01.png",
+  "uid": "eeb68edf-6354-46a9-9dbb-4de919b70e23",
+  "face": null,
+  "date": "1881-08-01",
+  "v": 1798089886,
+  "bodyFrac": 1,
+  "scaleY": 1.1,
+  "web": "_web/eeb68edf-6354-46a9-9dbb-4de919b70e23-facia-1881-08-01.webp"
+ },
+ {
+  "file": "ef851b38-3833-4f74-98ed-74669032aa5b-E-facia-1881-08-01.jpg",
+  "uid": "ef851b38-3833-4f74-98ed-74669032aa5b",
+  "face": "E",
+  "date": "1881-08-01",
+  "v": 1798089244,
+  "wallV": [
+   0,
+   0.72
+  ],
+  "topM": 0,
+  "web": "_web/ef851b38-3833-4f74-98ed-74669032aa5b-E-facia-1881-08-01.webp"
+ },
+ {
+  "file": "f0b6c5e7-e108-5760-a9bc-94e242b1f63f-1892-08-01.jpg",
+  "uid": "f0b6c5e7-e108-5760-a9bc-94e242b1f63f",
+  "face": null,
+  "date": "1892-08-01",
+  "v": 1797368806,
+  "scaleY": 1.1364,
+  "web": "_web/f0b6c5e7-e108-5760-a9bc-94e242b1f63f-1892-08-01.webp"
+ },
+ {
+  "file": "f3f3c2cc-5b46-4d4b-af53-58fe13d90252-WNW-facia-1892-08-01.jpg",
+  "uid": "f3f3c2cc-5b46-4d4b-af53-58fe13d90252",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797545675,
+  "scaleY": 1.101,
+  "bodyFrac": 0.737,
+  "web": "_web/f3f3c2cc-5b46-4d4b-af53-58fe13d90252-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "f6b99181-c4ca-46d0-bbea-bd897eb6e282-WNW-facia-1892-08-01.png",
+  "uid": "f6b99181-c4ca-46d0-bbea-bd897eb6e282",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797723377,
+  "web": "_web/f6b99181-c4ca-46d0-bbea-bd897eb6e282-WNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "f93a11f9-f27e-4b82-a86c-b6ea4b59cf0f-SSW-facia-1912-08-01.jpg",
+  "uid": "f93a11f9-f27e-4b82-a86c-b6ea4b59cf0f",
+  "face": "SSW",
+  "date": "1912-08-01",
+  "v": 1797644637,
+  "web": "_web/f93a11f9-f27e-4b82-a86c-b6ea4b59cf0f-SSW-facia-1912-08-01.webp"
+ },
+ {
+  "file": "f93a11f9-f27e-4b82-a86c-b6ea4b59cf0f-WNW-facia-1912-08-01.jpg",
+  "uid": "f93a11f9-f27e-4b82-a86c-b6ea4b59cf0f",
+  "face": "WNW",
+  "date": "1912-08-01",
+  "v": 1797644548,
+  "web": "_web/f93a11f9-f27e-4b82-a86c-b6ea4b59cf0f-WNW-facia-1912-08-01.webp"
+ },
+ {
+  "file": "fb8067e9-9913-55d6-ada3-21ae1e2f5a04-S-facia-undated.png",
+  "uid": "fb8067e9-9913-55d6-ada3-21ae1e2f5a04",
+  "face": "S",
+  "date": null,
+  "v": 1797402452,
+  "web": "_web/fb8067e9-9913-55d6-ada3-21ae1e2f5a04-S-facia-undated.webp"
+ },
+ {
+  "file": "fdd1079d-85f2-57a1-b90d-2eb8e1bf042d-NNW-facia-1892-08-01.png",
+  "uid": "fdd1079d-85f2-57a1-b90d-2eb8e1bf042d",
+  "face": "NNW",
+  "date": "1892-08-01",
+  "v": 1797453900,
+  "web": "_web/fdd1079d-85f2-57a1-b90d-2eb8e1bf042d-NNW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "fdd1079d-85f2-57a1-b90d-2eb8e1bf042d-WSW-facia-1892-08-01.png",
+  "uid": "fdd1079d-85f2-57a1-b90d-2eb8e1bf042d",
+  "face": "WSW",
+  "date": "1892-08-01",
+  "v": 1797453881,
+  "web": "_web/fdd1079d-85f2-57a1-b90d-2eb8e1bf042d-WSW-facia-1892-08-01.webp"
+ },
+ {
+  "file": "fffba994-2335-4cb2-8445-19abc76b02ff-WNW-facia-1892-08-01.jpg",
+  "uid": "fffba994-2335-4cb2-8445-19abc76b02ff",
+  "face": "WNW",
+  "date": "1892-08-01",
+  "v": 1797539735,
+  "web": "_web/fffba994-2335-4cb2-8445-19abc76b02ff-WNW-facia-1892-08-01.webp"
+ }
+]
