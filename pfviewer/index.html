@@ -1185,7 +1185,8 @@ function terrainTriY(wx,wz){
   _ttV.set(wx,0,wz); terrainMesh.worldToLocal(_ttV);
   const fx=Math.max(0,Math.min(verts-1.0001,(_ttV.x+6000)/cell)), fz=Math.max(0,Math.min(verts-1.0001,(_ttV.z+6000)/cell));
   const ix=Math.floor(fx), iz=Math.floor(fz), tx=fx-ix, tz=fz-iz, P=terrainMesh.geometry.attributes.position;
-  const ya=P.getY(iz*verts+ix), yb=P.getY((iz+1)*verts+ix), yc=P.getY((iz+1)*verts+ix+1), yd=P.getY(iz*verts+ix+1);
+  const dl=terrainEra?terrainEra.delta:null, g=i=>P.getY(i)-(dl?dl[i]:0);
+  const ya=g(iz*verts+ix), yb=g((iz+1)*verts+ix), yc=g((iz+1)*verts+ix+1), yd=g(iz*verts+ix+1);
   return tx+tz<=1 ? ya+(yd-ya)*tx+(yb-ya)*tz : yc+(yb-yc)*(1-tx)+(yd-yc)*(1-tz);
 }
 window._debugTriY=()=>{ const rc=new THREE.Raycaster(), out=[]; let eTri=0,eBil=0;
@@ -1587,7 +1588,7 @@ async function buildRailGrade(){
   terrainMesh.updateWorldMatrix(true,false);
   const minY=CONFIG.water.startY+(CONFIG.terrain.smooth?.flatten?.minAboveWater??1), cellM=12000/(T-1);
   // opening on the vertex grid, the channel left out of both passes
-  const h=new Float32Array(N); for(let i=0;i<N;i++) h[i]=pos.getY(i);
+  const _ed=terrainEra?terrainEra.delta:null, h=new Float32Array(N); for(let i=0;i<N;i++) h[i]=pos.getY(i)-(_ed?_ed[i]:0);   // final ground (without the era offset)
   const r=Math.max(1,Math.round(G.openM/cellM)), INF=1e9;
   const filt=(src,isMin)=>{
     const a=new Float32Array(N), out=new Float32Array(N), pick=isMin?Math.min:Math.max, init=isMin?INF:-INF;
@@ -1687,11 +1688,12 @@ async function buildRailGrade(){
   railGrade.today=Float32Array.from(ord.map(k=>today[k])); railGrade.born=Float32Array.from(ord.map(k=>born[k]));
   railGrade.applied=idx.length;   // all today's
   railGrade.busy=false;
+  _eraDropGraded();   // the embankment/cutting vertices follow the rail-grade logic only (the era offset on top of the lowered 'pre' state made trenches)
   console.log(`🚂 Embankments graded until built: ${idx.length.toLocaleString()} terrain vertices (rail ${by.rail}, bridge ${by.bridge}, road ${by.road}, near a rail ${by.nearRail}, other ${by.other}; ${kept} kept under older buildings; ${(performance.now()-t0).toFixed(0)} ms)`);
 }
 function _railGradeSet(n){   // vertices [0,n) today's, the rest graded
   const W=railGrade, pos=terrainMesh.geometry.attributes.position, a=Math.min(n,W.applied), b=Math.max(n,W.applied);
-  for(let k=a;k<b;k++) pos.setY(W.idx[k],k<n?W.today[k]:W.pre[k]);
+  for(let k=a;k<b;k++) pos.setY(W.idx[k],(k<n?W.today[k]:W.pre[k])+(terrainEra?terrainEra.delta[W.idx[k]]:0));
   W.applied=n; pos.needsUpdate=true; terrainMesh.geometry.computeVertexNormals();
 }
 function railGradeToday(){ if(railGrade.idx&&railGrade.applied!==railGrade.idx.length) _railGradeSet(railGrade.idx.length); }
@@ -1755,7 +1757,47 @@ function carveBankPatches(h,S,cellM){
     console.log(`🌊 Bank patch "${p.name}": ${n} DEM cells re-graded`);
   }
 }
-function prefetchDEM(){ return Promise.all([fetch('./data/dem.json'+DATA_V), fetch('./data/dem.bin'+DATA_V)]); }
+const _DEMNAME=(new URLSearchParams(location.search).get('dem')||'').replace(/[^\w-]/g,'');   // ?dem=1848 → data/dem_1848.json/.bin (an alternative inner terrain, same grid as dem.bin) instead of the LiDAR one
+const _ERA=_DEMNAME==='hybrid';   // ?dem=hybrid: the LiDAR terrain, but undeveloped ground starts as the 1848 map and switches to the LiDAR as buildings/roads appear (data/dem_hybrid_*.bin, tools/dem_hybrid.py)
+function prefetchDEM(){ const n=(_DEMNAME&&!_ERA)?'_'+_DEMNAME:''; return Promise.all([fetch('./data/dem'+n+'.json'+DATA_V), fetch('./data/dem'+n+'.bin'+DATA_V)]); }
+let terrainEra=null, _eraRaw=null;   // terrainEra: per-vertex offset (m) added to the mesh at the viewed date; sampleTerrainY subtracts it, so everything built on the ground sits on the final (LiDAR) heights
+const _eraWd=Y=>{ const u=Math.max(0,Math.min(1,(Y-2020)/60)); return 1-u*u*(3-2*u); };   // 1 where something is ever built, 0 where nothing ever is (stays the 1848 map)
+const _eraS=(Y,t,ramp)=>{ const u=Math.max(0,Math.min(1,(t-(Y-ramp))/ramp)); return u*u*(3-2*u); };   // 0 = 1848 ground, 1 = LiDAR; complete by year Y
+async function _eraLoad(S){
+  if(!_ERA) return;
+  try{ const [a,b,c]=await window._eraPrefetch; if(!a.ok||!b.ok||!c.ok){ console.warn('era terrain files missing'); return; }
+    const m=await c.json(); if(m.verts!==S){ console.warn('era terrain size mismatch'); return; }
+    _eraRaw={D:new Float32Array(await a.arrayBuffer()),Y:new Float32Array(await b.arrayBuffer()),ramp:m.ramp??12};
+  }catch(e){ console.warn('era terrain load failed',e); }
+}
+function _eraInit(S,T){
+  const {D,Y,ramp}=_eraRaw, idx=[], d=[], y=[], wd=[];
+  for(let iz=0;iz<T;iz++){ const fz=iz*(S-1)/(T-1), z0=Math.min(S-2,Math.floor(fz)), tz=fz-z0;
+    for(let ix=0;ix<T;ix++){ const fx=ix*(S-1)/(T-1), x0=Math.min(S-2,Math.floor(fx)), tx=fx-x0, o=z0*S+x0;
+      const bl=(A)=>{ const a=A[o],b=A[o+1],c=A[o+S],e=A[o+S+1]; return (a+(b-a)*tx)+((c+(e-c)*tx)-(a+(b-a)*tx))*tz; };
+      const dv=bl(D), yv=bl(Y), w=_eraWd(yv);
+      if(w>0.002&&Math.abs(dv)>0.02){ idx.push(iz*T+ix); d.push(dv); y.push(yv); wd.push(w); } } }
+  terrainEra={idx:Uint32Array.from(idx),D:Float32Array.from(d),Y:Float32Array.from(y),wd:Float32Array.from(wd),delta:new Float32Array(T*T),ramp,q:null,T};
+  console.log(`🗺 Era terrain: ${idx.length.toLocaleString()} vertices change between the 1848 map and the LiDAR`);
+}
+function _eraDropGraded(){
+  const E=terrainEra, W=railGrade; if(!E||!W.idx) return;
+  const drop=new Uint8Array(E.T*E.T); for(let k=0;k<W.idx.length;k++) drop[W.idx[k]]=1;
+  const pos=terrainMesh.geometry.attributes.position, keep=[];
+  for(let k=0;k<E.idx.length;k++){ const i=E.idx[k]; if(drop[i]){ pos.setY(i,pos.getY(i)-E.delta[i]); E.delta[i]=0; } else keep.push(k); }
+  if(keep.length===E.idx.length) return;
+  const pick=A=>Float32Array.from(keep,k=>A[k]);
+  E.idx=Uint32Array.from(keep,k=>E.idx[k]); E.D=pick(E.D); E.Y=pick(E.Y); E.wd=pick(E.wd);
+  pos.needsUpdate=true; terrainMesh.geometry.computeVertexNormals();
+}
+function tickTerrainEra(){
+  const E=terrainEra; if(!E) return;
+  const q=Math.max(1800,Math.min(2030,Math.round(yearFrac(currentViewDate)*2)/2)); if(q===E.q) return; E.q=q;
+  const pos=terrainMesh.geometry.attributes.position, {idx,D,Y,wd,delta,ramp}=E;
+  for(let k=0;k<idx.length;k++){ const i=idx[k], nd=wd[k]*(1-_eraS(Y[k],q,ramp))*D[k]; pos.setY(i,pos.getY(i)+nd-delta[i]); delta[i]=nd; }
+  pos.needsUpdate=true; terrainMesh.geometry.computeVertexNormals();
+}
+window._eraInfo=()=>terrainEra&&{n:terrainEra.idx.length,q:terrainEra.q};
 async function applyDEM(){
   // Ensure terrainMesh world matrix is current before any sampleTerrainY calls.
   if(terrainMesh) terrainMesh.updateWorldMatrix(true, false);
@@ -1781,6 +1823,8 @@ async function applyDEM(){
     flattenDEM(heights, S, meta.size/(S-1), oxbow?.mask);
     const hToday=oxbow?heights.slice():null;   // today's (filled-in) oxbow, restored from its `until` date
     deepenOxbow(heights);
+    await _eraLoad(S);
+    if(_eraRaw) for(let i=0;i<heights.length;i++) heights[i]+=(1-_eraWd(_eraRaw.Y[i]))*_eraRaw.D[i];   // ground that is never developed stays the 1848 map
     if(S === T){
       for(let i = 0; i < N; i++) tPos.setY(i, heights[i]);
     }else{
@@ -1797,6 +1841,7 @@ async function applyDEM(){
     }
     tPos.needsUpdate = true;
     terrainMesh.geometry.computeVertexNormals();
+    if(_eraRaw) _eraInit(S,T);
     if(oxbow&&hToday){
       // Terrain vertices over the oxbow, deepened vs today's heights
       const at=(h,fx,fz)=>{const x0=Math.min(S-2,Math.floor(fx)),z0=Math.min(S-2,Math.floor(fz)),tx=fx-x0,tz=fz-z0;
@@ -1854,8 +1899,9 @@ function sampleTerrainY(wx, wz){
   const ix1 = ix0 + 1, iz1 = iz0 + 1;
   const tx = fx - ix0, tz = fz - iz0;
   const pos = terrainMesh.geometry.attributes.position;
-  const y00 = pos.getY(iz0 * verts + ix0), y10 = pos.getY(iz0 * verts + ix1);
-  const y01 = pos.getY(iz1 * verts + ix0), y11 = pos.getY(iz1 * verts + ix1);
+  const dl = terrainEra?terrainEra.delta:null;   // era offset: buildings/roads are built on the final ground whatever date the terrain shows
+  const y00 = pos.getY(iz0 * verts + ix0)-(dl?dl[iz0 * verts + ix0]:0), y10 = pos.getY(iz0 * verts + ix1)-(dl?dl[iz0 * verts + ix1]:0);
+  const y01 = pos.getY(iz1 * verts + ix0)-(dl?dl[iz1 * verts + ix0]:0), y11 = pos.getY(iz1 * verts + ix1)-(dl?dl[iz1 * verts + ix1]:0);
   const y0 = y00 + (y10 - y00) * tx;
   const y1 = y01 + (y11 - y01) * tx;
   return y0 + (y1 - y0) * tz;
@@ -16637,7 +16683,7 @@ function startLoop(){
     _t(tickPostcards);
     _t(tickSigns);
     _t(()=>{ if(!shantiesBuilt) initShanties(); });
-    _t(tickOxbow); _t(tickRailGrade);
+    _t(tickOxbow); _t(tickRailGrade); _t(tickTerrainEra);
     _t(tickTipis,dt);
     _t(tickAnimals,dt);
     _t(tickDrifts,dt);
@@ -17810,6 +17856,7 @@ renderer.render(scene,camera);
   setProgress(0,'Checking for data…');await tick();
 
   window._demPrefetch=prefetchDEM(); window._demPrefetch.catch(()=>{});
+  if(_ERA){ window._eraPrefetch=Promise.all(['dem_hybrid_D.bin','dem_hybrid_Y.bin','dem_hybrid.json'].map(f=>fetch('./data/'+f+DATA_V))); window._eraPrefetch.catch(()=>{}); }
   window._outerPrefetch=prefetchOuterDEM(); window._outerPrefetch.catch(()=>{});   // DEM downloads alongside the GeoJSON
   // Bump maps download alongside too (applied before the build, below). ?off=bump: none (to find out whether they cost frame time)
   window._bumpPrefetch=Promise.all((OFF.has('bump')?[]:CONFIG.dataFiles.bumpMapStems).map(async stem=>{
